@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lịch social chéo</title>
+<meta name="claude:search" content="Bảng quản lý lịch đăng bài mạng xã hội cho nhiều dự án. Trang chủ tổng hợp mọi dự án: tiến độ, việc cần xử lý, bài sắp đăng; bấm vào một dự án để mở lịch riêng. Tab Gom link gộp mọi link để chép đi index, nhớ link đã gửi và cho biết link nào đã có trên Google. Dán link Google Sheet có ma trận link chéo để tạo dự án và lịch đăng. Xem lịch theo tuần, ma trận link chéo giữa các kênh, danh sách bài có bộ lọc và tình trạng từng kênh. Mở một bài để viết nội dung, kiểm tra link, duyệt và lưu link bài đã đăng. Thanh trên màu vàng luôn cố định, có tiến độ và các tab; bài hiện thành thẻ trắng với huy hiệu màu của từng kênh. Còn gọi là content calendar, social media planner.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#12110c);--card:light-dark(#fff,#1d1b13);--ink:light-dark(#14120b,#f6f1df);--mute:light-dark(#625d4e,#b5ad94);--line:light-dark(#e2dfd4,#353124);--soft:light-dark(#f4f3ef,#28251a);--sun:#ffe03d;--red:light-dark(#d5190f,#ff7a6e);--solid:light-dark(#14120b,#f6f1df);--onsolid:light-dark(#fff,#15130c);--pb:light-dark(#14120b,#ffe03d);--pf:light-dark(#ffe03d,#14120b);--sh:0 1px 2px light-dark(#14120b14,#0006),0 6px 18px light-dark(#14120b0d,#0004);--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:170px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,"Be Vietnam Pro",sans-serif;line-height:1.15;margin:0}h2{font-size:26px}
+.w{max-width:1480px;margin:auto;padding-inline:max(16px,2.5vw)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+
+/* thanh trên cố định */
+header{position:sticky;top:0;z-index:5;background:var(--sun);color:#14120b;box-shadow:0 2px 14px #14120b26}
+.r1{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,560px) auto;gap:12px 32px;align-items:center;padding-block:12px 10px}
+.br{display:flex;gap:14px;align-items:center}.br>div{flex:1}
+.br img,.mk{width:60px;height:60px;flex:none;border-radius:50%;box-shadow:0 0 0 2px #14120b}
+.mk{background:#14120b;color:#ffe03d;display:grid;place-items:center;font:700 26px/1 Lexend,sans-serif}
+h1{font-size:24px}.br p{margin:2px 0 0;font-size:15px;font-weight:500}
+.br:has(#pjL:not([hidden])) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#pjL>*{margin:0}#pj{width:auto;max-width:100%;min-height:36px;padding:0 30px 0 6px;margin-left:-6px;border:0;border-radius:8px;font:700 24px/1.2 Lexend,sans-serif;color:#14120b;text-overflow:ellipsis;appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314120b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 6px center/18px}
+#pj:hover{background-color:#14120b14}#pj option{background:#fff;color:#14120b;font:500 16px "Be Vietnam Pro",sans-serif}
+.nums{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:14px;font-weight:500}.nums span{white-space:nowrap}
+.nums b{font:700 20px/1.2 Lexend,sans-serif;margin-right:5px}.nums .k::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--k);margin-right:6px}
+.bar{display:flex;height:8px;background:#14120b26;border-radius:9px;overflow:hidden;margin:5px 0}.bar i{display:block;height:100%}
+.scan{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;font-size:13px;font-weight:500}.scan button{min-height:26px;padding:0 10px;font-size:13px;border-color:#14120b;background:transparent;color:#14120b}
+.act{display:flex;gap:8px;justify-content:flex-end}.act button{min-width:max-content;background:transparent;border-color:#14120b59;color:#14120b;padding-inline:12px;font-size:15px;white-space:nowrap}.act button:hover{background:#14120b14;border-color:#14120b}.act #inst{background:#14120b;color:#ffe03d}
+nav{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}
+nav a{flex:none;display:flex;gap:8px;align-items:center;padding:0 18px;min-height:46px;color:#14120b;text-decoration:none;font-weight:600;border-radius:12px 12px 0 0}
+.kd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}.kd button{display:block;text-align:left;padding:12px 14px;font-weight:500;font-size:14px;color:var(--mute)}.kd b{display:block;font:700 24px/1.2 Lexend,sans-serif;color:var(--ink)}.kd [aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#14120b}.kd [aria-pressed=true] b{color:#14120b}
+.lb{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:12px}.lb label{width:210px;max-width:100%}
+.st.gy{background:light-dark(#1c7a3c,#2c9a50);color:#fff;border-color:transparent}.st.gn{color:var(--red);border-color:var(--red)}.tg{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.jr .tx a{color:inherit;font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px}.jr>.st{justify-self:end}
+@media(max-width:760px){.kd{grid-template-columns:1fr 1fr}.kd button:first-child{grid-column:1/-1}.tg{grid-column:3;justify-content:flex-start}}
+nav a:focus-visible{outline-offset:-4px}nav .all{border-right:1px solid #14120b33;border-radius:12px 0 0 0;margin-right:8px;padding-left:0}.home .h2b{display:none}.home .r1{padding-block:16px}.scan span{overflow-wrap:anywhere}
+.hm{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:28px;align-items:start}.hm h2{margin-bottom:14px}
+.ps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:18px}
+.pc{background:var(--card);border-radius:18px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}.pc:hover{transform:translateY(-3px);box-shadow:0 14px 34px light-dark(#14120b26,#000a)}
+.pt{display:flex;gap:14px;align-items:center;justify-content:flex-start;text-align:left;border:0;border-radius:0;background:var(--sun);color:#14120b;padding:16px 18px;font-weight:500}.pt:hover{background:#ffd90f}.pt img,.pt .mk{width:52px;height:52px;flex:none;border-radius:50%;box-shadow:0 0 0 2px #14120b}.pt .mk{font-size:22px}.pt>span:last-of-type{flex:1}.pt b{display:block;font:700 21px/1.2 Lexend,sans-serif;overflow-wrap:anywhere}.pt small{font-size:14px}
+.pi{padding:18px;display:grid;gap:14px;flex:1;align-content:start}.pn{display:flex;align-items:baseline;gap:8px}.pn b{font:700 38px/1 Lexend,sans-serif}.pi .bar{background:var(--line);height:10px;margin:0}
+.pq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pq span{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mute)}.pq b{display:block;font:700 20px/1.25 Lexend,sans-serif;color:var(--ink)}
+.lgs{display:flex;flex-wrap:wrap;gap:5px}.lgs .lg{width:26px;height:26px;border-radius:8px;font-size:13px}.lgs .lg svg{width:14px;height:14px}.lgs .msg{align-self:center}
+.td{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}.td li{display:flex;gap:9px;align-items:baseline}.td li::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:var(--k,var(--line))}
+.pf{display:flex;gap:10px;padding:0 18px 18px}.pf .p{flex:1}
+button.nw{min-height:200px;flex-direction:column;border:2px dashed light-dark(#bdb7a4,#575138);background:none;border-radius:18px;color:var(--mute);font-size:17px}.nw svg.i{width:30px;height:30px}.nw:hover{color:var(--ink)}
+.up{display:grid;grid-template-columns:52px 36px minmax(0,1fr);gap:12px;align-items:center;justify-content:start;text-align:left;width:100%;border:0;border-radius:0;border-bottom:1px solid var(--line);background:none;font-weight:400;padding:11px 16px}.up:last-child{border-bottom:0}.up:hover{background:var(--soft)}.up time{font:700 17px/1.1 Lexend,sans-serif}.up time small{display:block;font:500 12px/1.4 "Be Vietnam Pro",sans-serif;color:var(--mute);margin-top:2px}.up b{font-weight:600}.up>span:last-child small{display:block;font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.hm{grid-template-columns:minmax(0,1fr)}}
+nav a:hover{background:#14120b14}nav a[aria-current]{background:var(--bg);color:var(--ink)}
+@media(min-width:861px) and (max-width:1400px){.act button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.r1{grid-template-columns:minmax(220px,1fr) minmax(0,520px) auto;column-gap:24px}.nums{gap:2px 14px;font-size:13px}.nums b{font-size:18px;margin-right:4px}}
+@media(max-width:860px){header{display:contents}.h1b,.h2b{background:var(--sun);color:#14120b}.h2b{position:sticky;top:0;z-index:5;box-shadow:0 6px 12px -6px #14120b40}.r1{grid-template-columns:minmax(0,1fr)}.act{gap:6px;flex-wrap:wrap}.act button{flex:1 1 auto;padding-inline:8px;font-size:14px}.act svg{display:none}.nums{gap:2px 16px}nav a{padding-inline:14px}html{scroll-padding-top:70px}}
+
+main{padding-block:26px 90px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid light-dark(#cbc6b6,#4c4735);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;border-radius:10px;text-decoration:none;transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}
+button:hover,.b:hover{border-color:var(--ink)}button.p{background:var(--pb);color:var(--pf);border-color:var(--pb)}button.p:not(:disabled):hover{box-shadow:0 4px 14px #14120b40}
+button:not(:disabled):active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid light-dark(#a09a87,#6b654f);background:var(--card);border-radius:10px}
+textarea{min-height:210px;resize:vertical;line-height:1.55}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px}label>*{margin-top:5px;font-weight:400}
+label.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:22px;min-height:22px;height:22px;margin:0;accent-color:#d5190f}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row.sp{justify-content:space-between}
+.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.sec{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}.sec h3{font-size:18px}.big{font:700 22px/1.25 Lexend,sans-serif;margin:0}.sec textarea{min-height:120px}
+.dl{margin:0;padding:0;list-style:none;font-size:14px;max-height:260px;overflow:auto}.dl li{padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.msg{font-size:14px;margin:0;color:var(--mute)}.bad{color:var(--red);font-weight:600}
+.empty{padding:50px 16px;margin:0;text-align:center;color:var(--mute)}
+
+/* huy hiệu kênh, trạng thái */
+.lg{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--k);color:#fff;font:700 17px/1 Lexend,sans-serif;box-shadow:inset 0 0 0 1px #ffffff2e}.lg svg{width:18px;height:18px;fill:#fff}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid light-dark(#cbc6b6,#5a543f);background:var(--card);color:var(--mute);white-space:nowrap}
+.review{color:var(--red);border:1px dashed var(--red)}
+.approved{background:var(--sun);color:#14120b;border-color:#e0bf00}
+.posted{background:var(--solid);color:var(--onsolid);border-color:var(--solid)}
+.error{background:#d5190f;color:#fff;border-color:#d5190f}
+.off{background:repeating-linear-gradient(135deg,var(--line) 0 2px,var(--card) 2px 7px);color:var(--mute)}
+
+/* lịch tuần */
+.weeks{display:flex;overflow-x:auto;gap:8px;margin:16px -4px 20px;padding:4px;scrollbar-width:thin}
+.weeks button{flex:1 0 128px;display:block;text-align:left;padding:10px 12px;font-weight:500;font-size:13px;color:var(--mute)}
+.weeks button b{display:block;font-size:16px;color:var(--ink)}.weeks i{display:block;height:4px;border-radius:9px;background:var(--line);margin-top:7px;overflow:hidden}.weeks i u{display:block;height:100%;background:#d5190f}
+.weeks button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#14120b}.weeks [aria-pressed=true] b{color:#14120b}.weeks [aria-pressed=true] i{background:#14120b26}
+.board{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;align-items:start}
+.day{display:grid;gap:10px;align-content:start}
+.dy{display:flex;align-items:baseline;gap:8px;padding:0 4px 8px;border-bottom:3px solid var(--line)}.dy h3{font-size:26px}.dy span{color:var(--mute);font-size:14px;font-weight:500}
+.now .dy{border-color:#d5190f}.now .dy span{color:var(--red)}
+.no{border:1px dashed light-dark(#cbc6b6,#4c4735);border-radius:var(--r);padding:22px 10px;text-align:center;font-size:14px;color:var(--mute)}
+.cards{display:grid;gap:12px}
+.cw{display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;transition:transform .15s,box-shadow .15s}.cw:hover{transform:translateY(-2px);box-shadow:0 10px 26px light-dark(#14120b24,#0009)}
+.c{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:9px;text-align:left;border:0;border-radius:0;background:none;padding:14px;font-weight:400}
+.c .hd{display:flex;gap:10px;align-items:center}.c b{font:600 16px/1.2 Lexend,sans-serif;overflow-wrap:anywhere}.c small{font-size:13px;color:var(--mute);overflow-wrap:anywhere}.c .st{align-self:flex-start}
+.go{display:flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:14px;color:inherit;text-decoration:none}.go:hover{text-decoration:underline;text-underline-offset:3px}.go svg.i{width:15px;height:15px}.cw .go{padding:0 14px;border-top:1px solid var(--line)}
+@media(max-width:1080px){.board{grid-template-columns:minmax(0,1fr);gap:22px}.day.e{display:none}.cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
+
+/* ma trận, bài website */
+.scroll{overflow-x:auto}.scroll.panel{overflow-x:auto;padding:10px;margin-top:14px}
+.mx{border-collapse:separate;border-spacing:4px;min-width:1080px;width:100%;font-size:14px}
+.mx th{font-weight:600;text-align:left;padding:4px;font-size:13px;vertical-align:bottom}.mx th .lg{width:30px;height:30px;border-radius:8px;font-size:14px;margin-bottom:4px}
+.mx td{padding:0;height:46px}.mx td button{display:block;width:100%;height:100%;min-height:44px;padding:2px;font-size:13px;line-height:1.35;border-radius:8px}
+.mx .self{background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 7px);border-radius:8px}
+.mx a{color:inherit;text-decoration:none}.mx a:hover{text-decoration:underline;text-underline-offset:3px}.mx th a{display:inline-block;padding:6px 0}
+.wide{max-height:max(380px,calc(100dvh - 210px));overflow:auto;margin-top:12px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh)}
+.wide .mx{margin:0;border-spacing:0;min-width:0;table-layout:fixed}.wide .mx td{padding:3px}.wide .mx th{background:var(--card);overflow-wrap:anywhere;padding:5px 12px}
+.wide thead{position:sticky;top:0;z-index:3}.wide thead th{vertical-align:top;padding-block:10px}.wide thead tr:last-child th{border-bottom:2px solid var(--ink)}.wide tbody th,.wide thead th:first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}.wide tbody th{vertical-align:middle}.wide .ln th{font-weight:400}.wide .ln th:first-child{font-weight:600}.wide thead a{padding:0}
+.wide thead small{display:block;font-weight:400;color:var(--mute)}.wide .an{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+.cl{--k:light-dark(#8d8672,#8d8672);display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center;gap:0!important;padding:6px 12px!important;border:1px solid transparent;background:color-mix(in srgb,var(--k) 11%,var(--card));color:var(--ink);font-weight:600}.cl:hover{border-color:var(--k)}.cl::before{content:none}.cl span{display:flex;gap:7px;align-items:center;white-space:nowrap}.cl span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--k);flex:none}.cl small{font-weight:400;font-size:12px;color:var(--mute);padding-left:16px}
+.cl.posted{--k:light-dark(#1c7a3c,#3fbf6b)}.cl.approved{--k:light-dark(#d9a900,#ffe03d)}.cl.review{--k:light-dark(#d5190f,#ff7a6e);border-style:solid}.cl.error{--k:#e5241a;background:#d5190f;color:#fff}.cl.error small{color:#fff}.cl.error span::before{background:#fff}.cl.todo{background:none;border:1px solid var(--line);color:var(--mute)}
+.mx:not(.wm) .cl{align-items:center!important;padding:4px!important}.mx:not(.wm) .cl small{padding:0}
+.wt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.wt div{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px 18px;font-size:14px;color:var(--mute)}.wt b{display:block;font:700 28px/1.2 Lexend,sans-serif;color:var(--ink)}
+.dm{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--sun);color:#14120b;border-radius:var(--r);padding:12px 18px;margin:14px 0;font-weight:500}.dm button{background:#14120b;color:#ffe03d;border-color:#14120b}
+.es{padding:34px 24px;margin-top:16px;display:grid;gap:18px;justify-items:center;text-align:center}.es h3{font-size:22px}.es ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:900px;width:100%;text-align:left}.es li{background:var(--soft);border-radius:12px;padding:16px;font-size:15px}.es li b{display:block;margin-bottom:4px}
+.wide{container-type:inline-size;cursor:grab;user-select:none}.wide.dg{cursor:grabbing;user-select:none}.wide.dg *{pointer-events:none}.wide[data-s=c]{max-height:none}.wm th[scope=row]{height:46px;padding:3px 10px!important}.wm td{height:46px}.wm .cl{min-height:38px;padding:3px 8px!important;font-size:13px;line-height:1.3;border-radius:7px}.wm .cl span{gap:6px}.wm .cl span::before{width:8px;height:8px}.wm .cl small{padding-left:14px;font-size:12px}.wm .st.off{min-height:38px;font-size:12px}.wm .rn{display:flex;gap:9px;align-items:center;font-weight:600;font-size:14px}.wm .rn .lg{margin:0;width:26px;height:26px;font-size:12px}.wm .rn .lg svg{width:13px;height:13px}.wm .rn>span:last-child{line-height:1.25}.wm .rn small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.wm thead th{padding:10px 9px 8px!important}.wm thead .an{font:600 13px/1.35 "Be Vietnam Pro",sans-serif;-webkit-line-clamp:2;min-height:2.7em}.wm thead .hl{display:block;border-radius:6px;cursor:pointer}.wm thead .hl:hover{text-decoration:none}.wm thead .hl:hover .an,.wm thead .hl:hover .ul>span{text-decoration:underline;text-underline-offset:3px}.wm thead .hl:hover .ul{color:var(--ink)}.wm thead .ul svg{width:13px;height:13px}.wm thead .ul>span{overflow:hidden;text-overflow:ellipsis}.wm thead .ul{display:flex;gap:5px;align-items:center;font-weight:400;font-size:12px;color:var(--mute);white-space:nowrap;margin:2px 0 6px}.wm thead .pb{height:5px}.wm thead .pb i{background:light-dark(#1c7a3c,#3fbf6b)}.wm thead small{margin-top:4px;font-size:12px}.wm tbody tr:hover th,.wm tbody tr:hover td{background:var(--soft)}.wm tbody td{border-bottom:1px solid var(--line);padding:3px!important}.wm tbody th{border-bottom:1px solid var(--line)}.wm tbody tr:last-child>*{border-bottom:0}.wm .self{border-radius:0}
+@media(max-width:760px){.wt{grid-template-columns:1fr 1fr}.es ol{grid-template-columns:1fr}.wm .rn .lg{display:none}}
+/* ra lệnh, danh sách */
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:6px 0 22px}
+.jobs>div{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.jobs h3{font-size:19px;display:flex;gap:12px;align-items:center}.jobs h3 svg{box-sizing:content-box;padding:9px;border-radius:11px;background:var(--sun);color:#14120b}
+.jobs>div>button:last-child,.jobs>div>.row:last-child{margin-top:auto}.jobs summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px;padding-top:4px}
+.jr{display:grid;grid-template-columns:44px 36px minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 16px 10px 6px}.jr:last-child,.lw:last-child{border-bottom:0}.jr:hover,.lw:hover{background:var(--soft)}
+.jr input{width:22px;height:22px;min-height:22px;margin:11px;accent-color:#d5190f}.jr .tx{overflow-wrap:anywhere}.jr small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+#cmd{min-height:150px;margin:6px 0 10px}
+.lw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;border-bottom:1px solid var(--line);padding-right:16px}
+.li{display:grid;grid-template-columns:36px 60px 130px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;background:none;font-weight:400;padding:10px 0 10px 16px}.li b{font-weight:600}
+
+/* kênh */
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.ch{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px;display:flex;flex-direction:column;gap:14px}
+.ch .hd{display:flex;gap:14px;align-items:center}.ch .hd>div{flex:1}.ch .lg{width:46px;height:46px;border-radius:13px;font-size:21px}.ch .lg svg{width:23px;height:23px}
+.ch .hd a,.ch .hd b{color:inherit;font:600 19px/1.2 Lexend,sans-serif;text-decoration:none;overflow-wrap:anywhere}.ch .hd a:hover{text-decoration:underline;text-underline-offset:4px}.ch small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.ch .row{margin-top:auto;gap:8px}.ch .row>*{padding-inline:13px;font-size:15px}.ch .st{padding:2px 10px;font-size:13px}
+.ch [data-l][data-k=open]{border-style:dashed;border-color:var(--red);color:var(--red)}.ch [data-l][aria-pressed=true]{border:1px solid transparent;background:var(--soft);color:var(--ink)}
+.pb{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.pb i{display:block;height:100%;background:#d5190f}
+
+/* hộp thoại */
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(680px,100vw);max-width:100vw;max-height:100dvh;border-radius:18px;box-shadow:0 24px 70px #0007}
+#ed{height:100dvh;margin:0 0 0 auto;border-radius:18px 0 0 18px}dialog::backdrop{background:#0b0a06a6}
+.dh{position:sticky;top:0;z-index:2;background:var(--sun);color:#14120b;padding:16px 20px;display:flex;justify-content:space-between;gap:12px;align-items:start}
+.dh h2{font-size:24px}.dh button{border-color:#14120b59;background:transparent;color:#14120b;flex:none}.dh button:hover{border-color:#14120b}
+.db{padding:20px 20px 28px;display:grid;gap:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#eS a{color:inherit;font-weight:600;display:inline-block;padding:10px 16px 6px 0}
+.lk{margin:6px 0 0;padding:0;list-style:none;font-size:14px}.lk a{color:inherit}.lk li{padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:520px;background:#14120b;color:#fff;padding:8px 8px 8px 18px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:9;border-radius:14px;border:1px solid #5a543f;box-shadow:0 12px 36px #0006;min-height:54px}
+#toast.on{display:flex}#toast button{border-color:var(--sun);color:var(--sun);background:transparent}
+@media(max-width:600px){h2{font-size:23px}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.li{grid-template-columns:36px minmax(0,1fr) auto;gap:2px 12px}.li>span:nth-of-type(2){grid-column:3;grid-row:1;font-size:14px;color:var(--mute)}.li>b{grid-column:2;grid-row:1}.li>.lg{grid-row:1/3}.li>.tp{grid-column:2;grid-row:2}.li>.st{grid-column:3;grid-row:2}.li>span:nth-of-type(2),.li>.st{justify-self:end}.lw{grid-template-columns:minmax(0,1fr);gap:0}.lw .go{padding-left:64px;margin-top:-8px}.jr{grid-template-columns:40px 36px minmax(0,1fr)}.jr input{margin:9px}.jr>button,.jr>.msg{grid-column:3;justify-self:start;margin-top:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.500 4.500 0 0 0 6.500 0l3-3a4.600 4.600 0 0 0-6.500-6.500l-1 1M14 10a4.500 4.500 0 0 0-6.500 0l-3 3a4.600 4.600 0 0 0 6.500 6.500l1-1"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9s.5-6 3.500-9z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol><symbol id="i-ch" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.700 10.500l6.600-4M8.700 13.500l6.600 4"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.500-4L3 9.500M3 4v5.500h5.500M4 13a8 8 0 0 0 14.500 4l2.500-2.500M21 20v-5.500h-5.500"/></symbol><symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol><symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16zM13.500 6.500l4 4"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 12.500l5 5L20 6.500"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol></svg>
+<header><div class="h1b"><div class="w r1">
+<div class="br"><img id="logo" alt="" hidden><span class="mk" id="mk" aria-hidden="true">L</span><div><h1 id="h1">Lịch social chéo</h1><label for="pj" id="pjL" hidden><span class="vh">Dự án</span><select id="pj"></select></label><p id="sum">Đang tải lịch…</p></div></div>
+<div class="mid"><div class="nums" id="nums"></div><div class="bar" id="bar" role="img" aria-label="Tiến độ"></div><div class="scan" id="scan" hidden><span id="scT" role="status"></span><button id="scB" type="button" hidden>Xem thay đổi</button></div></div>
+<div class="act"><button id="inst" type="button" hidden>Cài thành app</button><button id="pjY" type="button" title="Đồng bộ sheet" hidden><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg><span>Đồng bộ sheet</span></button><button id="pjS" type="button" title="Cài đặt dự án" hidden><svg class="i" aria-hidden="true"><use href="#i-set"/></svg><span>Cài đặt</span></button><button id="pjN" type="button" title="Thêm dự án"><svg class="i" aria-hidden="true"><use href="#i-add"/></svg><span>Thêm dự án</span></button></div>
+</div></div><div class="h2b"><div class="w"><nav id="nav" aria-label="Chế độ xem"><a class="all" href="#tong-quan"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Tất cả dự án</a><a href="#lich"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Lịch tuần</a><a href="#ra-lenh"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Ra lệnh</a><a href="#ma-tran"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Ma trận link</a><a href="#website"><svg class="i" aria-hidden="true"><use href="#i-web"/></svg>Bài website</a><a href="#danh-sach"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Danh sách bài</a><a href="#link"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Gom link</a><a href="#kenh"><svg class="i" aria-hidden="true"><use href="#i-ch"/></svg>Kênh</a></nav></div></div></header>
+<main class="w" id="view"><p class="empty">Đang tải dữ liệu…</p></main>
+
+<dialog id="ed" aria-labelledby="eT"><div class="dh"><div><h2 id="eT"></h2><div id="eS"></div></div><button id="eX" type="button">Đóng</button></div>
+<div class="db">
+<div class="two"><label for="eDate">Ngày đăng<input type="date" id="eDate"></label><label for="eStatus">Trạng thái<select id="eStatus"></select></label></div>
+<label for="eTopic">Chủ đề<input id="eTopic"></label>
+<div><b>Link phải có trong bài</b><ul class="lk" id="eLinks"></ul></div>
+<label for="eText">Nội dung bài<textarea id="eText" placeholder="Viết nội dung ở đây"></textarea></label>
+<div id="eCheck"></div>
+<div class="row"><button id="eAI" type="button" hidden>Claude viết bài</button><button id="eIns" type="button">Chèn link còn thiếu</button><button id="eCopy" type="button">Chép nội dung</button></div>
+<label for="eUrl">Link bài sau khi đăng<input id="eUrl" type="url" placeholder="https://"></label>
+<label for="eNote">Ghi chú<input id="eNote"></label>
+<p class="msg bad" id="eErr" role="alert"></p>
+<div class="row"><button class="p" id="eSave" type="button">Lưu</button><button id="eOk" type="button">Lưu và duyệt</button></div>
+</div></dialog>
+
+<dialog id="sh" aria-labelledby="sT"><div class="dh"><h2 id="sT">Dời lịch</h2><button id="sX" type="button">Đóng</button></div><div class="db">
+<p class="msg">Dời mọi bài chưa đăng từ ngày chọn trở đi. Bài đã đăng giữ nguyên.</p>
+<div class="two"><label for="sFrom">Từ ngày<input type="date" id="sFrom"></label><label for="sN">Số ngày (âm là lùi về trước)<input type="number" id="sN" value="7"></label></div>
+<p class="msg" id="sMsg"></p><div><button class="p" id="sGo" type="button">Dời lịch</button></div></div></dialog>
+<dialog id="np" aria-labelledby="nT"><div class="dh"><h2 id="nT">Thêm dự án</h2><button id="nX" type="button">Đóng</button></div><div class="db">
+<label for="nL">Link Google Sheet<input id="nL" type="url" placeholder="https://docs.google.com/spreadsheets/d/…"></label>
+<p class="msg">Sheet cần theo file mẫu đi kèm app: cột "Mã", "Link social" và các cặp cột có tiêu đề "Link chéo". App không đọc cột User, Email, Pass.</p>
+<div><button class="p" id="nR" type="button">Đọc sheet</button></div>
+<p class="msg" id="nM" role="status"></p>
+<div class="sec" id="nP" hidden><p class="big" id="nC"></p><p class="msg" id="nD"></p>
+<label for="nN">Tên dự án<input id="nN"></label>
+<div class="two"><label for="nS">Bắt đầu đăng<input type="date" id="nS"></label><label for="nK">Số bài mỗi ngày<input type="number" id="nK" min="1" value="3"></label></div>
+<label class="ck" for="nW"><input type="checkbox" id="nW" checked>Nghỉ thứ bảy và chủ nhật</label>
+<label for="nO">Chủ đề, mỗi dòng một cái<textarea id="nO"></textarea></label><p class="msg">Gợi ý sẵn chủ đề thương hiệu, bạn sửa tùy ý. Dòng đầu dùng cho bài dẫn về trang chủ.</p>
+<p class="msg" id="nE"></p><div><button class="p" id="nG" type="button">Tạo dự án</button></div></div></div></dialog>
+
+<dialog id="ps" aria-labelledby="pT"><div class="dh"><h2 id="pT">Cài đặt dự án</h2><button id="pX" type="button">Đóng</button></div><div class="db">
+<label for="pN">Tên dự án<input id="pN"></label><label for="pL">Link Google Sheet<input id="pL" type="url"></label><label for="pR">Số bài share website mỗi ngày<input id="pR" type="number" min="1"></label><label class="ck" for="pBr"><input type="checkbox" id="pBr">Chữ gắn link luôn đúng là tên dự án</label><label class="ck" for="pBo"><input type="checkbox" id="pBo">Đã cài tác vụ đăng bài trên máy (xem CAI-DAT.md)</label><label class="ck" for="pU" id="pUl"><input type="checkbox" id="pU">Claude tự đăng bài đã duyệt, 9 giờ sáng mỗi ngày</label><label for="pB">Thông tin thương hiệu để Claude viết bài<textarea id="pB" placeholder="Địa chỉ, dịch vụ, chính sách, điểm mạnh có thật"></textarea></label><p class="msg">Claude chỉ được dùng số liệu có trong ô này. Để trống thì bài viết sẽ chung chung.</p><label class="ck" for="pQ"><input type="checkbox" id="pQ">Tự quét sheet khi mở app và lúc 0 giờ đêm</label><p class="msg">Tự quét chỉ thêm bài share mới và cập nhật bài đã đăng. Thay đổi về kênh, ma trận hoặc xóa bài thì app chờ bạn xem.</p><p class="msg" id="pM" role="status"></p><div class="row"><button class="p" id="pV" type="button">Lưu</button><a id="pA" target="_blank" rel="noopener" style="color:inherit">Mở Google Sheet</a></div>
+<div class="sec"><h3>Xóa dự án</h3><p class="msg">Xóa toàn bộ bài và kênh của dự án trong app, không lấy lại được. Google Sheet không bị ảnh hưởng.</p><label for="pD">Gõ đúng tên dự án để xóa<input id="pD" autocomplete="off"></label><div><button id="pK" type="button" disabled>Xóa dự án</button></div></div></div></dialog>
+<dialog id="sy" aria-labelledby="yT"><div class="dh"><h2 id="yT">Đồng bộ sheet</h2><button id="yX" type="button">Đóng</button></div><div class="db">
+<p class="msg" id="yM" role="status"></p><div><button id="yR" type="button">Kiểm tra lại</button></div>
+<div class="sec" id="yA" hidden><h3>Lấy từ sheet về app</h3><p class="msg">Dùng khi bạn vừa sửa sheet. Nội dung đã viết được giữ lại.</p><ul class="dl" id="yAl"></ul><div class="two" id="yF"><label for="yS">Bắt đầu share bài website<input type="date" id="yS"></label><label for="yK">Số bài share mỗi ngày<input type="number" id="yK" min="1" value="3"></label></div><label class="ck" for="yD" id="yDl"><input type="checkbox" id="yD"><span id="yDt"></span></label><div><button class="p" id="yG" type="button">Lấy từ sheet</button></div></div>
+<div class="sec" id="yB" hidden><h3>Ghi từ app lên sheet</h3><p class="msg">Dùng khi bạn vừa sửa kênh hoặc đăng bài trong app. Chỉ các ô dưới đây bị thay đổi.</p><ul class="dl" id="yBl"></ul><div><button class="p" id="yW" type="button">Ghi lên sheet</button></div></div></div></dialog>
+
+<dialog id="ce" aria-labelledby="cT"><div class="dh"><div><h2 id="cT"></h2><div id="cS"></div></div><button id="cX" type="button">Đóng</button></div><div class="db">
+<label for="cU">Link trang<input id="cU" type="url" placeholder="https://"></label><p class="msg" id="cH">Nền tảng lỗi thì dán link nền tảng thay thế vào đây.</p>
+<label for="cN">Tên kênh<input id="cN"></label>
+<div class="two"><label for="cK">Kiểu chèn link<select id="cK"><option value="raw">Link trần</option><option value="anchor">Gắn vào chữ</option></select></label><label for="cG">Giới hạn ký tự (0 là không giới hạn)<input id="cG" type="number" min="0"></label></div>
+<label for="cO">Ghi chú<input id="cO"></label>
+<label class="ck" for="cF"><input type="checkbox" id="cF">Tạm dừng kênh này</label><p class="msg">Kênh tạm dừng thì bài của kênh không còn trong lịch, và bài kênh khác không phải chèn link tới nó. Bỏ tạm dừng là bài quay lại lịch.</p>
+<label class="ck" for="cZ" id="cZl" hidden><input type="checkbox" id="cZ" checked><span id="cZt"></span></label>
+<p class="msg bad" id="cE" role="alert"></p><div><button class="p" id="cV" type="button">Lưu kênh</button></div></div></dialog>
+<dialog id="tr" aria-labelledby="trT"><div class="dh"><h2 id="trT">Bật phiên trực</h2><button id="trX" type="button">Đóng</button></div><div class="db">
+<p class="msg bad" id="trM" role="status"></p>
+<p style="margin:0">Phiên trực còn đó thì chỉ cần mở ứng dụng Claude rồi bấm lại. Đã xóa phiên trực thì làm như sau:</p>
+<ol style="margin:0;padding-left:22px;display:grid;gap:6px"><li>Bấm Chép lệnh trực.</li><li>Trong ứng dụng Claude, mở phiên mới ở thư mục <b id="trD"></b>.</li><li>Dán lệnh vào khung chat rồi gửi.</li><li>Phiên đó báo đã nhận trực thì quay lại đây bấm lại nút lúc nãy.</li></ol>
+<label for="trC">Lệnh trực<textarea id="trC" readonly style="min-height:76px"></textarea></label>
+<div><button class="p" id="trY" type="button">Chép lệnh trực</button></div></div></dialog>
+<div id="toast" role="status"><span id="tM"></span><button id="tU" type="button">Hoàn tác</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* Người cài điền 2 dòng dưới, xem CAI-DAT.md. Đường dẫn thư mục dùng dấu / */
+const APP_URL='__APP_URL__';
+const APP_DIR='__APP_DIR__';
+const TASK='dang-social-cheo',cfg=(v,x)=>v.startsWith('__')?x:v;
+/* dự án đã cài tác vụ đăng bài trên máy (bật trong Cài đặt dự án) */
+const bot=()=>!!pj()?.bot;
+const ST={todo:'Chưa viết',review:'Chờ duyệt',approved:'Đã duyệt',posted:'Đã đăng',error:'Lỗi'};
+const DN=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+const D=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
+const F=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return F(d)};
+const mon=s=>add(s,-((D(s).getDay()+6)%7)),dm=s=>D(s).getDate()+'/'+(D(s).getMonth()+1),today=()=>F(new Date());
+let db=null,posts=[],chs=[],gotP=false,gotC=false,week=null,cur=null,prj=[],gotJ=false,pid='',uns=[],undo=null,tt=0,pend=null;
+const fl={q:'',s:'',c:'',k:''};
+const pj=()=>prj.find(x=>x.id===pid),P=p=>(pj()?.root?'':'projects/'+pid+'/')+p,LK=c=>pj()?.links?.[c]||{};
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+const ch=c=>chs.find(x=>x.id===c)||{id:c,name:LK(c).name||c,url:LK(c).url||''};
+const url=c=>LK(c).url||ch(c).url||'',nm=c=>c==='H'?'Trang chủ '+host(url('H')):ch(c).name;
+const ok=u=>/^https?:\/\/\S+$/.test(u||''),aTo=(u,x,k='')=>ok(u)?`<a class="${k}" href="${esc(u)}" target="_blank" rel="noopener">${x}</a>`:'';
+const goP=p=>p.status==='posted'&&ok(p.url)?aTo(p.url,'Xem bài đã đăng'+I('out'),'go'):aTo(url(p.ch),'Mở '+esc(nm(p.ch))+I('out'),'go');
+const I=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const BR=[['youtube','#e6002d','<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>'],['spoutible','#0f7f8c'],['safechat','#2457c5'],['ofuse','#c2417a'],['x.com','#0f0f0f','X'],['ameba','#2b7d2b'],['pinterest','#bd081c'],['blogger','#d9560b'],['threads','#0f0f0f','@'],['tooter','#7a3fc0'],['firstory','#b8472a'],['blockdit','#2d5be0'],['bsky','#0a6fe0'],['scoop','#4c7a0c'],['vimeo','#0d7ca8'],['soundcloud','#d14a00'],['mastodon','#5a4bd8'],['mstdn','#5a4bd8'],['discord','#4b57d6'],['issuu','#d63a2f']];
+const lg=c=>lgu(url(c),nm(c)||c),lgu=(u,nm0)=>{const h=host(u),b=BR.find(x=>h===x[0]||(x[0]!=='x.com'&&h.includes(x[0]))),n=h||nm0||'?';return `<span class="lg" style="--k:${b?b[1]:'#5b5646'}" title="${esc(nm0)}" aria-hidden="true">${b?.[2]||esc(n.replace(/^(open|www|studio)\./,'')[0].toUpperCase())}</span>`};
+const tag=s=>`<span class="st ${esc(s)}">${esc(ST[s]||s)}</span>`;
+const web=p=>p.kind==='share',mch=()=>chs.filter(c=>!c.sub);
+const live=p=>web(p)?['W']:p.codes.filter(c=>!ch(c).off),act=p=>p.status==='posted'||(!ch(p.ch).off&&live(p).length>0),ptag=p=>act(p)?tag(p.status):'<span class="st off">Tạm dừng</span>';
+const tgt=p=>web(p)?'bài '+p.anchor:live(p).map(c=>c==='H'?'Trang chủ':ch(c).name).join(', ');
+
+function toast(m,u){$('tM').textContent=m;undo=u||null;$('tU').hidden=!u;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),u?9000:4000)}
+$('tU').onclick=async()=>{const u=undo;undo=null;$('toast').classList.remove('on');if(u)try{for(const[path,v]of u)await put(()=>db.doc(path).update(v));week=null;draw();toast('Đã hoàn tác')}catch(e){toast('Chưa hoàn tác được, thử lại sau')}};
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function put(fn){for(let i=0;;i++)try{return await fn()}catch(e){if(i>4||!['unavailable','resource_exhausted'].includes(e?.code))throw e;await wait(800*2**i+Math.random()*400)}}
+async function many(a,fn,tick){let i=0,n=0;const run=async()=>{while(i<a.length){const x=a[i++];await put(()=>fn(x));tick?.(++n,a.length)}};await Promise.all([run(),run(),run()])}
+
+function head(){
+ const J=pj();$('h1').textContent=J?J.name:'Lịch social chéo';$('logo').hidden=true;$('mk').hidden=false;$('mk').textContent=(J?.name||'L').trim()[0].toUpperCase();
+ $('pjL').hidden=$('pjS').hidden=$('pjY').hidden=!J;const A=posts.filter(act);$('pj').innerHTML=prj.map(x=>`<option value="${esc(x.id)}"${x.id===pid?' selected':''}>${esc(x.name)}</option>`).join('');
+ const n=A.length,k=s=>A.filter(p=>p.status===s).length,t=today(),off=posts.length-n;
+ const late=A.filter(p=>p.status!=='posted'&&p.date<t).length,nx=A.filter(p=>p.status!=='posted'&&p.date>=t).sort((a,b)=>a.date.localeCompare(b.date))[0];
+ const td=A.filter(p=>p.date===t&&p.status!=='posted').length;
+ $('sum').textContent=!n?'Chưa có bài nào trong lịch':td?`Hôm nay cần đăng ${td} bài`:nx?`Bài kế tiếp: ${DN[D(nx.date).getDay()].toLowerCase()}, ${dm(nx.date)}`:'Không còn bài nào sắp tới';
+ $('bar').innerHTML=n?`<i style="width:${k('posted')/n*100}%;background:#14120b"></i><i style="width:${k('approved')/n*100}%;background:#d5190f"></i>`:'';
+ $('bar').setAttribute('aria-label',`Đã đăng ${k('posted')} trên ${n} bài`);
+ $('nums').innerHTML=[[`${k('posted')}/${n}`,'đã đăng','#14120b'],[k('approved'),'đã duyệt','#d5190f'],[k('review'),'chờ duyệt'],[k('todo'),'chưa viết'],...(late?[[late,'quá hạn']]:[]),...(k('error')?[[k('error'),'lỗi']]:[]),...(off?[[off,'tạm dừng']]:[])].map(([a,b,c])=>`<span${c?` class="k" style="--k:${c}"`:''}><b>${a}</b>${b}</span>`).join('');
+}
+/* Trang chủ: tổng hợp mọi dự án */
+const sum={},isHome=()=>!views[location.hash.slice(1)]||location.hash==='#tong-quan';
+function stat(J){const s=J.id===pid&&gotP&&gotC?{posts,chs}:sum[J.id];if(!s)return null;const off=new Set(s.chs.filter(c=>c.off).map(c=>c.id)),T=today(),run=s.chs.filter(c=>!c.off);
+ const A=s.posts.filter(p=>p.status==='posted'||(!off.has(p.ch)&&(p.kind==='share'||(p.codes||[]).some(c=>!off.has(c))))),k=x=>A.filter(p=>p.status===x).length,un=A.filter(p=>p.status!=='posted');
+ return{n:A.length,run,posted:k('posted'),approved:k('approved'),review:k('review'),todo:k('todo'),error:k('error'),late:un.filter(p=>p.date<T).length,td:un.filter(p=>p.date===T).length,q:un.filter(p=>p.now&&p.status==='approved'&&!p.url).length,login:run.filter(c=>!c.sub&&!c.login).length,next:un.filter(p=>p.date>=T).sort((a,b)=>a.date.localeCompare(b.date)||a.ch.localeCompare(b.ch)),ch:c=>s.chs.find(x=>x.id===c)||{id:c,name:c}}}
+let sumB=false;async function loadSum(){if(sumB||!db)return;sumB=true;try{for(const J of prj.slice()){if(J.id===pid&&gotP&&gotC)continue;const b=J.root?'':'projects/'+J.id+'/',g=async c=>(await put(()=>db.collection(b+c).get())).docs.map(d=>({...d.data(),id:d.id}));try{const[p,c]=await Promise.all([g('posts'),g('channels')]);sum[J.id]={posts:p,chs:c.sort((x,y)=>x.order-y.order)};if(isHome())draw()}catch(e){}}}finally{sumB=false}}
+setInterval(()=>{if(!document.hidden&&isHome()&&prj.length>1)loadSum()},60000);
+const when=d=>d===today()?'hôm nay':d===add(today(),1)?'ngày mai':DN[D(d).getDay()].toLowerCase()+', '+dm(d);
+const bars=(o)=>o.n?`<i style="width:${o.posted/o.n*100}%;background:${o.c||'var(--solid)'}"></i><i style="width:${o.approved/o.n*100}%;background:#d5190f"></i>`:'';
+function homeHead(S){const o={n:0,posted:0,approved:0,review:0,todo:0,error:0,late:0,run:0,c:'#14120b'};S.forEach(([,s])=>{if(s){for(const k of ['n','posted','approved','review','todo','error','late'])o[k]+=s[k];o.run+=s.run.length}});
+ $('h1').textContent='Lịch social chéo';$('logo').hidden=true;$('mk').hidden=false;$('mk').innerHTML=I('ch');$('pjL').hidden=$('pjS').hidden=$('pjY').hidden=$('scan').hidden=true;
+ $('sum').textContent=`${prj.length} dự án, ${o.run} kênh đang chạy`;$('bar').innerHTML=bars(o);$('bar').setAttribute('aria-label',`Đã đăng ${o.posted} trên ${o.n} bài`);
+ $('nums').innerHTML=[[o.posted+'/'+o.n,'đã đăng','#14120b'],[o.approved,'đã duyệt','#d5190f'],[o.review,'chờ duyệt'],[o.todo,'chưa viết'],...(o.late?[[o.late,'quá hạn']]:[]),...(o.error?[[o.error,'lỗi']]:[])].map(([a,b,c])=>`<span${c?` class="k" style="--k:${c}"`:''}><b>${a}</b>${b}</span>`).join('')}
+function homeV(){const S=prj.map(J=>[J,stat(J)]);homeHead(S);
+ const card=([J,s])=>{const h=host(J.links?.H?.url),todo=[];if(s){const r='#d5190f',y='#e0b400';if(s.late)todo.push([r,s.late+' bài quá hạn']);if(s.error)todo.push([r,s.error+' bài lỗi']);if(s.login)todo.push([r,s.login+' kênh cần đăng nhập']);if(seenS[J.id]?.err)todo.push([r,'Chưa quét được sheet']);if(s.review)todo.push([y,s.review+' bài chờ bạn duyệt']);if(s.q)todo.push([y,s.q+' bài đang chờ Claude đăng']);if(s.next[0]){const n=s.next.filter(p=>p.date===s.next[0].date).length;todo.push(['var(--solid)',`Kế tiếp: ${n} bài, ${when(s.next[0].date)}`])}else todo.push(['var(--line)','Không còn bài nào sắp tới'])}
+  return `<article class="pc"><button class="pt" data-g="${esc(J.id)}"><span class="mk" aria-hidden="true">${esc((J.name||'?').trim()[0].toUpperCase())}</span><span><b>${esc(J.name)}</b><small>${esc(h||'Chưa có website')}</small></span></button>`+(s?`<div class="pi"><div class="pn"><b>${s.posted}/${s.n}</b><span>bài đã đăng</span></div><div class="bar">${bars(s)}</div><div class="pq"><span><b>${s.approved}</b>đã duyệt</span><span><b>${s.review}</b>chờ duyệt</span><span><b>${s.todo}</b>chưa viết</span></div><div class="lgs">${s.run.slice(0,12).map(c=>lgu(J.links?.[c.id]?.url||c.url,c.name)).join('')}${s.run.length>12?`<span class="msg">và ${s.run.length-12} kênh nữa</span>`:''}</div><ul class="td">${todo.map(([k,x])=>`<li style="--k:${k}">${esc(x)}</li>`).join('')}</ul></div>`:'<div class="pi"><p class="msg">Đang tải…</p></div>')+`<div class="pf"><button class="p" data-g="${esc(J.id)}">Mở dự án</button><button data-g="${esc(J.id)}" data-h="ra-lenh">Ra lệnh</button></div></article>`};
+ const up=S.flatMap(([J,s])=>s?s.next.slice(0,8).map(p=>({J,p,c:s.ch(p.ch)})):[]).sort((a,b)=>a.p.date.localeCompare(b.p.date)).slice(0,8);
+ return `<div class="hm"><section><h2>Dự án</h2><div class="ps">${S.map(card).join('')}<button class="nw" data-a="new">${I('add')}Thêm dự án</button></div></section><section><h2>Sắp đăng</h2><div class="panel">${up.map(({J,p,c})=>`<button class="up" data-g="${esc(J.id)}" data-o="${esc(p.id)}"><time>${dm(p.date)}<small>${p.date===today()?'Hôm nay':DN[D(p.date).getDay()]}</small></time>${lgu(J.links?.[c.id]?.url||c.url,c.name)}<span><b>${esc(c.name)}</b> ${tag(p.status)}<small>${prj.length>1?esc(J.name)+': ':''}${esc(p.topic||p.anchor||'Chưa có chủ đề')}</small></span></button>`).join('')||'<p class="empty">Không có bài nào sắp tới.</p>'}</div></section></div>`}
+function enter(id,h,o){if(id!==pid){if(busy)return toast('Đang quét sheet, thử lại sau vài giây');go(id)}else try{localStorage.setItem('pid',id)}catch(e){}if(o){if(gotP&&gotC)setTimeout(()=>open(o));else pend={id:o}}location.hash=h||'lich'}
+const cell=p=>{const a=p.demo||act(p);return `<button class="${a?'cl '+esc(p.status):'st off'}" ${p.demo?'data-a="dcell"':`data-p="${esc(p.id)}"`} title="${esc(p.topic||'')}"><span>${a?esc(ST[p.status]||p.status):'Tạm dừng'}</span><small>${dm(p.date)}</small></button>`};
+/* Đăng nhập kênh: Claude mở trang trong trình duyệt của Claude, người dùng tự đăng nhập, Claude kiểm tra rồi đánh dấu */
+let lgW={},lgA='';
+const same=c=>chs.find(x=>x.id!==c.id&&x.login&&url(c.id)&&(dom(url(x.id))===dom(url(c.id))||x.name===c.name));
+const lgB=c=>{const i=esc(c.id),b=(k,x,p='')=>`<button data-l="${i}" data-k="${k}"${p}${lgW[c.id]?' disabled':''}>${x}</button>`;
+ if(c.login)return b('off',I('ok')+'Đã đăng nhập',' aria-pressed="true" title="Bấm nếu kênh đã bị đăng xuất"');
+ if(!url(c.id))return '';if(lgW[c.id])return b('','Đang gọi Claude');
+ if(c.ask?.s)return b('done','Tôi đăng nhập xong',' class="p"')+b('open','Mở lại trang');
+ return b('open',lgA===c.id?'Vẫn đăng nhập':'Cần đăng nhập')};
+const lgM=c=>{if(c.login)return '';if(!url(c.id))return '<p class="msg">Chưa có link trang. Bấm Sửa hoặc thay để điền link, rồi mới đăng nhập được.</p>';const o=same(c);
+ if(lgA===c.id&&o)return `<p class="msg bad">Trang này đang đăng nhập cho ${esc(nm(o.id))} ${esc(o.id)}. Đăng nhập tài khoản khác có thể làm ${esc(o.id)} bị đăng xuất.</p>`;
+ return c.ask?.s?`<p class="msg${c.ask.m?' bad':''}">${c.ask.m?esc(c.ask.m):c.ask.s==='check'?'Claude đang kiểm tra. Đúng tài khoản thì kênh tự chuyển sang Đã đăng nhập.':'Claude đang mở trang đăng nhập. Bạn đăng nhập trong trình duyệt của Claude, xong thì bấm nút trên.'}</p>`:''};
+async function lgGo(id,k){const c=ch(id),path=P('channels/'+id),up=v=>put(()=>db.doc(path).update(v));if(lgW[id])return;
+ if(k==='off'){try{await up({login:false,ask:''});toast(nm(id)+' chuyển về Cần đăng nhập',[[path,{login:true,ask:''}]])}catch(e){toast('Chưa lưu được, thử lại')}return}
+ if(k==='open'&&!c.ask?.s&&same(c)&&lgA!==id){lgA=id;return draw()}
+ lgA='';lgW[id]=1;draw();const at=new Date().toISOString(),who=`kênh ${nm(id)} (${id}), dự án ${pj().name}, trang ${url(id)}`;
+ const m=await sendC(k==='done'?`Kiểm tra đăng nhập ${who}. Tôi đã đăng nhập xong trong trình duyệt tích hợp. Đúng tài khoản thì ghi login = true và ask = "" vào ${path}.`:`Mở trang đăng nhập ${who}. Mở trong trình duyệt tích hợp và hiện lên để tôi tự đăng nhập. Nếu đã đăng nhập sẵn đúng tài khoản thì ghi login = true và ask = "" vào ${path}.`);
+ try{if(!m)await up({ask:{s:k==='done'?'check':'open',at,m:''}});toast(m?m+' Mở ứng dụng Claude rồi bấm lại.':k==='done'?'Claude đang kiểm tra '+nm(id):'Claude đang mở trang đăng nhập '+nm(id))}catch(e){toast('Chưa lưu được, thử lại')}
+ delete lgW[id];draw()}
+const views={
+ 'tong-quan':homeV,
+ 'lich'(){
+  const A=posts.filter(act);if(!A.length)return '<p class="empty">Mọi kênh đang tạm dừng. Mở mục Kênh để bật lại.</p>';
+  const ws=[...new Set(A.map(p=>mon(p.date)))].sort();
+  if(!week||!ws.includes(week))week=ws.find(w=>add(w,6)>=today()&&A.some(p=>mon(p.date)===w&&p.status!=='posted'))||ws[ws.length-1];
+  const ps=A.filter(p=>mon(p.date)===week),days=[0,1,2,3,4,5,6].map(i=>add(week,i)).filter((d,i)=>i<5||ps.some(p=>p.date===d));
+  return `<div class="row sp"><h2>Tuần ${dm(week)} đến ${dm(add(week,6))}</h2><button data-a="shift">Dời lịch</button></div>
+  <div class="weeks">${ws.map((w,i)=>{const a=A.filter(p=>mon(p.date)===w);return `<button data-w="${w}" aria-pressed="${w===week}"><b>Tuần ${i+1}</b>${dm(w)}, ${a.filter(p=>p.status==='posted').length}/${a.length} đã đăng<i><u style="width:${a.filter(p=>p.status==='posted').length/a.length*100}%"></u></i></button>`}).join('')}</div>`+
+  `<div class="board" style="--n:${days.length}">`+days.map(d=>{const q=ps.filter(p=>p.date===d).sort((a,b)=>a.ch.localeCompare(b.ch));return `<section class="day${d===today()?' now':''}${q.length?'':' e'}"><div class="dy"><h3>${dm(d)}</h3><span>${DN[D(d).getDay()]}${d===today()?', hôm nay':''}</span></div><div class="cards">${q.map(p=>`<div class="cw"><button class="c" data-p="${esc(p.id)}"><span class="hd">${lg(p.ch)}<b>${esc(nm(p.ch))}</b></span><span>${esc(p.topic||'Chưa có chủ đề')}</span><small>${web(p)?'Link share: '+esc(sh(p.link)):'Link tới '+esc(tgt(p))}</small>${ptag(p)}</button>${goP(p)}</div>`).join('')||'<div class="no">Không có bài</div>'}</div></section>`}).join('')+'</div>';
+ },
+ 'ma-tran'(){
+  const rs=(pj()?.rows||[]).slice().sort((a,b)=>a.n-b.n);let b='';const map={},cov={};
+  const chs=mch();posts.filter(p=>!web(p)).forEach(p=>{const n=+p.id.replace(/\D+/g,''),span=p.span||((ch(p.ch).max||1)>1&&p.codes[0]!=='H'?3:1),k=rs.filter(r=>r.n>=n&&r.n<n+span);if(!k.length)return;map[p.ch+'|'+k[0].n]={p,span:k.length};k.slice(1).forEach(r=>cov[p.ch+'|'+r.n]=1)});
+  rs.forEach(r=>{const x=esc(r.c)+' '+esc(r.c==='H'?'Trang chủ':nm(r.c));b+=`<tr><th scope="row">${aTo(url(r.c),x)||x}</th>`;chs.forEach(c=>{const m=map[c.id+'|'+r.n];
+   if(m)b+=`<td rowspan="${m.span}">${cell(m.p)}</td>`;
+   else if(!cov[c.id+'|'+r.n])b+=`<td class="self" title="${r.c===c.id?'Không tự link về chính mình':'Không có bài'}"></td>`});b+='</tr>'});
+  return `<h2>Ma trận link chéo</h2><p class="msg" style="margin-top:8px">Cột là kênh đăng bài, hàng là nơi được link tới. Ô cao nhiều hàng là một bài chứa cả nhóm link.</p><div class="scroll panel"><table class="mx"><thead><tr><th></th>${chs.map(c=>`<th scope="col">${lg(c.id)}${aTo(url(c.id),esc(c.name))||esc(c.name)}</th>`).join('')}</tr></thead><tbody>${b}</tbody></table></div>`;
+ },
+ 'website'(){const W=wsrc(),A=W.filter(p=>p.demo||act(p)),k=s=>A.filter(p=>p.status===s).length,n=new Set(W.map(p=>p.link)).size,has=posts.some(web);
+  const top='<div class="row sp"><h2>Bài website</h2>'+(has&&!demo?'<button data-a="demo">Xem bản mẫu</button>':'')+'</div>'+(demo?'<div class="dm"><span><b>Đây là dữ liệu mẫu</b> để xem giao diện. Bài và số liệu bên dưới không có thật, không được lưu và không được đăng.</span><button data-a="demo">Tắt bản mẫu</button></div>':'');
+  if(!n)return top+`<div class="panel es"><h3>Chưa có bài viết nào để share</h3><p class="msg">Điền link bài viết vào sheet, app sẽ tự chia bài cho các kênh và lên lịch.</p><ol><li><b>Mở Google Sheet</b>Mỗi cột ở phần Share social là một bài viết trên website.</li><li><b>Điền 2 ô</b>Ô Anchortext điền chữ gắn link, ô Link share ngay dưới điền link bài viết.</li><li><b>Bấm Đồng bộ sheet</b>Bài mới tự vào lịch và hiện thành một cột ở đây.</li></ol><div class="row"><button class="p" data-a="demo">Xem bản mẫu</button>${pj()?.sheetId?aTo(link(pj()),'Mở Google Sheet'+I('out'),'b'):''}</div></div>`;
+  return top+`<p class="msg" style="margin-top:6px">Mỗi cột là một bài viết trên website, mỗi hàng là một kênh share. Bấm vào ô để mở bài, bấm tên bài để mở bài viết, giữ chuột kéo ngang để xem thêm.</p><div class="wt"><div><b>${n}</b>bài viết đang share</div><div><b>${k('posted')}/${A.length}</b>lượt share đã đăng</div><div><b>${k('approved')}</b>đã duyệt, chờ đăng</div><div><b>${k('review')}</b>chờ bạn duyệt</div></div><label for="wq" style="max-width:420px">Tìm bài viết<input id="wq" type="search" placeholder="Anchor text hoặc link" value="${esc(wq)}"></label><div id="wt">${wtab()}</div>`},
+ 'danh-sach'(){return `<h2 style="margin-bottom:14px">Danh sách bài</h2><div class="filters"><label for="fq">Tìm<input id="fq" type="search" placeholder="Chủ đề hoặc nội dung" value="${esc(fl.q)}"></label><label for="fs">Trạng thái<select id="fs"><option value="">Tất cả</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}"${fl.s===k?' selected':''}>${v}</option>`).join('')}</select></label><label for="fc">Kênh<select id="fc"><option value="">Tất cả</option>${chs.map(c=>`<option value="${esc(c.id)}"${fl.c===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select></label><label for="fk">Loại bài<select id="fk"><option value="">Tất cả</option><option value="x"${fl.k==='x'?' selected':''}>Social chéo</option><option value="w"${fl.k==='w'?' selected':''}>Bài website</option></select></label></div><div class="row sp"><span class="msg" id="cnt"></span><button data-a="copy">Chép link đã đăng</button></div><div id="list" class="panel" style="margin-top:12px"></div>`},
+ 'kenh'(){const card=c=>{const a=posts.filter(p=>p.ch===c.id),k=a.filter(p=>p.status==='posted').length;return `<div class="ch"><div class="hd">${lg(c.id)}<div>${aTo(url(c.id),esc(c.name))||`<b>${esc(c.name)}</b>`}${c.sub&&c.name!==c.id?` <span class="msg">${esc(c.id)}</span>`:''}${c.off?' <span class="st off">Tạm dừng</span>':''}<small>${url(c.id)?'':'Chưa có link. '}${(c.max||1)>1?'Tối đa '+Number(c.max)+' link mỗi bài':'1 link mỗi bài'}, ${minW(c,1)?'250 chữ mỗi link':'tối đa '+Number(c.limit)+' ký tự'}, ${c.style==='anchor'?'gắn vào chữ':'link trần'}</small></div></div><div><div class="pb"><i style="width:${a.length?k/a.length*100:0}%"></i></div><small>${k}/${a.length} bài đã đăng${c.note?'. '+esc(c.note):''}</small></div><div class="row">${aTo(url(c.id),'Mở kênh'+I('out'),'b')}<button data-e="${esc(c.id)}">Sửa hoặc thay</button>${lgB(c)}</div>${lgM(c)}</div>`},m=mch(),s=chs.filter(c=>c.sub);return `<h2>${m.length} kênh chính</h2><p class="msg" style="margin:6px 0 16px">Muốn thêm hoặc bớt kênh thì sửa trong Google Sheet, rồi bấm Đồng bộ sheet.</p><div class="chs">${m.map(card).join('')}</div>`+(s.length?`<div class="row sp" style="margin:36px 0 14px"><h2>Social phụ</h2><div class="row"><button data-a="subon">Bật tất cả</button><button data-a="suboff">Tạm dừng tất cả</button></div></div><div class="chs">${s.map(card).join('')}</div>`:'')}
+};
+let lim=200;
+function rows(){const l=$('list');if(!l)return;const q=fl.q.toLowerCase();
+ const a=posts.filter(p=>(!fl.k||(fl.k==='w')===web(p))&&(!fl.s||p.status===fl.s)&&(!fl.c||p.ch===fl.c)&&(!q||(p.topic+' '+(p.content||'')+' '+nm(p.ch)).toLowerCase().includes(q))).sort((a,b)=>a.date.localeCompare(b.date)||a.ch.localeCompare(b.ch));
+ $('cnt').textContent=a.length+' bài';
+ l.innerHTML=a.slice(0,lim).map(p=>`<div class="lw"><button class="li" data-p="${esc(p.id)}">${lg(p.ch)}<span>${dm(p.date)}</span><b>${esc(nm(p.ch))}</b><span class="tp">${esc(p.topic||'Chưa có chủ đề')}</span>${ptag(p)}</button>${goP(p)}</div>`).join('')+(a.length>lim?`<p style="margin:16px"><button data-a="more">Xem thêm ${Math.min(200,a.length-lim)} bài</button></p>`:'')||'<p class="empty">Không có bài nào khớp bộ lọc.</p>'}
+let wq='';
+const sh=u=>{let s=String(u||'');try{s=decodeURI(s)}catch(e){}return s.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')};
+/* giữ chuột kéo ngang bảng */
+{let g=null;const V=$('view');V.addEventListener('mousedown',e=>{const w=e.target.closest('.wide');if(w&&!e.button&&e.offsetX>=0&&e.target!==w)g={w,x:e.clientX,l:w.scrollLeft,m:0}});
+addEventListener('mousemove',e=>{if(!g)return;if(!e.buttons){g.w.classList.remove('dg');g=null;return}const d=e.clientX-g.x;if(!g.m&&Math.abs(d)<6)return;g.m=1;g.w.classList.add('dg');g.w.scrollLeft=g.l-d});
+let hold=0;addEventListener('mouseup',()=>{if(g?.m){hold=Date.now();g.w.classList.remove('dg')}g=null});
+V.addEventListener('click',e=>{if(Date.now()-hold<80){e.preventDefault();e.stopImmediatePropagation()}},true);V.addEventListener('dragstart',e=>{if(e.target.closest?.('.wide'))e.preventDefault()})}
+let demo=false,showOff=false;
+/* dữ liệu mẫu, chỉ nằm trong bộ nhớ */
+function demoW(){const L=[...Array(16)].map((_,i)=>['bài viết mẫu số '+(i+1),'bai-mau-'+(i+1)]),o=[];
+ [false,true].forEach(s=>{const rs=chs.filter(c=>!!c.sub===s&&(!s||url(c.id)));L.slice(0,s?10:16).forEach(([a,l],j)=>rs.forEach((c,i)=>{const x=j*rs.length+i,all=rs.length*(s?10:16),r=x/all,st=s?(r<.3?'posted':r<.4?'approved':'todo'):x===17?'error':r<.45?'posted':r<.58?'approved':r<.68?'review':'todo';o.push({demo:1,id:'m'+s+x,kind:'share',sub:s,ch:c.id,art:col(8+j),anchor:a,link:'https://'+(host(url('H'))||'website.vn')+'/'+l,status:st,topic:'Bài mẫu',date:add(today(),Math.floor((r-(s?.4:.6))*(s?40:45)))})}))});return o}
+const wsrc=()=>demo?demoW():posts.filter(web);
+function wtab(){const W=wsrc(),q=wq.trim().toLowerCase();return [false,true].map(s=>{
+ const w=W.filter(p=>!!p.sub===s),all0=chs.filter(c=>!!c.sub===s),rs=all0.filter(c=>demo?!s||url(c.id):showOff||!c.off),hid=demo?0:all0.filter(c=>c.off).length;if(!all0.length)return '';const by={},m={};w.forEach(p=>{m[p.ch+'|'+p.art]=p;const a=by[p.art]=by[p.art]||{n:0,d:0};a.n++;if(p.status==='posted')a.d++;if(!a.p||p.status!=='posted')a.p=p});
+ const all=Object.keys(by).sort((a,b)=>a.length-b.length||(a<b?-1:1)),cs=all.filter(a=>!q||(by[a].p.anchor+' '+by[a].p.link).toLowerCase().includes(q));
+ const off=hid?`<button data-a="showoff">${showOff?'Ẩn':'Hiện'} ${hid} kênh tạm dừng</button>`:'',H=`<div class="row sp" style="margin-top:26px;min-height:44px"><h3 style="font-size:20px">${s?'Social phụ':'Social chính'} <span class="msg">${rs.length} kênh${all.length?', '+(q?cs.length+'/':'')+all.length+' bài viết':''}</span></h3>${off}</div>`;
+ if(!all.length)return H+`<p class="msg" style="margin-top:4px">Chưa có bài viết nào cho nhóm này trong sheet.</p>`;if(!cs.length)return H+'<p class="msg" style="margin-top:4px">Không có bài nào khớp.</p>';if(!rs.length)return H+'<p class="msg" style="margin-top:4px">Các kênh nhóm này đang tạm dừng.</p>';
+ const nw=innerWidth<=600?104:148;
+ return H+`<div class="wide" data-s="${s?'p':'c'}"><table class="mx wm" style="--cw:max(112px,calc((100cqw - ${nw}px) / 8));width:calc(${nw}px + ${cs.length} * var(--cw))"><colgroup><col style="width:${nw}px">${cs.map(()=>'<col style="width:var(--cw)">').join('')}</colgroup><thead><tr><th scope="col" style="vertical-align:bottom">Kênh</th>${cs.map(a=>{const x=by[a],l=x.p.link,go=demo?url('H'):l,u=`<span class="an" title="Cột ${esc(a)}: ${esc(x.p.anchor)}">${esc(x.p.anchor)}</span><span class="ul" title="${demo?'Bản mẫu nên mở trang chủ':esc(l)}"><span>${esc(sh(l).replace(/^[^/]+(?=\/.)/,''))}</span>${I('out')}</span>`;return `<th scope="col">${aTo(go,u,'hl')||u}<div class="pb"><i style="width:${x.d/x.n*100}%"></i></div><small>${x.d}/${x.n} đã đăng</small></th>`}).join('')}</tr></thead><tbody>${rs.map(c=>{const x=`<span class="rn">${lg(c.id)}<span>${esc(c.name)}${c.name===c.id?'':`<small>${esc(c.id)}</small>`}</span></span>`;return `<tr><th scope="row">${aTo(url(c.id),x)||x}</th>${cs.map(a=>{const p=m[c.id+'|'+a];return p?`<td>${cell(p)}</td>`:'<td class="self"></td>'}).join('')}</tr>`}).join('')}</tbody></table></div>`}).join('')}
+let shown='';
+function draw(){
+ const hm0=isHome();document.body.classList.toggle('home',hm0||(gotJ&&!prj.length));if(gotJ&&!prj.length){head();$('sum').textContent='Chưa có dự án nào';$('bar').innerHTML=$('nums').innerHTML='';$('view').innerHTML='<div class="empty"><p>Dán link Google Sheet để tạo dự án đầu tiên.</p><button class="p" data-a="new">Thêm dự án</button></div>';shown='';return}
+ if(hm0){if(!gotJ)return;$('view').innerHTML=homeV();shown='tong-quan';return}
+ if(!gotP||!gotC){if(gotJ&&shown==='tong-quan'){head();$('sum').textContent='Đang tải lịch…';$('view').innerHTML='<p class="empty">Đang tải dữ liệu…</p>';shown=''}return}head();scanUI();const h=location.hash.slice(1),v=views[h]?h:'lich';
+ document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));showTab();
+ if(!posts.length){$('view').innerHTML='<p class="empty">Dự án này chưa có bài. Vào Cài đặt dự án để cập nhật từ sheet.</p>';shown='';return}
+ if(v==='danh-sach'&&shown===v){rows();return}
+ const Q=()=>[...document.querySelectorAll('.scroll,.wide')],same=shown===v,sc=same?Q().map(x=>[x.scrollLeft,x.scrollTop]):[],ac=document.activeElement,fw=same&&ac?.id==='wq'?[ac.selectionStart,ac.selectionEnd]:null;$('view').innerHTML=views[v]();shown=v;if(v==='danh-sach')rows();if(v==='ra-lenh')prog();Q().forEach((x,i)=>{if(sc[i])[x.scrollLeft,x.scrollTop]=sc[i]});if(fw&&$('wq')){$('wq').focus();$('wq').setSelectionRange(...fw)}
+}
+addEventListener('hashchange',()=>{if(shown!=='tong-quan')shown='';draw();scrollTo(0,0);if(isHome())loadSum()});
+const showTab=()=>{const n=$('nav'),a=n.querySelector('[aria-current]');if(a&&shownT!==a.hash){shownT=a.hash;n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2}};let shownT='';
+$('view').addEventListener('input',e=>{const k={fq:'q',fs:'s',fc:'c',fk:'k'}[e.target.id];if(k){fl[k]=e.target.value;lim=200;rows()}else if(e.target.id==='wq'){wq=e.target.value;$('wt').innerHTML=wtab()}});
+$('view').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.g)enter(d.g,d.h,d.o);else if(d.p)open(d.p);else if(d.e)editCh(d.e);else if(d.w){week=d.w;draw()}
+ else if(d.l)lgGo(d.l,d.k);
+ else if(d.a==='new')newP();else if(d.a==='demo'){demo=!demo;wq='';draw();scrollTo(0,0)}else if(d.a==='showoff'){showOff=!showOff;draw()}else if(d.a==='dcell')toast('Đây là ô mẫu. Với bài thật, bấm vào là mở bài để đọc và duyệt.');
+ else if(d.a==='more'){lim+=200;$('list')?rows():draw()}
+ else if(d.a==='subon'||d.a==='suboff'){const off=d.a==='suboff',ops=[];b.disabled=true;for(const c of chs.filter(c=>c.sub&&!!c.off!==off&&(off||url(c.id)))){for(const o of chOps(c.id,{off},false))ops.push(o)}try{await run(ops);toast(off?'Đã tạm dừng social phụ':'Đã bật social phụ',back(ops))}catch(x){toast('Chưa lưu xong, thử lại')}b.disabled=false}
+ else if(d.a==='shift'){$('sFrom').value=week;smsg();$('sh').showModal()}
+ else if(d.a==='copy'){const t=posts.filter(p=>p.status==='posted'&&p.url).map(p=>p.id+'\t'+nm(p.ch)+'\t'+p.url).join('\n');if(!t)return toast('Chưa có bài nào được đăng');try{await navigator.clipboard.writeText(t);toast('Đã chép: ô trong sheet, kênh, link bài')}catch(x){toast('Trình duyệt không cho chép')}}
+});
+
+/* Trình soạn bài */
+const URLS=t=>(t.match(/https?:\/\/[^\s)\]]+/g)||[]).map(u=>u.replace(/[.,;!?]+$/,''));
+const needP=p=>web(p)?[['W',p.link]]:live(p).map(c=>[c,url(c)]),need=()=>needP(cur),labP=(p,c)=>c==='W'?p.anchor:nm(c),lab=c=>labP(cur,c);
+const words=t=>t.replace(/\]\(https?:[^)]*\)/g,'] ').replace(/https?:\/\/\S+/g,' ').split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length;
+/* 250 chữ cho mỗi link; kênh giới hạn ký tự quá ngắn thì không tính tối thiểu */
+const minW=(c,n)=>c.limit&&c.limit<1250?0:250*n;
+/* Dự án bật brandAnchor: chữ gắn link trong bài social chéo luôn đúng là tên thương hiệu; bài share website dùng anchor trong sheet */
+const brA=p=>!!pj()?.brandAnchor&&!web(p)&&p.style==='anchor',badA=(p,t)=>brA(p)?[...t.matchAll(/\[([^\]]*)\]\(https?:[^)]*\)/g)].map(x=>x[1].normalize('NFC')).filter(x=>x!==pj().name):[];
+const exam=(p,t)=>{const u=URLS(t),nd=needP(p),c=ch(p.ch),m=nd.filter(([,x])=>!u.includes(x)),ex=u.filter(x=>!nd.some(([,y])=>y===x));
+ const len=c.limit===280?[...t.replace(/https?:\/\/\S+/g,'x'.repeat(23))].length:[...t].length,wn=words(t),mw=minW(c,nd.length);return{m,ex,len,over:!!(c.limit&&len>c.limit),wn,mw,low:wn<mw,an:badA(p,t),c}};
+const errs=(p,t)=>{const r=exam(p,t);return[!t.trim()&&'chưa có nội dung',r.m.length&&'thiếu link '+r.m.map(([k])=>labP(p,k)).join(', '),r.ex.length&&'có link lạ',r.over&&`dài ${r.len}/${r.c.limit} ký tự`,r.low&&`mới ${r.wn}/${r.mw} chữ`,r.an.length&&`chữ gắn link phải là "${pj().name}", không phải "${r.an.join('", "')}"`].filter(Boolean)};
+const miss=()=>exam(cur,$('eText').value).m;
+function check(){
+ const t=$('eText').value,{m,ex,len,over,wn,mw,low,an,c}=exam(cur,t);
+ $('eCheck').innerHTML=`<p class="msg${over?' bad':''}">${len}${c.limit?'/'+c.limit:''} ký tự</p><p class="msg${low&&t.trim()?' bad':''}">${wn} chữ${mw?', tối thiểu '+mw+' chữ':', kênh này không tính số chữ tối thiểu'}</p>`+(t.trim()?(m.length?`<p class="msg bad">Còn thiếu link: ${esc(m.map(([k])=>lab(k)).join(', '))}</p>`:'<p class="msg">Đủ link yêu cầu</p>')+(ex.length?`<p class="msg bad">Có link ngoài ma trận: ${esc(ex.join(', '))}</p>`:'')+(an.length?`<p class="msg bad">Chữ gắn link phải là "${esc(pj().name)}", đang là: ${esc(an.join(', '))}</p>`:''):'');
+ $('eIns').disabled=!m.length;return{m,ex,over,low,wn,mw,an};
+}
+const vals=()=>({date:$('eDate').value,status:$('eStatus').value,topic:$('eTopic').value.trim(),content:$('eText').value,url:$('eUrl').value.trim(),note:$('eNote').value.trim()});
+const fill=v=>{$('eDate').value=v.date;$('eStatus').value=v.status;$('eTopic').value=v.topic||'';$('eText').value=v.content||'';$('eUrl').value=v.url||'';$('eNote').value=v.note||''};
+$('eStatus').innerHTML=Object.entries(ST).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+let base='',arm=false;
+function open(id,v){const p=posts.find(x=>x.id===id);if(!p)return;cur={...p};fill(p);base=JSON.stringify(vals());if(v)fill(v);arm=false;
+ $('eT').textContent=nm(p.ch);$('eS').textContent=`Ô ${p.id} trong sheet, ${p.style==='anchor'?'gắn link vào chữ: [chữ](link)':'link trần'}`;$('eS').insertAdjacentHTML('beforeend','<br>'+aTo(url(p.ch),'Mở '+esc(nm(p.ch)))+(web(p)?aTo(p.link,'Mở bài trên website'):'')+(p.status==='posted'?aTo(p.url,'Xem bài đã đăng'):''));
+ $('eLinks').innerHTML=need().map(([c,u])=>`<li><b>${esc(lab(c))}</b> ${u?aTo(u,esc(u))||esc(u):'<span class="bad">Sheet chưa có link này</span>'}</li>`).join('');$('eErr').textContent='';check();if(!$('ed').open)$('ed').showModal();$('ed').scrollTop=0}
+$('eText').oninput=check;
+$('eIns').onclick=()=>{const a=miss().filter(([,u])=>u).map(x=>lkT(cur,x));const t=$('eText').value.trimEnd();$('eText').value=(t?t+'\n\n':'')+a.join('\n');check()};
+$('eCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('eText').value);toast('Đã chép nội dung')}catch(e){$('eErr').textContent='Trình duyệt không cho chép. Bạn bôi đen rồi chép tay nhé.'}};
+function shut(){if(cur&&JSON.stringify(vals())!==base&&!arm){arm=true;$('eErr').textContent='Bài có thay đổi chưa lưu. Bấm Đóng lần nữa để bỏ.';return}cur=null;$('ed').close()}
+$('eX').onclick=shut;$('ed').addEventListener('cancel',e=>{e.preventDefault();shut()});
+async function save(ok){
+ const v=vals(),r=check(),err=m=>{$('eErr').textContent=m};if(ok)v.status='approved';
+ if(!ok&&v.status==='todo'&&v.content.trim())v.status='review';
+ if(!v.date)return err('Chọn ngày đăng.');
+ if(v.status==='approved'||v.status==='posted'){if(!v.content.trim())return err('Bài chưa có nội dung.');if(r.m.length)return err('Bài còn thiếu link, chưa duyệt được.');if(r.ex.length)return err('Bài có link ngoài ma trận, chưa duyệt được.');if(r.over)return err('Bài vượt số ký tự cho phép.');if(v.status==='approved'&&r.an.length)return err(`Chữ gắn link phải là "${pj().name}", dạng [${pj().name}](link).`);if(r.low)return err(`Bài mới ${r.wn} chữ, cần ít nhất ${r.mw} chữ.`)}
+ if(v.url&&!/^https:\/\/\S+$/.test(v.url))return err('Link bài phải bắt đầu bằng https://');
+ if(v.status==='posted'&&!v.url)return err('Dán link bài đã đăng trước khi đánh dấu.');
+ const old=JSON.parse(base),up={},pr={};for(const k in v)if(v[k]!==old[k]){up[k]=v[k];pr[k]=old[k]}
+ if(!Object.keys(up).length){cur=null;$('ed').close();return}
+ if(up.status&&cur.now){up.now='';pr.now=cur.now}
+ $('eSave').disabled=$('eOk').disabled=true;const id=cur.id;
+ try{await db.doc(P('posts/'+id)).update(up);cur=null;$('ed').close();toast('Đã lưu: '+ST[v.status].toLowerCase(),[[P('posts/'+id),pr]])}catch(e){err('Chưa lưu được. Nội dung vẫn còn ở đây, thử lại sau ít phút.')}
+ $('eSave').disabled=$('eOk').disabled=false}
+$('eSave').onclick=()=>save(false);$('eOk').onclick=()=>save(true);
+
+/* Claude viết bài */
+const lkT=(p,[c,u])=>c==='W'?(p.style==='anchor'?`[${p.anchor}](${u})`:p.anchor+': '+u):p.style==='anchor'?`[${c==='H'||brA(p)?pj().name:pj().name+' trên '+nm(c)}](${u})`:u;
+let sample=null,wr=null,cmdT='';const un=new Set,jf={d:'14',k:'',c:''};
+const ANG=['mở bằng một tình huống khách hay gặp','viết theo dạng hỏi và trả lời','đi từ một thắc mắc phổ biến rồi giải thích','kể cách đội ngũ làm việc từng bước','viết như lời nhắn gửi khách hàng cũ','nêu tiêu chí để khách tự kiểm tra','viết từ góc nhìn người mới biết tới đơn vị','so sánh cách làm vội và cách làm kỹ'];
+function ask(p){const c=ch(p.ch),nd=needP(p),J=pj(),mw=minW(c,nd.length),sib=posts.filter(x=>x.id!==p.id&&x.topic===p.topic&&x.content).slice(-4).map(x=>'- '+x.content.replace(/\s+/g,' ').slice(0,130));
+ return `Bạn viết bài đăng mạng xã hội bằng tiếng Việt cho ${J.name}, đăng trên ${c.name}.
+Chủ đề: ${p.topic}
+Cách triển khai: ${ANG[(p.id.split('').reduce((a,x)=>a*31+x.charCodeAt(0)|0,7)>>>0)%ANG.length]}.
+${p.note?'Ghi chú riêng của người đặt bài: '+p.note+'\n':''}
+<thong_tin_thuong_hieu>
+${J.brand||'(chưa có, không nêu thông tin cụ thể nào)'}
+</thong_tin_thuong_hieu>
+
+Độ dài: ${c.limit&&!mw?`TỐI ĐA ${c.limit} ký tự tính cả link và dấu cách, nên viết khoảng ${Math.max(60,c.limit-(c.limit===280?24*nd.length:nd.reduce((a,[,u])=>a+u.length+2,0))-(p.anchor&&p.kind?p.anchor.length+4:0)-40)} ký tự chữ`:`tối thiểu ${mw} chữ (mỗi tiếng là một chữ, không tính link), nên viết khoảng ${Math.round(mw*1.2)} chữ${c.limit?`, tối đa ${c.limit} ký tự`:''}`}.
+Link bắt buộc, mỗi link đúng một lần, chép y nguyên, đặt vào câu cho tự nhiên và nói rõ người đọc bấm vào để làm gì:
+${nd.map(x=>'- '+(x[0]==='W'?'bài viết trên website, chữ dẫn là "'+p.anchor+'"':x[0]==='H'?'trang chủ website':'trang '+nm(x[0])+' của '+J.name)+': '+x[1]).join('\n')}
+Cách ghi link: ${brA(p)?'gắn link vào đúng tên thương hiệu, luôn viết y nguyên ['+J.name+'](link). Trong ngoặc vuông chỉ có "'+J.name+'", không thêm chữ nào khác; lời mời bấm và tên trang đích viết ở phần câu bên ngoài ngoặc':p.style==='anchor'?'gắn vào chữ theo dạng [chữ dẫn](link)':'để link trần, có dấu cách hoặc xuống dòng trước và sau, không có dấu câu dính vào cuối link'}. Không thêm link nào khác.
+
+Quy tắc:
+- ${web(p)?'Bài này giới thiệu bài viết trên website theo chữ dẫn ở trên. Bạn chưa đọc bài đó, nên không nói bài có mục hay số liệu gì, chỉ chia sẻ hiểu biết chung chắc chắn đúng rồi mời đọc tiếp.':'Chỉ nói về thương hiệu: con người, cách làm việc, chính sách, dịch vụ khách hàng. Không giới thiệu, không liệt kê sản phẩm.'}
+- Chỉ dùng số liệu, địa chỉ, cam kết có trong thông tin thương hiệu. Không bịa số năm, số khách, tên khách, câu chuyện hay lời khách nói.
+- Giọng tự nhiên như người trong công ty viết, xưng "${J.name}" hoặc "chúng tôi". Câu ngắn, cụ thể. Không sáo rỗng, không dùng dấu gạch ngang dài, không in đậm, không tiêu đề có dấu #, không emoji.
+- Chia đoạn ngắn 2 đến 4 câu.
+${sib.length?'Đã có bài cùng chủ đề mở đầu như sau, hãy mở đầu và triển khai khác hẳn:\n'+sib.join('\n')+'\n':''}
+Chỉ trả về nội dung bài, không thêm lời dẫn hay giải thích.`}
+const tidy=s=>String(s||'').trim().replace(/^```\w*\n?|```$/g,'').replace(/\*\*/g,'').replace(/^#+\s*/gm,'').replace(/\s*—\s*/g,', ').trim();
+async function writeOne(p,signal){const q=ask(p);let s=tidy((await sample(q,{signal,cache:false})).text),e=errs(p,s);
+ if(e.length){const s2=tidy((await sample([{role:'user',content:q},{role:'assistant',content:s||'(trống)'},{role:'user',content:'Bài chưa đạt: '+e.join('; ')+'. Viết lại toàn bộ bài cho đạt, giữ mọi quy tắc. Chỉ trả về nội dung bài.'}],{signal,cache:false})).text),e2=errs(p,s2);if(e2.length<=e.length&&s2){s=s2;e=e2}}
+ const m=exam(p,s).m.filter(([,u])=>u);if(s&&m.length)s+='\n\n'+m.map(x=>lkT(p,x)).join('\n');if(!s)throw{code:'empty'};return s}
+const sayW=e=>({not_granted:'Bạn chưa cho phép app dùng Claude để viết. Bấm lại và chọn cho phép.',rate_limited:'Tài khoản Claude đang chạm giới hạn sử dụng. Đợi một lúc rồi bấm viết tiếp.',empty:'Claude không trả về nội dung.'})[e?.code]||'Claude chưa viết được. Thử lại sau ít phút.';
+async function writeMany(a){if(wr||!sample||!a.length)return;const id=pid,ac=new AbortController;wr={n:0,ok:0,t:a.length,ac,now:[],msg:''};const q=a.slice();let stop=null;draw();
+ const go1=async()=>{while(q.length&&!ac.signal.aborted&&pid===id){const p=q.shift();wr.now.push(p.id);prog();
+  try{const s=await writeOne(p,ac.signal),o=posts.find(x=>x.id===p.id);if(pid!==id||ac.signal.aborted)return;if(o&&!o.content&&o.status!=='posted'){await put(()=>db.doc(P('posts/'+p.id)).update({content:s,status:'review'}));wr.ok++}}
+  catch(e){if(ac.signal.aborted)return;stop=e;if(['not_granted','rate_limited'].includes(e?.code)||++wr.bad>2){ac.abort();return}}
+  wr.n++;wr.now=wr.now.filter(x=>x!==p.id);prog()}};
+ wr.bad=0;await Promise.all([go1(),go1()]);const d=wr;wr=null;last=`Đã viết ${d.ok}/${d.t} bài${d.ok?', đang chờ bạn đọc và duyệt':''}.${stop?' '+sayW(stop):''}`;toast(last);draw()}
+let last='';
+const prog=()=>{const e=$('jM');if(e)e.textContent=wr?`Đang viết ${wr.n+1>wr.t?wr.t:wr.n+1}/${wr.t}: ${wr.now.map(i=>i+' '+nm(posts.find(p=>p.id===i)?.ch)).join(', ')}. Giữ app mở.`:last};
+$('eAI').onclick=async()=>{const b=$('eAI'),id=cur.id;if($('eText').value.trim()&&b.dataset.y!=='1'){b.dataset.y='1';b.textContent='Bấm lần nữa để viết đè';return}
+ b.dataset.y='';b.disabled=true;b.textContent='Đang viết';$('eErr').textContent='';try{const s=await writeOne({...cur,topic:$('eTopic').value.trim()||cur.topic,note:$('eNote').value.trim()});if(cur?.id===id){$('eText').value=s;check()}}catch(e){if(cur?.id===id)$('eErr').textContent=sayW(e)}b.disabled=false;b.textContent='Claude viết bài'};
+
+/* Ra lệnh */
+const jobs=()=>{const T=today(),e=jf.d==='all'?'9':add(T,+jf.d);return posts.filter(p=>act(p)&&p.status!=='posted'&&p.date<=e&&(!jf.k||(jf.k==='w')===web(p))&&(!jf.c||p.ch===jf.c)).sort((a,b)=>a.date.localeCompare(b.date)||a.ch.localeCompare(b.ch))};
+const jw=p=>!p.content&&p.status!=='approved',jd=p=>p.content&&['review','error','todo'].includes(p.status)&&!errs(p,p.content).length,jp=p=>p.status==='approved'&&p.content;
+const cmd=a=>`Đăng giúp tôi ${a.length} bài đã duyệt trong app Lịch social chéo, dự án ${pj().name} (${cfg(APP_URL,'chưa điền link app')}).
+${a.map((p,i)=>`${i+1}. Ô ${p.id}, ${nm(p.ch)}, ngày ${dm(p.date)}: ${p.topic}`).join('\n')}
+Dùng trình duyệt tích hợp, kiểm tra đúng tài khoản trước khi đăng, đăng đúng nội dung đã duyệt. Đăng xong ghi link bài vào app và chuyển trạng thái Đã đăng. Bài nào lỗi thì bỏ qua và báo lại cho tôi.`;
+async function post(a){if(!a.length)return;cmdT=cmd(a);let ok=true;try{await navigator.clipboard.writeText(cmdT)}catch(e){ok=false}draw();toast(ok?'Đã chép lệnh. Dán vào khung chat Claude rồi gửi.':'Chưa chép được. Bôi đen lệnh bên dưới rồi chép.');$('cmd')?.scrollIntoView({block:'center'})}
+async function approve(a){const u=[];try{for(const p of a){await put(()=>db.doc(P('posts/'+p.id)).update({status:'approved',...(p.now?{now:''}:{})}));u.push([P('posts/'+p.id),{status:p.status}])}toast(`Đã duyệt ${u.length} bài`,u)}catch(e){toast(`Mới duyệt được ${u.length}/${a.length} bài`,u.length?u:null)}}
+/* Đăng ngay: gửi yêu cầu thẳng tới phiên Claude đang mở; không gọi được thì lịch 2 lần mỗi ngày (khoảng 9:37 và 15:37) vẫn đăng */
+let cm=null,cth='',cl=null;
+const cErr=e=>({consent_required:'Bạn chưa cho phép app gửi yêu cầu cho Claude.',rate_limited:'Đang gọi Claude quá nhanh, đợi một lúc.',claude_unavailable:'Phiên Claude phụ trách đang không mở.',no_session:'Phiên Claude phụ trách đang không mở.'})[e]||'Chưa gọi được Claude từ đây.';
+async function sendC(text){if(!cm)return cErr();
+ try{const s=await cm.canSendToClaude();if(s!=='available')return trF(s);const go1=async()=>cm.sendToClaude({anchor:await cm.anchorFor($('sum')),text});let r;
+  if(cth)try{r=await cm.sendToClaude({threadId:cth,text})}catch(e){if(!['not_found','reply_limit'].includes(e?.code))throw e;r=await go1()}else r=await go1();
+  cth=r.threadId;return ''}catch(e){return trF(e?.code)}}
+/* Không gọi được phiên trực thì hiện hộp chép lệnh; chưa cho phép hoặc gọi quá nhanh thì chỉ báo chữ */
+const trO=m=>{$('trM').textContent=m;$('trM').hidden=!m;$('trY').textContent='Chép lệnh trực';if(!$('tr').open)$('tr').showModal()},trF=c=>{const m=cErr(c);if(!['consent_required','rate_limited'].includes(c))trO(m);return m};
+$('trX').onclick=()=>$('tr').close();
+$('trD').textContent=cfg(APP_DIR,'cài app (chưa điền APP_DIR)');$('trC').value=`trực app Lịch social chéo ${cfg(APP_URL,'(chưa điền APP_URL)')} theo file huong-dan/truc-app.md`;
+$('trY').onclick=async()=>{const t=$('trC');try{await navigator.clipboard.writeText(t.value);$('trY').textContent='Đã chép, dán vào Claude'}catch(e){t.focus();t.select();$('trY').textContent='Chưa chép được, nhấn Ctrl+C'}};
+async function callC(a){const ids=a.map(p=>p.id),text=`Đăng ngay ${a.length} bài trong app Lịch social chéo, dự án ${pj().name}: ${a.map(p=>'ô '+p.id+' ('+nm(p.ch)+')').join(', ')}. Làm theo tác vụ ${TASK}, phần hàng chờ, chỉ các bài này.`.slice(0,1300);const m=await sendC(text);if(!m)cl={at:new Date(),ids};return m}
+const inQ=p=>!!p.now&&p.status==='approved'&&!p.url,jq=p=>bot()&&jp(p)&&!p.now&&!p.url&&!ch(p.ch)?.sub;
+async function queue(a,on){if(!a.length)return;const u=[],v=on?new Date().toISOString():'',c=on?callC(a):null;try{for(const p of a){await put(()=>db.doc(P('posts/'+p.id)).update({now:v}));u.push([P('posts/'+p.id),{now:p.now||''}])}if(on){toast(`Đang gọi Claude đăng ${u.length} bài`,u);const m=await c;toast(m?`${m} Đã xếp ${u.length} bài chờ lần kiểm tra tới.`:`Claude đã nhận lệnh đăng ${u.length} bài`,u);draw()}else toast(`Đã hủy đăng ngay ${u.length} bài`,u)}catch(e){toast(`Mới ${on?'xếp':'hủy'} được ${u.length}/${a.length} bài`,u.length?u:null)}}
+const slot=d=>d.getMinutes()===37&&[9,15].includes(d.getHours()),lastT=()=>{const d=new Date(Date.now()-40*6e4);d.setSeconds(0,0);while(!slot(d))d.setMinutes(d.getMinutes()-1);return d};
+const nextT=()=>{const d=new Date();d.setSeconds(0,0);do d.setMinutes(d.getMinutes()+1);while(!slot(d));return hm(d)+(F(d)===today()?'':' ngày mai')};
+const seenT=()=>{const J=pj();if(!bot())return'';const Q=posts.filter(inQ),q=Q.length,L=lastT(),wait=Q.some(p=>new Date(p.now)<L),d=J.seen&&new Date(J.seen),k=d&&!isNaN(d),got=cl&&Q.some(p=>cl.ids.includes(p.id)),old=wait&&!got&&(!k||d<L);return`<p class="msg">${q?`<b>${q} bài đang chờ đăng.</b> `:''}${k?`Claude kiểm tra lần cuối lúc ${hm(d)}, ${dm(F(d))}.`:''}${got?` <b>Claude đã nhận lệnh lúc ${hm(cl.at)}.</b>`:q&&!old?` Lần kiểm tra tới: khoảng ${nextT()}.`:''}${q&&old?' <span class="bad">Mở ứng dụng Claude trên máy để bài được đăng.</span>':''}</p>${q&&cm&&!got?`<button data-j="call">Gọi Claude đăng ${q} bài đang chờ</button>`:''}`};
+const runT=()=>{const r=pj()?.run,d=r&&new Date(r.at);return r&&!isNaN(d)?`<p class="msg"><b>Lần chạy gần nhất ${hm(d)}, ${dm(F(d))}:</b> đăng ${Number(r.ok)||0}, lỗi ${Number(r.bad)||0}, bỏ qua ${Number(r.skip)||0}. ${esc(r.msg||'')}</p>`:''};
+const picked=()=>jobs().filter(p=>!un.has(p.id));
+let how=false;$('view').addEventListener('toggle',e=>{if(e.target.id==='how')how=e.target.open},true);
+views['ra-lenh']=()=>{const A=jobs(),S=picked(),w=S.filter(jw),d=S.filter(jd),p1=S.filter(jp),pq=S.filter(jq),op=(v,x,k)=>`<option value="${v}"${jf[k]===v?' selected':''}>${esc(x)}</option>`;
+ return `<h2>Ra lệnh</h2><div class="filters" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label for="jd">Bài cần đăng<select id="jd">${op('0','Hôm nay và quá hạn','d')}${op('7','Trong 7 ngày tới','d')}${op('14','Trong 14 ngày tới','d')}${op('all','Tất cả','d')}</select></label><label for="jk">Loại bài<select id="jk">${op('','Tất cả','k')}${op('x','Social chéo','k')}${op('w','Bài website','k')}</select></label><label for="jc">Kênh<select id="jc">${op('','Tất cả','c')}${chs.filter(c=>!c.off).map(c=>op(c.id,c.name,'c')).join('')}</select></label></div>
+ <div class="jobs"><div><h3>${I('pen')}Viết bài</h3><p class="msg">${sample?'Claude viết ngay trong app, xong chuyển sang chờ duyệt.':'App chưa gọi được Claude ở đây. Mở app bằng tài khoản Claude để viết.'}</p>${wr?'<button data-j="stop">Dừng viết</button>':`<button class="p" data-j="write"${w.length&&sample?'':' disabled'}>Viết ${w.length} bài</button>`}</div>
+ <div><h3>${I('ok')}Duyệt bài</h3><p class="msg">Bạn đọc trước rồi duyệt.${pj().autopost?' Duyệt là đồng ý cho Claude tự đăng khi tới ngày.':''} Bài thiếu link hoặc thiếu chữ không được tính.</p><button class="p" data-j="ok"${d.length?'':' disabled'}>Duyệt ${d.length} bài</button></div>
+ <div><h3>${I('send')}Đăng bài</h3><p class="msg">${pj().autopost?'Claude tự đăng bài đã duyệt tới ngày, khoảng 9 giờ 40 sáng, có thêm một lượt khoảng 15 giờ 40. Muốn sớm hơn thì bấm Đăng ngay.':bot()?'Tự đăng theo lịch đang tắt. Bấm Đăng ngay thì Claude vẫn được gọi để đăng liền.':'Chép lệnh rồi dán vào khung chat Claude, Claude sẽ đăng qua trình duyệt.'}</p>${bot()?`<details id="how"${how?' open':''}><summary>Cách đăng</summary><p class="msg">Đăng ngay gọi Claude làm liền, khi ứng dụng Claude đang mở. Không gọi được thì bài chờ lần kiểm tra tới, khoảng 9 giờ 40 hoặc 15 giờ 40 mỗi ngày. Mỗi lần tối đa 5 bài, mỗi kênh 1 bài. Ảnh, video, audio lấy từ thư mục dang-bai trên máy, mỗi bài một thư mục mang tên ô.</p><button data-j="tr">Bật phiên trực</button></details>`:''}${seenT()}${runT()}${bot()?`<div class="row"><button class="p" data-j="now"${pq.length?'':' disabled'}>Đăng ngay ${pq.length} bài</button><button data-j="post"${p1.length?'':' disabled'}>Chép lệnh</button></div>`:`<button class="p" data-j="post"${p1.length?'':' disabled'}>Chép lệnh đăng ${p1.length} bài</button>`}</div></div>
+ <p class="msg" id="jM" role="status" style="margin-bottom:12px"></p>${cmdT?`<label for="cmd">Lệnh đăng bài<textarea id="cmd" readonly>${esc(cmdT)}</textarea></label>`:''}
+ <div class="row sp"><b>Đang chọn ${S.length}/${A.length} bài</b><div class="row"><button data-j="all">Chọn hết</button><button data-j="none">Bỏ chọn</button></div></div>`+
+ '<div class="panel" style="margin-top:12px">'+(A.slice(0,lim).map(p=>{const e=p.content?errs(p,p.content):[],b=wr?.now.includes(p.id)?'<span class="msg">Đang viết</span>':jw(p)?(sample&&!wr?`<button data-j="w1" data-i="${esc(p.id)}">Viết bài</button>`:''):p.posting&&p.status==='approved'?'<span class="msg">Đang đăng</span>':inQ(p)?`<button data-j="q0" data-i="${esc(p.id)}">Hủy đăng ngay</button>`:jq(p)?`<button data-j="q1" data-i="${esc(p.id)}">Đăng ngay</button>`:p.status==='approved'?`<button data-j="p1" data-i="${esc(p.id)}">Chép lệnh đăng</button>`:`<button data-p="${esc(p.id)}">Đọc và duyệt</button>`;
+  return `<div class="jr"><input type="checkbox" data-c="${esc(p.id)}" aria-label="Chọn bài ${esc(p.id)}"${un.has(p.id)?'':' checked'}>${lg(p.ch)}<span class="tx"><b>${dm(p.date)} ${esc(nm(p.ch))}</b> ${tag(p.status)}<small>${inQ(p)?'<b>Đang chờ đăng.</b> ':''}${esc(p.topic||'Chưa có chủ đề')}${e.length?'. <span class="bad">Bài '+esc(e.join(', '))+'</span>':''}</small></span>${b}</div>`}).join('')||'<p class="empty">Không có bài nào cần làm trong khoảng này. Chọn khoảng dài hơn ở trên.</p>')+'</div>'+(A.length>lim?'<p style="margin-top:16px"><button data-a="more">Xem thêm bài</button></p>':'')};
+$('view').addEventListener('change',e=>{const k={jd:'d',jk:'k',jc:'c'}[e.target.id],c=e.target.dataset.c;if(k){jf[k]=e.target.value;un.clear();lim=200;draw()}else if(c){un[e.target.checked?'delete':'add'](c);draw();document.querySelector(`[data-c="${CSS.escape(c)}"]`)?.focus()}});
+$('view').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const j=b.dataset.j,o=b.dataset.i&&posts.filter(p=>p.id===b.dataset.i),S=picked();
+ if(j==='write')writeMany(S.filter(jw));else if(j==='w1')writeMany(o);else if(j==='stop'){wr?.ac.abort();toast('Đang dừng')}else if(j==='ok')approve(S.filter(jd));else if(j==='post')post(S.filter(jp));else if(j==='p1')post(o);else if(j==='now')queue(S.filter(jq),1);else if(j==='q1')queue(o.filter(jq),1);else if(j==='call'){const Q=posts.filter(inQ);b.disabled=true;callC(Q).then(m=>{toast(m||`Claude đã nhận lệnh đăng ${Q.length} bài`);draw()})}else if(j==='q0')queue(o.filter(p=>inQ(p)&&!p.posting),0);
+ else if(j==='tr')trO('');else if(j==='all'){un.clear();draw()}else if(j==='none'){jobs().forEach(p=>un.add(p.id));draw()}});
+
+/* Gom link: mọi link của dự án, chép đi index, nhớ link đã gửi */
+const LK4={x:'Bài social chéo',w:'Bài share website',a:'Trang trên website',c:'Trang kênh'};let idxs={},lk={k:'',s:'new',c:'',g:''},lun=new Set,lbox='';
+const hk=u=>{let a=5381,b=52711;for(let i=0;i<u.length;i++){const c=u.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31+c)>>>0}return 'l'+a.toString(36)+b.toString(36)};
+function links(){const o=[],seen=new Set,J=pj(),put1=(k,u,name,sub,c,path,ix)=>{if(!ok(u)||seen.has(u))return;seen.add(u);o.push({k,u,name,sub,c,path,at:ix?.u===u&&ix.at||'',id:hk(u),ix,g:idxs[hk(u)]?.u===u?idxs[hk(u)]:null})};
+ posts.filter(p=>p.status==='posted').sort((a,b)=>b.date.localeCompare(a.date)).forEach(p=>put1(web(p)?'w':'x',p.url,nm(p.ch),dm(p.date)+', '+(p.topic||p.anchor||'Chưa có chủ đề'),p.ch,P('posts/'+p.id),p.idx));
+ const site=(u,n)=>put1('a',u,n,'','','projects/'+pid,J.idx?.[hk(u)]);site(url('H'),'Trang chủ');posts.filter(web).forEach(p=>site(p.link,p.anchor||'Bài website'));
+ chs.filter(c=>!c.off).forEach(c=>put1('c',url(c.id),nm(c.id),'Trang kênh',c.id,P('channels/'+c.id),c.idx));return o}
+/* link chưa gửi, hoặc đã gửi mà lần tra sau đó vẫn chưa thấy */
+const lnew=l=>!l.at||(l.g?.s==='no'&&l.at<F(new Date(l.g.at)));
+const lshow=()=>links().filter(l=>(!lk.k||l.k===lk.k)&&(!lk.c||l.c===lk.c)&&(!lk.s||(lk.s==='done')===!!l.at)&&(!lk.g||(l.g?.s||'none')===lk.g)),lpick=()=>lshow().filter(l=>!lun.has(l.id));
+views.link=()=>{const all=links(),A=lshow(),S=A.filter(l=>!lun.has(l.id)),mis=posts.filter(p=>p.status==='posted'&&!ok(p.url)),nw=S.filter(lnew),root=pj().root,Q=pj().gq?.us||[],gs3=['yes','no'].map(s=>all.filter(l=>l.g?.s===s).length),dn=S.filter(l=>l.at),op=(v,x,k)=>`<option value="${esc(v)}"${lk[k]===v?' selected':''}>${esc(x)}</option>`,cnt=k=>all.filter(l=>(!k||l.k===k)),
+ kd=(k,n)=>{const a=cnt(k),m=a.filter(l=>!l.at).length;return `<button data-x="k" data-v="${k}" aria-pressed="${lk.k===k}"><b>${a.length}</b>${n}, ${m} chưa gửi</button>`};
+ return `<h2>Gom link</h2><p class="msg" style="margin-top:6px">Chọn loại link, bấm Chép rồi dán vào công cụ index. Gửi xong bấm Đánh dấu đã gửi để lần sau không gửi trùng.</p>
+ <p class="msg" style="margin-top:6px"><b>Trên Google:</b> ${gs3[0]} đã index, ${gs3[1]} chưa thấy, ${all.length-gs3[0]-gs3[1]} chưa tra. ${root?(Q.length?`<b>${Q.length} link đang chờ tra</b>, lần kiểm tra tới khoảng ${nextT()}.`:`Claude tự quét lại mỗi tuần một lần${/^\d{4}-\d\d-\d\d$/.test(pj().idxNext||'')?', lần tới '+(pj().idxNext<=today()?'là hôm nay':DN[D(pj().idxNext).getDay()].toLowerCase()+' '+dm(pj().idxNext)):''}.`):'Bản này không tự tra index. Bạn chép link rồi tra bằng công cụ của mình.'}</p>
+ <div class="kd">${kd('','Tất cả link')}${Object.entries(LK4).map(([k,n])=>kd(k,n)).join('')}</div>
+ <div class="lb"><div class="row"><label for="ls">Tình trạng<select id="ls">${op('new','Chưa gửi index','s')}${op('done','Đã gửi index','s')}${op('','Tất cả','s')}</select></label><label for="lg">Trên Google<select id="lg">${op('','Tất cả','g')}${op('yes','Đã index','g')}${op('no','Chưa thấy','g')}${op('none','Chưa tra','g')}</select></label><label for="lc">Kênh<select id="lc">${op('','Tất cả','c')}${chs.filter(c=>!c.off).map(c=>op(c.id,c.name===c.id?c.id:c.name+' ('+c.id+')','c')).join('')}</select></label></div>
+ <div class="row"><button class="p" data-x="copy"${S.length?'':' disabled'}>Chép ${S.length} link</button><button data-x="tab"${S.length?'':' disabled'}>Chép kèm tên</button>${nw.length||!dn.length?`<button data-x="done"${nw.length?'':' disabled'}>Đánh dấu đã gửi ${nw.length} link</button>`:''}${dn.length?`<button data-x="undo">Bỏ đánh dấu ${dn.length} link</button>`:''}${root?(Q.length?'<button data-x="gx">Hủy chờ tra</button>':`<button data-x="gq"${S.length?'':' disabled'}>Tra index ${Math.min(20,S.length)} link</button>`):''}</div></div>
+ ${lbox?`<label for="lt" style="margin-bottom:12px">Chép tay các link dưới đây<textarea id="lt" readonly>${esc(lbox)}</textarea></label>`:''}
+ ${mis.length?`<p class="msg bad" style="margin-bottom:12px">${mis.length} bài đã đăng nhưng chưa có link bài: ${esc(mis.slice(0,5).map(p=>nm(p.ch)+' '+dm(p.date)).join(', '))}${mis.length>5?' và các bài khác':''}. Mở bài trong Danh sách bài để dán link.</p>`:''}
+ <div class="row sp"><b>Đang chọn ${S.length}/${A.length} link</b><div class="row"><button data-x="all">Chọn hết</button><button data-x="none">Bỏ chọn</button></div></div>
+ <div class="panel" style="margin-top:12px">${A.slice(0,lim).map(l=>`<div class="jr"><input type="checkbox" data-xc="${l.id}" aria-label="Chọn ${esc(l.u)}"${lun.has(l.id)?'':' checked'}>${lgu(l.k==='a'?'':l.u,l.name)}<span class="tx"><b>${esc(l.name)}</b> <span class="msg">${LK4[l.k]}</span><small>${l.k==='c'||!l.sub?'':esc(l.sub)+'<br>'}${aTo(l.u,esc(sh(l.u)))}</small></span><span class="tg"><span class="st ${l.at?'posted':''}">${l.at?'Đã gửi '+dm(l.at):'Chưa gửi'}</span><span class="st ${l.g?(l.g.s==='yes'?'gy':'gn'):''}">${Q.includes(l.u)?'Đang chờ tra':l.g?(l.g.s==='yes'?'Đã index ':'Chưa thấy ')+dm(F(new Date(l.g.at))):'Chưa tra'}</span></span></div>`).join('')||`<p class="empty">${lk.s==='done'?'Chưa có link nào được đánh dấu đã gửi.':all.length?'Không còn link nào ở đây cần gửi.':'Chưa có link nào.'}${lk.k==='x'||lk.k==='w'?' Link bài sẽ tự vào đây khi bài được đăng.':''}</p>`}</div>`+(A.length>lim?'<p style="margin-top:16px"><button data-a="more">Xem thêm link</button></p>':'')};
+async function lmark(a,on){const at=on?today():'',u=[],w=[];const J=pj(),site={};for(const l of a){const v={u:on?l.u:'',at},o={u:l.ix?.u||'',at:l.ix?.at||''};if(l.k==='a'){site[l.id]=v;(w.o=w.o||{})[l.id]=o}else w.push([l.path,{idx:v},{idx:o}])}
+ if(w.o)w.push(['projects/'+J.id,{idx:site},{idx:w.o}]);busy=true;try{await many(w,async([p,v,o])=>{await db.doc(p).update(v);u.push([p,o])});toast(on?`Đã đánh dấu ${a.length} link đã gửi`:`Đã bỏ đánh dấu ${a.length} link`,u)}catch(e){toast('Chưa lưu hết, bấm lại để làm tiếp',u.length?u:null)}busy=false;draw()}
+$('view').addEventListener('change',e=>{const k={ls:'s',lc:'c',lg:'g'}[e.target.id],c=e.target.dataset.xc;if(k){lk[k]=e.target.value;if(k==='g'&&lk.g)lk.s='';lun.clear();lbox='';lim=200;draw();$(e.target.id)?.focus()}else if(c){lun[e.target.checked?'delete':'add'](c);draw();document.querySelector('[data-xc="'+c+'"]')?.focus({preventScroll:true})}});
+$('view').addEventListener('click',async e=>{const b=e.target.closest('[data-x]');if(!b||b.disabled)return;const x=b.dataset.x,S=lpick();
+ if(x==='k'){lk.k=b.dataset.v;lk.c='';lun.clear();lbox='';lim=200;draw()}else if(x==='all'){lun.clear();draw()}else if(x==='none'){lshow().forEach(l=>lun.add(l.id));draw()}
+ else if(x==='copy'||x==='tab'){const s=S.map(l=>x==='copy'?l.u:[LK4[l.k],l.name,l.sub,l.u].join('\t')).join('\n');lbox='';try{await navigator.clipboard.writeText(s);toast(`Đã chép ${S.length} link`)}catch(y){lbox=s;toast('Trình duyệt không cho chép, chép tay ở khung bên dưới')}draw()}
+ else if(busy)toast('App đang bận, thử lại sau vài giây');else if(x==='done')lmark(S.filter(lnew),1);else if(x==='undo')lmark(S.filter(l=>l.at),0);else if(x==='gq'||x==='gx'){const us=x==='gq'?S.slice(0,20).map(l=>l.u):[];b.disabled=true;try{await put(()=>db.doc('projects/'+pid).update({gq:{at:us.length?new Date().toISOString():'',us}}));toast(us.length?`Đã xếp ${us.length} link chờ tra. Claude tra ở lần kiểm tra tới.`:'Đã hủy chờ tra')}catch(y){b.disabled=false;toast('Chưa lưu được, thử lại')}}});
+
+/* Dời lịch */
+const sel=()=>posts.filter(p=>p.status!=='posted'&&p.date>=$('sFrom').value);
+const smsg=()=>{const n=Math.trunc(+$('sN').value)||0;$('sMsg').textContent=`Sẽ dời ${sel().length} bài đi ${n} ngày.`;$('sGo').disabled=!n||!$('sFrom').value||!sel().length};
+$('sFrom').oninput=$('sN').oninput=smsg;$('sX').onclick=()=>$('sh').close();
+$('sGo').onclick=async()=>{const n=Math.trunc(+$('sN').value),a=sel(),u=[];$('sGo').disabled=true;
+ try{for(const p of a){const o=p.date;await put(()=>db.doc(P('posts/'+p.id)).update({date:add(o,n)}));u.push([P('posts/'+p.id),{date:o}]);$('sMsg').textContent=`Đã dời ${u.length}/${a.length} bài`}week=null;$('sh').close();draw();toast(`Đã dời ${u.length} bài`,u)}
+ catch(e){$('sh').close();toast(`Mới dời được ${u.length}/${a.length} bài`,u.length?u:null)}};
+
+addEventListener('claude:export',e=>e.detail.setRows('#view',posts.map(p=>({'Dự án':pj()?.name||'','Ô':p.id,'Ngày':p.date,'Kênh':nm(p.ch),'Loại':web(p)?'Bài website':'Social chéo','Link tới':web(p)?p.link:p.codes.map(url).join(' '),'Chủ đề':p.topic,'Nội dung':p.content||'','Trạng thái':ST[p.status],'Link bài':p.url||''}))));
+
+/* Đọc Google Sheet */
+const NAMES={'scoop.it':'Scoop.it','sooplive.co.kr':'SOOP','mewe.com':'MeWe','soundcloud.com':'SoundCloud','hoyolab.com':'HoYoLAB','stylevore.com':'StyleVore','youtube.com':'YouTube','safechat.com':'SafeChat','x.com':'X','tiktok.com':'TikTok','linkedin.com':'LinkedIn','bsky.app':'Bluesky'},LIM={'x.com':280,'spoutible.com':300,'pinterest.com':800,'threads.com':500,'threads.net':500,'bsky.app':300,'mastodon.social':500},NOTE={'x.com':'','pinterest.com':'Cần ảnh','open.firstory.fm':'Cần file audio'};
+const dom=s=>String(s||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];
+const nice=d=>{if(NAMES[d])return NAMES[d];const a=d.split('.'),x=a.length>1?a[a.length-2]:a[0];return x?x[0].toUpperCase()+x.slice(1):d};
+const col=n=>{let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
+const low=s=>String(s||'').normalize('NFC').trim().toLowerCase();
+const say=e=>({needs_reauth:'Kết nối Google Sheets đã hết hạn. Vào Cài đặt Claude, mục Connectors để kết nối lại.',server_not_connected:'Tài khoản Claude chưa kết nối Google Sheets. Vào Cài đặt Claude, mục Connectors để thêm.',selection_required:'Bạn có nhiều kết nối Google Sheets. Chọn một cái rồi thử lại.',approval_required:'App cần bạn cho phép đọc Google Sheets. Bấm lại và chọn cho phép.',consent_required:'App cần bạn cho phép đọc Google Sheets. Bấm lại và chọn cho phép.',not_in_manifest:'App chưa được phép dùng Google Sheets. Mở lại trang rồi cho phép kết nối.',blocked_by_policy:'Google Sheets không dùng được trong app với tài khoản này.',tool_error:'Google chưa cho đọc sheet lúc này. Thử lại sau ít phút, nếu vẫn lỗi thì kiểm tra link và quyền xem.',server_unavailable:'Google Sheets đang không phản hồi. Thử lại sau ít phút.',response_too_large:'Sheet quá lớn để đọc.'})[e?.code]||e?.say||'Không đọc được sheet. Thử lại sau ít phút.';
+const oops=m=>{throw{say:m}};
+let mcp=null;
+async function gs(input,tool='get_spreadsheet'){
+ mcp=mcp||await claude.use('mcp');if(!mcp)oops('Trang này chưa dùng được kết nối Google Sheets. Mở app trong Claude rồi thử lại.');
+ let r;for(let i=0;;i++)try{r=await mcp.callTool('Google Sheets',tool,input,{cache:false});break}catch(e){if(tool!=='get_spreadsheet'||i>1||!['tool_error','server_unavailable'].includes(e?.code))throw e;await wait(1500*3**i)}if(tool!=='get_spreadsheet')return r;let x=r.payload??r.structuredContent;if(typeof x==='string')try{x=JSON.parse(x)}catch(e){}
+ if(x?.content?.sheets)x=x.content;if(!x?.sheets)oops('Google Sheets trả về dữ liệu lạ. Thử lại giúp mình.');return x}
+async function readSheet(link){
+ const id=(String(link).match(/\/spreadsheets\/d\/([\w-]{20,})/)||[])[1],gid=(String(link).match(/[#?&]gid=(\d+)/)||[])[1];
+ if(!id)oops('Link chưa đúng. Chép link trên thanh địa chỉ khi đang mở Google Sheet.');
+ const meta=await gs({spreadsheetId:id,fields:['properties.title','sheets.properties.title','sheets.properties.sheetId','sheets.properties.gridProperties']});
+ let tabs=meta.sheets.map(s=>s.properties).filter(p=>p.gridProperties);
+ tabs.sort((a,b)=>(String(b.sheetId??0)===gid)-(String(a.sheetId??0)===gid)||/social/i.test(b.title)-/social/i.test(a.title));
+ const q=(p,r)=>"'"+p.title.replace(/'/g,"''")+"'!"+r,F1=['sheets.data.startColumn','sheets.data.startRow','sheets.data.rowData.values.formattedValue'];
+ for(const p of tabs.slice(0,8)){
+  const W=p.gridProperties.columnCount;if(W<4)continue;
+  const h=await gs({spreadsheetId:id,ranges:[q(p,'A1:'+col(W-1)+'3')],fields:F1});
+  const H=(h.sheets[0].data?.[0]?.rowData||[]).map(r=>(r.values||[]).map(v=>v.formattedValue||''));
+  const find=re=>{for(const r of H){const i=r.findIndex(v=>re.test(low(v)));if(i>=0)return i}return -1};
+  const cM=find(/^mã$/),cL=find(/^link social$/),cN=find(/^nền tảng$/),pairs=[];
+  const lr=H.findIndex(r=>r.some(v=>low(v)==='link chéo'));if(cM<0||cL<0||lr<1)continue;
+  for(let c=Math.max(cM,cL)+1;c<W-1;c++)if(H[0][c]&&low(H[lr][c+1])==='link chéo')pairs.push({c,d:dom(H[0][c]),style:/anchor/.test(low(H[lr][c]))?'anchor':'raw'});
+  if(pairs.length)return parse(id,p,meta.properties?.title||'',pairs,cM,cL,cN,q,F1)}
+ oops('Không thấy ma trận link chéo trong sheet này. Hàng 1 đến 3 cần có "Mã", "Link social" và "Link chéo".')}
+async function parse(id,p,title,pairs,cM,cL,cN,q,F1){
+ const E=Math.min(p.gridProperties.rowCount,150),rg=(a,b)=>q(p,col(a)+'4:'+col(b)+E);
+ const one=async(a,b,x=[])=>gs({spreadsheetId:id,ranges:[rg(a,b)],fields:[...F1,...x,'sheets.merges','sheets.data.rowData.values.hyperlink']});
+ const grid=x=>{const d=x.sheets[0].data?.[0]||{},r0=d.startRow||0,c0=d.startColumn||0,g={};(d.rowData||[]).forEach((r,i)=>(r.values||[]).forEach((v,j)=>{if(v.formattedValue||v.hyperlink)g[(r0+i)+','+(c0+j)]=v}));return g};
+ const c0=pairs[0].c,c1=pairs[pairs.length-1].c+1,W1=Math.max(c1,p.gridProperties.columnCount-1),[a,b,n,m]=await Promise.all([one(cM,cM),one(cL,cL,['sheets.data.rowData.values.userEnteredValue']),cN>=0?one(cN,cN):null,(async()=>{const cs=[],o=[];for(let c=c0;c<=W1;c+=60)cs.push([c,Math.min(c+59,W1)]);for(let i=0;i<cs.length;i+=4)o.push(...await Promise.all(cs.slice(i,i+4).map(([a,b])=>one(a,b))));return o})()]);
+ const at={},gM=grid(a),gL=grid(b),gN=n?grid(n):{},G=Object.assign({},...m.map(grid)),links={},plat=[];
+ for(let r=3;r<E;r++){const c=String(gM[r+','+cM]?.formattedValue||'').trim().toUpperCase();if(!/^(H|S\d+)$/.test(c)||links[c])continue;
+  const v=gL[r+','+cL]||{},u=[v.hyperlink,v.formattedValue].find(x=>/^https?:\/\/\S+$/.test(x||''))||'',d=dom(gN[r+','+cN]?.formattedValue)||dom(u);at[c]=r;links[c]={url:u,name:c==='H'?'Trang chủ':nice(d||c.toLowerCase())};if(c!=='H')plat.push({c,d,u:dom(u)})}
+ const used={},hit=pairs.map(x=>{const h=plat.find(y=>!used[y.c]&&(y.d===x.d||y.u===x.d||y.u.endsWith('.'+x.d)));if(h)used[h.c]=1;return h}),chans=pairs.map((x,i)=>{let h=hit[i];if(!h&&plat[i]&&!used[plat[i].c])h=plat[i];const cid=h?h.c:'K'+(i+1);used[cid]=1;return{id:cid,c:x.c,order:i+1,name:nice(x.d),url:links[cid]?.url||'',style:x.style,limit:LIM[x.d],note:NOTE[x.d]||'',max:1}});
+ chans.forEach(c=>{if(links[c.id])links[c.id].name=c.name});
+ const mg={},rows={},ps=[],lost=new Set;m.flatMap(x=>x.sheets[0].merges||[]).forEach(x=>{mg[(x.startRowIndex||0)+','+(x.startColumnIndex||0)]=x.endRowIndex-(x.startRowIndex||0)});
+ chans.forEach(c=>{for(let r=3;r<E;){const span=mg[r+','+(c.c+1)]||1,codes=[];
+  for(let k=r;k<r+span;k++){const t=String(G[k+','+c.c]?.formattedValue||'').trim().toUpperCase();if(!links[t])continue;rows[k+1]=t;if(t!==c.id){codes.push(t);if(!links[t].url)lost.add(t)}}
+  if(codes.length){const v=G[r+','+(c.c+1)]||{},u=[v.hyperlink,v.formattedValue].find(x=>/^https:\/\/\S+$/.test(x||''))||'';ps.push({id:col(c.c+1)+(r+1),ch:c.id,codes,span,style:c.style,url:u,row:r});c.max=Math.max(c.max,codes.length)}r+=span}});
+ if(!ps.length)oops('Ma trận có tiêu đề nhưng chưa có mã nào (H, S1, S2…) để tạo bài.');
+ /* Khu share bài website: mỗi cột một bài, hàng anchor text rồi hàng link, bên dưới là các kênh */
+ const subs=[],warn=[],shareRows=[],U1=(...a)=>a.find(x=>/^https?:\/\/\S+$/.test(x||''))||'',V=v=>{const x=String(v?.formattedValue||'').trim();return /^(anchor\s*text|link share|link bài viết|-)$/i.test(x.normalize('NFC'))?'':x};
+ const table=(ar,rs,sub)=>{for(let c=c0;c<=W1;c++){const av=G[ar+','+c],lv=G[(ar+1)+','+c],anchor=V(av),lk=U1(lv?.hyperlink,V(lv),av?.hyperlink);if(!anchor&&!lk&&!V(lv))continue;
+  if(!anchor||!lk){warn.push(`Cột ${col(c)}: ${anchor?'thiếu link bài viết hoặc link sai':'thiếu anchor text'} (ô ${col(c)}${ar+(anchor?2:1)})`);continue}
+  rs.forEach(([r,ch,style],i)=>{const v=G[r+','+c]||{},u=[v.hyperlink,v.formattedValue].find(x=>/^https:\/\/\S+$/.test(x||''))||'';ps.push({id:col(c)+(r+1),ch,codes:[],span:1,style,url:u,row:(sub?1e7:1000)+c*60+i,kind:'share',link:lk,anchor,topic:anchor,art:col(c),sub})})}};
+ let mk=-1;for(let r=3;r<E;r++)if(low(gL[r+','+cL]?.formattedValue)==='share social'){mk=r;break}
+ if(mk>=0){let r=mk+1;const ul=r=>{const v=gL[r+','+cL];return v?U1(v.hyperlink,v.formattedValue):''};while(r<mk+15&&!ul(r))r++;const st=r,L=[];for(;ul(r)&&L.length<chans.length;r++)L.push(r);
+  if(L.length&&st-2>mk){const tk={},who=L.map(r=>{const c=chans.find(c=>c.url&&c.url===ul(r)&&!tk[c.id]);if(c)tk[c.id]=1;return c});who.forEach((c,i)=>{if(!c&&chans[i]&&!tk[chans[i].id]){who[i]=chans[i];tk[chans[i].id]=1}});
+   L.forEach((r,i)=>{if(who[i])shareRows.push({r,id:who[i].id,url:ul(r),fx:!!gL[r+','+cL]?.userEnteredValue?.formulaValue})});table(st-2,L.map((r,i)=>who[i]&&[r,who[i].id,who[i].style]).filter(Boolean),false)}}
+ for(let h=3;h<E;h++)if(low(gM[h+','+cM]?.formattedValue)==='mã'){const L=[];for(let r=h+1;r<E;r++){const c=String(gM[r+','+cM]?.formattedValue||'').trim().toUpperCase();if(/^S\d+$/.test(c)&&at[c]===r&&!chans.some(x=>x.id===c)){const d=plat.find(y=>y.c===c),dm=d.d||d.u;L.push([r,{id:c,c:null,order:100+L.length,name:links[c].name,url:links[c].url,style:/^(blogger|ameba|ofuse|open\.firstory)\./.test(dm)?'anchor':'raw',limit:LIM[dm],note:NOTE[dm]||'',max:1,sub:true,off:true}])}}
+  table(h,L.filter(([,c])=>c.url).map(([r,c])=>[r,c.id,c.style]),true);L.forEach(([,c])=>subs.push(c));break}
+ const need=new Set([...chans.map(c=>c.id),...subs.map(c=>c.id),...Object.values(rows),'H']),L={};for(const k in links)if(need.has(k))L[k]=links[k];
+ return{sheetId:id,gid:p.sheetId||0,tab:p.title,title,links:L,rows:Object.entries(rows).map(([n,c])=>({n:+n,c})),chans,posts:ps,lost:[...lost],at,cL,cN,subs,warn,shareRows,all:[...chans,...subs]}}
+const WE=s=>[0,6].includes(D(s).getDay());
+const pick=(t,p,n,o)=>!t.length?'':p.codes[0]==='H'||t.length<2?t[0]:t[1+(n+o*5)%(t.length-1)];
+const BRAND=n=>['Giới thiệu '+n,'Câu chuyện hình thành '+n,'Đội ngũ của '+n,'Vì sao khách hàng chọn '+n,'Cam kết chất lượng của '+n,'Quy trình làm việc của '+n,'Chính sách hỗ trợ khách hàng của '+n,'Giá trị '+n+' theo đuổi','Khách hàng nói về '+n,'Các kênh chính thức của '+n,'Ghé thăm '+n,n+' cảm ơn khách hàng'].join('\n');
+function plan(ps,chans,from,k,off,topics,taken=new Set,load={}){ /* xếp lịch: đi theo hàng, mỗi kênh tối đa 1 bài một ngày */
+ const o=c=>chans.findIndex(x=>x.id===c),q=ps.slice().sort((a,b)=>a.row-b.row||o(a.ch)-o(b.ch)),out=[],cnt={};let d=from;
+ while(q.length){while(off&&WE(d))d=add(d,1);const seen=new Set;for(let i=0;i<q.length&&seen.size+(load[d]||0)<k;)if(seen.has(q[i].ch)||taken.has(d+q[i].ch))i++;else{const p=q.splice(i,1)[0];seen.add(p.ch);const n=cnt[p.ch]=(cnt[p.ch]??-1)+1;
+  out.push({...p,date:d,topic:p.kind?p.topic:pick(topics,p,n,o(p.ch))})}d=add(d,1)}return out}
+const loadW=a=>{const l={};a.forEach(p=>{if(web(p)&&p.status!=='posted')l[p.date]=(l[p.date]||0)+1});return l};
+const docP=p=>({...(p.kind?{kind:p.kind,link:p.link,anchor:p.anchor,art:p.art,sub:!!p.sub}:{}),ch:p.ch,codes:p.codes,span:p.span,date:p.date,topic:p.topic,style:p.style,content:'',status:p.url?'posted':'todo',url:p.url,note:''});
+const docC=c=>{const d={order:c.order,name:c.name,url:c.url,max:c.max,style:c.style,login:false,note:c.note};if(c.limit)d.limit=c.limit;if(c.sub){d.sub=true;d.off=!!c.off}return d};
+
+/* Thêm dự án */
+let S=null,npid='',busy=false;
+function newP(){if(busy)return;S=null;npid='';$('nL').value='';$('nM').textContent='';$('nP').hidden=true;$('np').showModal()}
+$('pjN').onclick=newP;$('nX').onclick=()=>{if(!busy)$('np').close()};$('np').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+const nmsg=(m,b)=>{$('nM').textContent=m;$('nM').className='msg'+(b?' bad':'')};
+const end=()=>{if(!S)return;const k=Math.max(1,Math.trunc(+$('nK').value)||0),v=$('nS').value;if(!v)return $('nE').textContent='Chọn ngày bắt đầu.';const l=plan(S.posts,S.all,v,k,$('nW').checked,[]);$('nE').textContent=`${l.length} bài, từ ${dm(l[0].date)} đến ${dm(l[l.length-1].date)}/${D(l[l.length-1].date).getFullYear()}. Mỗi kênh tối đa 1 bài một ngày.`};
+$('nS').oninput=$('nK').oninput=$('nW').onchange=end;
+$('nL').oninput=()=>{S=null;$('nP').hidden=true};
+$('nR').onclick=async()=>{if(busy)return;busy=true;$('nR').disabled=$('nL').disabled=true;$('nP').hidden=true;nmsg('Đang đọc sheet. Nếu Claude hỏi quyền dùng Google Sheets, bạn bấm cho phép.');
+ try{S=await readSheet($('nL').value.trim());npid='p'+Date.now().toString(36);nmsg('');$('nC').textContent=`Tìm thấy ${S.chans.length} kênh, ${S.posts.length} bài`;
+  $('nD').textContent=`Tab ${S.tab}: ${S.chans.map(c=>c.name).join(', ')}.`+(S.posts.some(p=>p.kind)?` Trong đó ${S.posts.filter(p=>p.kind).length} bài share website.`:'')+(S.warn.length?' '+S.warn.join('. ')+'.':'')+(S.lost.length?` Chưa có link cho mã ${S.lost.join(', ')}.`:'')+(prj.some(x=>x.sheetId===S.sheetId&&(x.gid||0)===S.gid)?' Sheet này đã có trong app, tạo nữa sẽ thành dự án thứ hai.':'');
+  $('nN').value=(S.title.split('|').pop()||S.title).trim();$('nO').value=BRAND($('nN').value);$('nS').value=add(mon(today()),7);$('nP').hidden=false;end()}catch(e){nmsg(say(e),true)}
+ busy=false;$('nR').disabled=$('nL').disabled=false};
+$('nG').onclick=async()=>{if(busy||!S)return;const name=$('nN').value.trim();if(!name)return $('nE').textContent='Nhập tên dự án.';if(!$('nS').value)return end();
+ busy=true;$('nG').disabled=$('nR').disabled=true;const b='projects/'+npid+'/',k=Math.max(1,Math.trunc(+$('nK').value)||0),l=plan(S.posts,S.all,$('nS').value,k,$('nW').checked,$('nO').value.split('\n').map(x=>x.trim()).filter(Boolean));
+ try{await many([...S.all.map(c=>[b+'channels/'+c.id,docC(c)]),...l.map(p=>[b+'posts/'+p.id,docP(p)])],([x,d])=>db.doc(x).set(d),(n,t)=>$('nE').textContent=`Đang tạo ${n}/${t}`);
+  const J={name,sheetId:S.sheetId,gid:S.gid,tab:S.tab,links:S.links,rows:S.rows,created:Date.now()};await put(()=>db.doc('projects/'+npid).set(J));
+  if(!prj.some(x=>x.id===npid))prj.push({...J,id:npid});$('np').close();enter(npid);toast('Đã tạo dự án '+name)}
+ catch(e){$('nE').textContent='Chưa tạo xong dự án. Bấm Tạo dự án lần nữa để làm tiếp.'}
+ busy=false;$('nG').disabled=$('nR').disabled=false};
+
+/* Cài đặt dự án */
+const link=J=>`https://docs.google.com/spreadsheets/d/${encodeURIComponent(J.sheetId)}/edit#gid=${Number(J.gid)||0}`;
+$('pjS').onclick=()=>{const J=pj();if(!J)return;$('pN').value=J.name;$('pR').value=J.rate||3;$('pQ').checked=J.auto!==false;$('pB').value=J.brand||'';$('pBr').checked=!!J.brandAnchor;$('pBo').checked=!!J.bot;$('pU').checked=!!J.autopost;$('pUl').hidden=!J.bot;$('pL').value=$('pA').href=link(J);$('pD').value='';$('pK').disabled=true;$('pM').textContent='';$('ps').showModal()};
+$('pBo').onchange=()=>{$('pUl').hidden=!$('pBo').checked};
+$('pX').onclick=()=>{if(!busy)$('ps').close()};$('ps').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+$('pV').onclick=async()=>{const J=pj(),v=$('pN').value.trim(),l=$('pL').value.trim();if(!v||busy)return;const u={name:v,rate:Math.max(1,Math.trunc(+$('pR').value)||3),auto:$('pQ').checked,brand:$('pB').value.trim(),brandAnchor:$('pBr').checked,bot:$('pBo').checked,autopost:$('pBo').checked&&$('pU').checked};
+ busy=true;$('pV').disabled=true;try{if(l!==link(J)){$('pM').textContent='Đang đọc sheet mới';const s=await readSheet(l);u.sheetId=s.sheetId;u.gid=s.gid;u.tab=s.tab}
+  await db.doc('projects/'+pid).update(u);$('ps').close();if(u.sheetId){Object.assign(J,u);busy=false;sync()}else{Object.assign(J,u);toast('Đã lưu');scanUI()}}catch(e){$('pM').textContent=e?.say||(e?.code&&l!==link(J)?say(e):'Chưa lưu được, thử lại')}busy=false;$('pV').disabled=false};
+
+/* Sửa, thay hoặc tạm dừng kênh */
+const defs=u=>{const d=dom(u);return{name:nice(d),limit:LIM[d]||0,note:NOTE[d]||''}};
+const swap=(s,a,b)=>a?String(s||'').replace(new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\w/-])','g'),()=>b):s;
+function chOps(id,u,reset){ /* trả về [đường dẫn, giá trị mới, giá trị cũ] */
+ const o=ch(id),old=url(id),nu=u.url??old,moved=dom(nu)!==dom(old),ops=[],up={},add1=(path,v,cur,z)=>{const b={};for(const k in v)b[k]=cur[k]??z[k]??'';ops.push([path,v,b])};
+ posts.forEach(p=>{const x={},has=p.codes.includes(id)&&old&&swap(p.content,old,'')!==(p.content||'');
+  if(p.status!=='posted'){if(p.ch===id&&u.style&&p.style!==u.style)x.style=u.style;if(has&&nu!==old)x.content=swap(p.content,old,nu);
+   if(p.status==='approved'&&((p.ch===id&&(moved||x.style))||(has&&(nu!==old||u.off&&!o.off))))x.status='review'}
+  else if(reset&&p.ch===id){x.status=p.content?'review':'todo';x.url='';x.note=[p.note,'Link cũ: '+p.url].filter(Boolean).join('. ')}
+  if(Object.keys(x).length)up[p.id]=x});
+ if(!(u.off??o.off)){const back=posts.filter(p=>p.date<today()&&(up[p.id]?.url===''||(o.off&&p.status!=='posted'&&(p.ch===id||p.codes.length&&p.codes.every(c=>c===id)))));
+  plan(back.map(p=>({...p,row:+p.id.replace(/\D+/g,'')})),chs,add(today(),1),3,true,[]).forEach(p=>{up[p.id]={...up[p.id],date:p.date}})}
+ add1(P('channels/'+id),u,o,{off:false,limit:0,login:false});for(const i in up)add1(P('posts/'+i),up[i],posts.find(p=>p.id===i),{});
+ const L=pj().links?.[id];if((u.url&&u.url!==L?.url)||(u.name&&u.name!==L?.name)){const n={url:nu,name:u.name||o.name};ops.push(['projects/'+pid,{links:{[id]:n}},{links:{[id]:L||n}}])}
+ return ops}
+const run=(ops,tick)=>many(ops,([p,v])=>db.doc(p).update(v),tick),back=ops=>ops.map(([p,,b])=>[p,b]);
+let ce='';
+const hint=()=>{const o=ch(ce),v=$('cU').value.trim(),mv=/^https:\/\/\S+$/.test(v)&&dom(v)!==dom(url(ce)),n=posts.filter(p=>p.ch===ce&&p.status==='posted').length,lim=+$('cG').value;
+ $('cZl').hidden=!mv||!n;$('cZt').textContent=`Đăng lại ${n} bài đã đăng trên nền tảng cũ`;const c=posts.filter(p=>p.codes.includes(ce)&&p.status==='posted').length;
+ $('cH').textContent=mv?`Thay ${o.name} bằng ${$('cN').value}. Link trong các bài chưa đăng sẽ đổi theo.`+(c?` ${c} bài đã đăng vẫn chứa link cũ, bạn cần sửa trên nền tảng.`:'')+(lim&&lim<1250&&o.max>1?' Nền tảng này chỉ đủ chỗ cho 1 link mỗi bài: tách ô gộp của kênh trong sheet rồi bấm Đồng bộ sheet.':''):'Nền tảng lỗi thì dán link nền tảng thay thế vào đây.'};
+function editCh(id){const c=ch(id);ce=id;$('cT').textContent=c.name;$('cS').textContent='Mã '+id+' trong sheet';$('cU').value=url(id);$('cN').value=c.name;$('cK').value=c.style==='anchor'?'anchor':'raw';$('cG').value=c.limit||0;$('cO').value=c.note||'';$('cF').checked=!!c.off;$('cZ').checked=true;$('cE').textContent='';hint();$('ce').showModal()}
+$('cU').oninput=()=>{const v=$('cU').value.trim();if(/^https:\/\/[^\s/]+\.\S+$/.test(v)){const c=ch(ce),d=dom(v)===dom(url(ce))?{name:c.name,limit:c.limit||0,note:c.note||''}:defs(v);$('cN').value=d.name;$('cG').value=d.limit;$('cO').value=d.note}hint()};
+$('cG').oninput=$('cN').oninput=hint;$('cX').onclick=()=>{if(!busy)$('ce').close()};
+$('cV').onclick=async()=>{if(busy)return;const c=ch(ce),v={url:$('cU').value.trim(),name:$('cN').value.trim(),style:$('cK').value,limit:Math.max(0,Math.trunc(+$('cG').value)||0),note:$('cO').value.trim(),off:$('cF').checked};
+ if(!/^https:\/\/\S+$/.test(v.url))return $('cE').textContent='Link trang phải bắt đầu bằng https://';if(!v.name)return $('cE').textContent='Nhập tên kênh.';
+ if(chs.some(x=>x.id!==ce&&url(x.id)===v.url))return $('cE').textContent='Link này đang dùng cho kênh khác.';
+ const mv=dom(v.url)!==dom(url(ce));if(mv){v.login=false;v.ask=''}const ops=chOps(ce,v,mv&&!$('cZl').hidden&&$('cZ').checked);busy=true;$('cV').disabled=true;
+ try{await run(ops);$('ce').close();toast(v.off&&!c.off?'Đã tạm dừng '+v.name:mv?`Đã thay ${c.name} bằng ${v.name}. Bấm Đồng bộ sheet để ghi lên sheet.`:'Đã lưu kênh '+v.name,back(ops))}catch(e){$('cE').textContent='Chưa lưu xong. Bấm Lưu kênh lần nữa.'}
+ busy=false;$('cV').disabled=false};
+
+/* Đồng bộ hai chiều với sheet */
+let Y=null;
+function diff(s){
+ const J=pj(),by=Object.fromEntries(posts.map(p=>[p.id,p])),sp=Object.fromEntries(s.posts.map(p=>[p.id,p])),A=[],W=[],q=r=>"'"+s.tab.replace(/'/g,"''")+"'!"+r,cell=(r,v,w)=>W.push({r,v,w});
+ const nw=s.posts.filter(p=>!by[p.id]),ed=[],cn=s.all.filter(c=>!chs.some(x=>x.id===c.id)),cu=[];
+ const ns=cn.filter(c=>c.sub).length;if(ns)A.push(`${ns} kênh social phụ, để tạm dừng cho tới khi bạn bật`);
+ s.all.forEach(c=>{const o=chs.find(x=>x.id===c.id);if(!o){if(!c.sub)A.push('Kênh mới: '+c.name);return}const u={},a=url(o.id);
+  if(c.url&&c.url!==a){u.url=c.url;if(dom(c.url)!==dom(a)){Object.assign(u,defs(c.url),{login:false});A.push(`${o.name} đổi thành ${u.name}: ${c.url}`)}else A.push(`${o.name}: link mới ${c.url}`)}
+  if(!c.sub&&c.style!==o.style){u.style=c.style;A.push(`${o.name}: chuyển sang ${c.style==='anchor'?'gắn link vào chữ':'link trần'}`)}if(c.max!==o.max){u.max=c.max;A.push(`${o.name}: ${c.max} link mỗi bài`)}
+  if(Object.keys(u).length)cu.push([o.id,u]);
+  if(a&&a!==c.url){const r=s.at[o.id];if(r!=null){cell(col(s.cL)+(r+1),a,o.name+', link trang');if(dom(a)!==dom(c.url)){const d=dom(a);if(s.cN>=0)cell(col(s.cN)+(r+1),d,'tên nền tảng');if(c.c!=null)cell(col(c.c)+'1',d,'tiêu đề ma trận')}}}});
+ s.shareRows.forEach(x=>{const a=url(x.id);if(!x.fx&&a&&a!==x.url&&chs.some(c=>c.id===x.id))cell(col(s.cL)+(x.r+1),a,nm(x.id)+', khu share')});
+ s.posts.forEach(p=>{const o=by[p.id];if(!o)return;const u={};if(p.kind){if(o.status!=='posted'&&(o.link!==p.link||o.anchor!==p.anchor||o.ch!==p.ch)){Object.assign(u,{link:p.link,anchor:p.anchor,topic:p.anchor,ch:p.ch});if(o.content)u.content=swap(o.content,o.link,p.link);if(o.status==='approved')u.status='review'}}else if(JSON.stringify(o.codes)!==JSON.stringify(p.codes)||o.ch!==p.ch||(o.span&&o.span!==p.span)){u.codes=p.codes;u.ch=p.ch;u.span=p.span;if(o.status==='approved')u.status='review'}
+  if(p.url&&!o.url){u.url=p.url;u.status='posted'}if(Object.keys(u).length)ed.push([p.id,u]);if(o.url&&o.status==='posted'&&o.url!==p.url)cell(p.id,o.url,nm(o.ch)+', link bài')});
+ const gone=posts.filter(p=>!sp[p.id]&&p.status!=='posted'),gt=gone.filter(p=>p.content),gc=chs.filter(c=>!s.all.some(x=>x.id===c.id));
+ const nx=nw.filter(p=>!p.kind).length,nk=nw.filter(p=>p.kind);if(nx)A.push(nx+' bài mới');if(nk.length)A.push(`${nk.length} bài share cho ${new Set(nk.map(p=>p.art+p.sub)).size} bài viết trên website`);if(ed.length)A.push(ed.length+' bài đổi link hoặc đã có link bài đăng');if(gone.length)A.push(gone.length+' bài không còn trong sheet');gc.forEach(c=>A.push('Không còn trong sheet: '+c.name));
+ const other=Object.keys(s.links).some(k=>!chs.some(c=>c.id===k)&&!cn.some(c=>c.id===k)&&s.links[k].url!==J.links?.[k]?.url);if(other)A.push('Link đích khác được sửa');
+ return{s,A,W:W.map(x=>({...x,q:q(x.r)})),nw,ed,cn,cu,gone,gt,gc}}
+function showY(){const y=Y,li=a=>a.map(x=>`<li>${x}</li>`).join('');$('yA').hidden=!y.A.length;$('yB').hidden=!y.W.length;$('yAl').innerHTML=li(y.A.map(esc));$('yBl').innerHTML=li(y.W.map(x=>`<b>${esc(x.r)}</b> ${esc(x.v)} (${esc(x.w)})`));
+ $('yF').hidden=!y.nw.some(p=>p.kind&&!p.url);$('yS').value=$('yS').value||add(today(),1);$('yK').value=pj()?.rate||3;$('yDl').hidden=!y.gt.length;$('yD').checked=false;$('yDt').textContent=`Xóa cả ${y.gt.length} bài đã viết nội dung nhưng không còn trong sheet`;
+ $('yM').textContent=!y.A.length&&!y.W.length?'App và sheet đang khớp nhau.':y.A.length&&y.W.length?'App và sheet khác nhau. Chỗ nào hai bên đều có thì chọn theo bên đúng.':'';if(y.s.warn.length)$('yM').textContent+=' '+y.s.warn.join('. ')+'.'}
+const lock=b=>{busy=b;['yR','yG','yW'].forEach(i=>$(i).disabled=b)};
+async function sync(){if(busy||!pj())return;$('yA').hidden=$('yB').hidden=true;$('yM').textContent='Đang so app với sheet';if(!$('sy').open)$('sy').showModal();lock(true);try{Y=diff(await readSheet(link(pj())));showY();seenS[pid]={at:new Date(),did:'',rev:Y.A.length,push:Y.W.length};scanUI()}catch(e){$('yM').textContent=say(e)}lock(false)}
+$('pjY').onclick=$('yR').onclick=sync;$('yX').onclick=()=>{if(!busy)$('sy').close()};['sy','ce'].forEach(i=>$(i).addEventListener('cancel',e=>{if(busy)e.preventDefault()}));
+$('yG').onclick=async()=>{if(busy||!Y)return;lock(true);const{s,nw,ed,cn,cu,gone,gc}=Y,tick=(n,t)=>$('yM').textContent=`Đang cập nhật ${n}/${t}`;
+ try{for(const[i,u]of cu)await run(chOps(i,u,false),tick);
+  const drop=gone.filter(p=>!p.content||$('yD').checked),left=posts.filter(p=>!drop.some(x=>x.id===p.id)),last=left.map(p=>p.date).sort().pop(),from=last&&last>=today()?add(last,1):add(today(),1),used={};
+  await many([...cn.map(c=>()=>db.doc(P('channels/'+c.id)).set(docC(c))),...ed.map(([i,u])=>()=>db.doc(P('posts/'+i)).update(u)),...[...plan(nw.filter(p=>!p.kind),s.all,from,3,true,[]),...plan(nw.filter(p=>p.kind),s.all,$('yS').value||add(today(),1),Math.max(1,Math.trunc(+$('yK').value)||3),true,[],new Set(left.map(p=>p.date+p.ch)),loadW(left))].map(p=>{if(p.kind)return()=>db.doc(P('posts/'+p.id)).set(docP(p));const T=BRAND(pj().name).split('\n'),h=used[p.ch]=used[p.ch]||new Set(left.filter(x=>x.ch===p.ch).map(x=>x.topic));p.topic=p.codes[0]==='H'?T[0]:T.slice(1).find(x=>!h.has(x))||T[1];h.add(p.topic);return()=>db.doc(P('posts/'+p.id)).set(docP(p))}),...drop.map(p=>()=>db.doc(P('posts/'+p.id)).delete()),...gc.filter(c=>!left.some(p=>p.ch===c.id)).map(c=>()=>db.doc(P('channels/'+c.id)).delete())],f=>f(),tick);
+  const L=s.links;for(const c of chs)if(L[c.id])L[c.id]={url:L[c.id].url||url(c.id),name:ch(c.id).name};await put(()=>db.doc('projects/'+pid).update({links:L,rows:s.rows,rate:Math.max(1,Math.trunc(+$('yK').value)||3)}));$('sy').close();toast('Đã lấy từ sheet');setTimeout(()=>auto(true),1500)}catch(e){$('yM').textContent='Chưa cập nhật xong. Bấm Kiểm tra lại để làm tiếp.'}lock(false)};
+$('yW').onclick=async()=>{if(busy||!Y)return;lock(true);$('yM').textContent='Đang kiểm tra sheet lần cuối';let n=0;const key=y=>JSON.stringify(y.W);
+ try{const f=diff(await readSheet(link(pj())));if(key(f)!==key(Y)){Y=f;showY();$('yM').textContent='Sheet vừa thay đổi. Xem lại danh sách rồi bấm ghi lần nữa.';return lock(false)}
+  for(const x of f.W){$('yM').textContent=`Đang ghi ${n+1}/${f.W.length}`;await gs({spreadsheetId:pj().sheetId,range:x.q,values:[[x.v]]},'update_values');n++}
+  lock(false);await sync();$('yM').textContent=`Đã ghi ${n} ô lên sheet. `+$('yM').textContent}catch(e){$('yM').textContent=(n?`Mới ghi được ${n} ô. `:'')+(e?.code==='tool_error'?'Google không cho ghi. Kiểm tra quyền chỉnh sửa sheet.':say(e));lock(false)}};
+/* Tự quét: khi mở app và khi sang ngày mới. Chỉ áp dụng thay đổi an toàn, còn lại chờ người dùng xem */
+let scanning=false;const seenS={};
+const hm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function scanUI(){const J=pj(),s=seenS[pid];$('scan').hidden=!J||isHome()||(!s&&!scanning&&J.auto!==false);if(!J)return;
+ $('scT').textContent=scanning?'Đang quét sheet':s?.err?'Chưa quét được sheet.':s?`Quét sheet lúc ${hm(s.at)}, ${dm(F(s.at))}. `+(s.did||(s.rev||s.push?'':'Không có gì mới. '))+(s.rev?`${s.rev} thay đổi cần bạn xem. `:'')+(s.push?`${s.push} ô chưa ghi lên sheet.`:''):'Đang tắt tự quét sheet';
+ $('scT').title=!scanning&&s?.err||'';$('scB').hidden=scanning||!s||!(s.err||s.rev||s.push);$('scB').textContent=s?.err?'Quét lại':'Xem thay đổi'}
+$('scB').onclick=()=>{if(seenS[pid]?.err){toast('Đang quét lại');auto(true).then(()=>{const e=seenS[pid]?.err;if(e)toast(e)})}else sync()};
+const free=()=>!busy&&!document.querySelector('dialog[open]');
+const pull=async()=>{const[a,b]=await Promise.all([put(()=>db.collection(P('posts')).get()),put(()=>db.collection(P('channels')).get())]);if(a.metadata?.fromCache||b.metadata?.fromCache)throw{say:'Dữ liệu trong app chưa tải xong, thử lại sau ít phút.'};
+ return[a.docs.map(d=>({...d.data(),id:d.id})),b.docs.map(d=>({...d.data(),id:d.id})).sort((x,y)=>x.order-y.order)]};
+async function auto(force){const J=pj(),id=pid;if(!J||!gotP||!gotC||scanning||(!force&&J.auto===false))return;
+ scanning=true;scanUI();const r={at:new Date(),did:'',rev:0,push:0,err:''},same=()=>pid===id;let lockd=false;
+ try{const s=await readSheet(link(J));while(same()&&!free())await wait(1000);if(!same())return;
+  busy=lockd=true;$('pj').disabled=true;const load=async()=>{const[a,b]=await pull();posts=a;chs=b};await load();
+  const y=diff(s),by=Object.fromEntries(posts.map(p=>[p.id,p])),cn=y.cn.filter(c=>c.sub),cu=y.cu.filter(([i,u])=>ch(i).sub&&!url(i)&&u.url),ed=y.ed.filter(([i,u])=>!u.codes&&!(u.link&&by[i].content));
+  for(const[i,u]of cu)await run(chOps(i,u,false));
+  const ok=new Set([...chs,...cn].map(c=>c.id)),nw=y.nw.filter(p=>p.kind&&ok.has(p.ch)),rate=Math.max(1,J.rate||3);
+  await many([...cn.map(c=>()=>db.doc(P('channels/'+c.id)).set(docC(c))),...ed.map(([i,u])=>()=>db.doc(P('posts/'+i)).update(u)),...plan(nw,s.all,add(today(),1),rate,true,[],new Set(posts.map(p=>p.date+p.ch)),loadW(posts)).map(p=>()=>db.doc(P('posts/'+p.id)).set(docP(p)))],f=>f());
+  if(cn.length){const L={};cn.forEach(c=>{L[c.id]=s.links[c.id]});await put(()=>db.doc('projects/'+id).update({links:L}));J.links={...J.links,...L}}
+  const dn=ed.filter(([,u])=>u.url).length+nw.filter(p=>p.url).length,ne=nw.filter(p=>!p.url).length,ch2=ed.filter(([,u])=>u.link).length,cc=cn.length+cu.length;
+  r.did=[ne&&`Thêm ${ne} bài share`,dn&&`${dn} bài chuyển sang đã đăng`,ch2&&`${ch2} bài đổi link hoặc anchor`,cc&&`cập nhật ${cc} kênh phụ`].filter(Boolean).join(', ');if(r.did)r.did=r.did[0].toUpperCase()+r.did.slice(1)+'. ';
+  await load();const z=diff(s);r.rev=z.A.length;r.push=z.W.length}
+ catch(e){r.err=say(e)}
+ finally{if(lockd){busy=false;$('pj').disabled=false}scanning=false;if(same()){seenS[id]=r;draw();setTimeout(check0,500)}scanUI();if(!same())setTimeout(check0,500)}}
+/* quét một lần cho mỗi dự án khi mở, rồi quét lại khi sang ngày mới */
+function check0(){const s=seenS[pid],d=today();if(db&&pj()&&gotP&&gotC&&!scanning&&(!s||F(s.at)!==d))return auto();if(db&&isHome()&&gotP&&gotC&&!scanning&&!wr&&free()){const n=prj.find(x=>x.id!==pid&&x.auto!==false&&(!seenS[x.id]||F(seenS[x.id].at)!==d));if(n)go(n.id,true)}}
+setInterval(()=>{if(day0!==today()){day0=today();draw()}check0()},30000);let day0=today();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check0()});
+$('pD').oninput=()=>{$('pK').disabled=low($('pD').value)!==low(pj()?.name)||!$('pD').value};
+$('pK').onclick=async()=>{const J=pj();if(busy||!J||low($('pD').value)!==low(J.name))return;busy=true;$('pK').disabled=true;
+ try{await many([...posts.map(p=>P('posts/'+p.id)),...chs.map(c=>P('channels/'+c.id)),...Object.keys(idxs).map(k=>P('idx/'+k))],x=>db.doc(x).delete());await put(()=>db.doc('projects/'+J.id).delete());$('ps').close();prj=prj.filter(x=>x.id!==J.id);delete sum[J.id];pid='';go(prj[0]?.id,true);location.hash='tong-quan';toast('Đã xóa dự án '+J.name)}catch(e){toast('Chưa xóa xong, thử lại')}busy=false};
+
+/* Chuyển dự án */
+let onData=()=>{},onBad=()=>{};
+function go(id,bg){if(pid&&gotP&&gotC)sum[pid]={posts,chs};lun.clear();lbox='';lk.c='';idxs={};demo=false;wr?.ac.abort();un.clear();cmdT='';last='';jf.c='';setTimeout(scanUI);uns.forEach(f=>f());uns=[];posts=[];chs=[];gotP=gotC=false;week=null;shown='';fl.c='';pid=id||'';if(!pid)return draw();
+ if(!bg)try{localStorage.setItem('pid',pid)}catch(e){}if(!isHome())$('view').innerHTML='<p class="empty">Đang tải dữ liệu…</p>';
+ uns=[db.collection(P('posts')).onSnapshot(s=>{posts=s.docs.map(d=>({...d.data(),id:d.id}));gotP=true;onData()},onBad),
+  db.collection(P('channels')).onSnapshot(s=>{chs=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.order-b.order);gotC=true;onData()},onBad),
+  db.collection(P('idx')).onSnapshot(s=>{idxs=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(gotP&&gotC&&shown==='link'&&!busy)draw()},()=>{})]}
+$('pj').onchange=e=>go(e.target.value);
+
+async function start(st){
+ if(st?.h&&!location.hash)location.hash=st.h;pend=st&&st.id?st:null;if(st&&st.fl)Object.assign(fl,st.fl);
+ const fail=m=>{$('view').innerHTML=`<p class="empty">${m}</p>`;$('sum').textContent='Chưa tải được lịch'};
+ const t=setTimeout(()=>{if(!gotJ||pid&&(!gotP||!gotC))fail('Dữ liệu tải lâu hơn bình thường. Kiểm tra mạng rồi mở lại trang.')},15000);
+ claude.use('comments').then(c=>{cm=c;if(gotP&&gotC)draw()}).catch(()=>{});
+ claude.use('sample').then(s=>{sample=s;$('eAI').hidden=!s;if(gotP&&gotC)draw()}).catch(()=>{});db=await claude.use('db');if(!db){clearTimeout(t);return fail('Không mở được dữ liệu. Bạn đăng nhập Claude rồi mở lại trang nhé.')}
+ const bad=onBad=()=>{clearTimeout(t);if(!gotP||!gotC)fail('Không đọc được dữ liệu. Mở lại trang để thử lần nữa.');else toast('Mất kết nối dữ liệu')};
+ let dq=0;const on=onData=()=>{if(gotP&&gotC){clearTimeout(t);if(busy){dq=dq||setTimeout(()=>{dq=0;draw()},700)}else draw();check0();if(pend){const x=pend;pend=null;open(x.id,x.v)}}};
+ let want=st?.pid;try{want=want||localStorage.getItem('pid')}catch(e){}
+ db.collection('projects').onSnapshot(s=>{prj=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.created||0)-(b.created||0));if(!prj.length&&s.metadata?.fromCache)return;gotJ=true;
+  if(!pj()){const x=prj.find(x=>x.id===want)||prj[0];if(!x){clearTimeout(t);uns.forEach(f=>f());uns=[];pid='';return draw()}go(x.id,true);draw()}else draw();if(prj.some(x=>!sum[x.id]))setTimeout(loadSum,300)},bad);
+}
+/* Cài thành app trên máy */
+function icon(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),r=(f,x,y,w,h)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};
+ r('#ffe03d',0,0,256,256);r('#14120b',44,56,168,156);r('#14120b',76,36,18,36);r('#14120b',162,36,18,36);r('#ffe03d',58,96,140,102);
+ g.strokeStyle='#d5190f';g.lineWidth=12;g.beginPath();g.moveTo(88,172);g.lineTo(168,122);g.stroke();g.fillStyle='#d5190f';[[88,172],[168,122]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,19,0,7);g.fill()});return c.toDataURL('image/png')}
+(async()=>{try{const d=await window.claude?.use?.('desktop');if(!d)return;if(d.app?.dock){d.app.dock.setIcon(icon()).catch(()=>{});return}
+ const b=$('inst'),show=s=>{if(s==='available'){b.textContent='Cài thành app';b.hidden=false;b.onclick=()=>d.install.request().then(r=>{if(r==='installed'){toast('Đang cài app, xem thông báo của Claude');show('installed')}else if(r==='failed')toast('Chưa cài được, thử lại sau')}).catch(()=>toast('Chưa cài được, thử lại sau'))}
+  else if(s==='installed'&&d.install.open){b.textContent='Mở app';b.hidden=false;b.onclick=()=>d.install.open().catch(()=>toast('Chưa mở được app'))}else b.hidden=true};
+ show(await d.install.state())}catch(e){}})();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({pid,h:location.hash,id:cur?.id,v:cur?vals():null,fl:{...fl}}));
+if(hot?.ready)hot.ready(start);else if(window.claude)start(hot?.data??{});else $('view').innerHTML='<p class="empty">Mở trang này trên claude.ai để xem dữ liệu.</p>';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "contract": "0.2.111",
+  "capabilities": {
+    "comments": {},
+    "db": {},
+    "desktop": {},
+    "mcp": { "servers": [{ "server": "Google Sheets", "tools": ["get_spreadsheet", "update_values"] }] },
+    "sample": {}
+  }
+}
