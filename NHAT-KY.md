@@ -1,6 +1,10 @@
-Bản mới nhất: 2026.12.24
+Bản mới nhất: 2026.12.24-2
 
 # Nhật ký thay đổi
+
+## 2026.12.24-2
+
+- Form sheet có link Google Sheets, bấm là tạo bản sao, không phải tải file lên.
 
 ## 2026.12.24
 

@@ -23,13 +23,15 @@ Claude đăng app lên tài khoản của bạn và đưa lại link. App để 
 
 ## Form sheet
 
-Có sẵn trong bộ cài: [mau-sheet-social.xlsx](mau-sheet-social.xlsx)
+**[Tạo bản sao form trên Google Sheets](https://docs.google.com/spreadsheets/d/1mUIFm0NhNO8zCq06x8GgDlYIMOTlAzgui3NjnPUvFg8/copy)**
 
-1. Tạo một Google Sheet trống, vào **Tệp > Nhập > Tải lên**, chọn file form, chọn **Thay thế bảng tính**. Đừng mở thẳng file trên Drive, vì app chỉ đọc được Google Sheet.
+1. Bấm link trên, chọn **Tạo bản sao**. Bản sao nằm trong Drive của bạn. Đăng nhập đúng tài khoản Google đã nối với Claude.
 2. Điền link website ở dòng `H`, link các kênh chính ở dòng `S1` đến `S12`, kênh phụ ở mục Social phụ. Không dùng kênh nào thì xóa tên ở cột Nền tảng.
 3. Trong app bấm **Thêm dự án**, dán link sheet, bấm **Đọc sheet**, điền thông tin rồi bấm **Tạo dự án**.
 
-Cách điền chi tiết nằm ở tab Hướng dẫn trong form. Đừng ghi mật khẩu vào sheet: app không cần, bạn tự đăng nhập các kênh trên Chrome.
+Cách điền chi tiết nằm ở tab Hướng dẫn trong form. Link không mở được thì dùng file [mau-sheet-social.xlsx](mau-sheet-social.xlsx): tạo Google Sheet trống, vào **Tệp > Nhập > Tải lên**.
+
+Đừng ghi mật khẩu vào sheet: app không cần, bạn tự đăng nhập các kênh trên Chrome.
 
 ## Dùng hằng ngày
 
@@ -54,7 +56,7 @@ Claude lấy bản mới từ GitHub, nói có gì thay đổi, rồi cập nh�
 | Đường dẫn | Nội dung |
 |---|---|
 | `app/` | Trang app và các quyền cần khai báo |
-| `mau-sheet-social.xlsx` | Form sheet trống |
+| `mau-sheet-social.xlsx` | Form sheet trống, bản dự phòng của link Google Sheets |
 | `CAI-DAT.md` | Các bước cài, viết cho Claude |
 | `CAP-NHAT.md` | Các bước cập nhật, viết cho Claude |
 | `CLAUDE.md` | Cho Claude biết file nào dùng khi nào |

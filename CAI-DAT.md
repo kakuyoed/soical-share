@@ -27,7 +27,7 @@ Hỏi chủ app muốn để thư mục app ở đâu, gợi ý `D:/lich-social-
 {
   "app": "https://claude.ai/artifact/...",
   "slug": "mã artifact, dạng UUID",
-  "ban": "2026.12.24",
+  "ban": "2026.12.24-2",
   "dong_y": {}
 }
 ```
@@ -64,7 +64,11 @@ Chỉ hỏi câu của SafeChat, Ameba, Firstory khi chủ app dùng kênh đó.
 
 ## 6. Tạo Google Sheet từ form
 
-Form là `<APP>/mau-sheet-social.xlsx`, có tab "Hướng dẫn" chỉ cách điền.
+Đưa chủ app link này, họ bấm **Tạo bản sao** là có sheet riêng trong Drive của mình: https://docs.google.com/spreadsheets/d/1mUIFm0NhNO8zCq06x8GgDlYIMOTlAzgui3NjnPUvFg8/copy
+
+Form có tab "Hướng dẫn" chỉ cách điền. Nhắc họ đăng nhập đúng tài khoản Google đã nối với Claude.
+
+Link không mở được thì dùng file `<APP>/mau-sheet-social.xlsx`:
 
 - Chủ app tự làm: tạo một Google Sheet trống, vào **Tệp > Nhập > Tải lên**, chọn form, chọn **Thay thế bảng tính**. Đừng mở thẳng file xlsx trên Drive, vì file ở chế độ Office thì app không đọc được.
 - Có kết nối Google Drive thì hỏi rồi tạo giúp: `create_file` với file form, `contentMimeType` là `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, để Google tự đổi thành Google Sheet.
