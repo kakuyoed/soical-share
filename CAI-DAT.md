@@ -2,49 +2,92 @@
 
 File này viết cho Claude, làm khi người dùng nhờ cài app. "Chủ app" là người dùng đang nhờ bạn. Trả lời họ bằng tiếng Việt, ngắn gọn.
 
-Bước 1 đến 4 là cài app. Bước 5 là phần thêm, chỉ làm khi chủ app đồng ý.
+Thư mục chứa file này gọi là `<APP>`. Không sửa file nào của bộ cài: mọi điều riêng của chủ app nằm trong `<APP>/rieng/`, trong `sinbyte/`, `dang-bai/` và trong dữ liệu của app. Nhờ vậy cập nhật từ GitHub không mất gì.
+
+Đã có `rieng/cai-dat.json` nghĩa là app cài rồi: không cài lần nữa, hỏi chủ app có muốn cập nhật không và làm theo `CAP-NHAT.md`.
 
 ## 1. Lấy file
 
-Tải repo về thư mục đang làm việc (`git clone`, hoặc tải file ZIP nếu máy không có git). Đọc `app/index.html` trước khi đăng.
+Hỏi chủ app muốn để thư mục app ở đâu, gợi ý `D:/lich-social-cheo`. Tải bằng `git clone` để sau này cập nhật được. Máy không có git thì tải file ZIP của repo, giải nén ra đúng thư mục đó.
 
-## 2. Đăng app
+Đọc `app/index.html` và `huong-dan/quy-trinh-dang.md` trước khi làm tiếp.
 
-1. Đăng `app/index.html` thành artifact mới bằng công cụ artifact (`publish_files`, `as` là `index.html`), title `Lịch social chéo`, icon `calendar`.
-2. Khai báo quyền bằng `declare_capabilities`, lấy đúng nội dung `capabilities` trong `app/capabilities.json`.
+## 2. Đăng app lên tài khoản của chủ app
 
-Tài khoản không có quyền nào trong đó thì báo chủ app chức năng tương ứng sẽ không chạy: `db` lưu dữ liệu (bắt buộc), `mcp` đọc Google Sheet (bắt buộc để tạo dự án), `sample` viết bài, `comments` nút gọi Claude, `desktop` cài thành app.
+1. Đăng `app/index.html` thành artifact mới: công cụ `publish_files` của claude-artifacts, `as` là `index.html`, title `Lịch social chéo`, icon `calendar`. App riêng tư, chỉ chủ app mở được.
+2. `read_declaration` lấy version, rồi `declare_capabilities` đúng nội dung `capabilities` trong `app/capabilities.json`.
+3. Tài khoản không có quyền nào thì báo phần tương ứng sẽ không chạy: `db` lưu dữ liệu (bắt buộc), `mcp` đọc Google Sheet (bắt buộc để tạo dự án), `sample` viết bài, `comments` các nút gọi Claude, `desktop` cài app ra màn hình máy tính.
 
-## 3. Điền link app và thư mục
+## 3. Ghi thông tin cài đặt
 
-Trong `app/index.html` có hai dòng, mỗi dòng chỉ có một chỗ:
+1. db_write (set) tài liệu `caidat/app` = {"url": link app, "dir": đường dẫn đầy đủ của `<APP>`, dùng dấu `/`}.
+2. Tạo `<APP>/rieng/cai-dat.json`, số bản lấy ở dòng đầu của `NHAT-KY.md`:
 
+```json
+{
+  "app": "https://claude.ai/artifact/...",
+  "slug": "mã artifact, dạng UUID",
+  "ban": "2026.12.24",
+  "dong_y": {}
+}
 ```
-const APP_URL='__APP_URL__';
-const APP_DIR='__APP_DIR__';
-```
 
-- `APP_URL`: link artifact vừa đăng.
-- `APP_DIR`: đường dẫn đầy đủ của thư mục repo trên máy, dùng dấu `/`, ví dụ `D:/lich-social-cheo`.
+## 4. Phần mềm và kết nối
 
-Sửa file rồi đăng lại lên đúng artifact đó (kèm slug và base_version). Không đưa bản đã điền này lên repo công khai.
+Kiểm tra rồi báo thứ còn thiếu và thiếu thì mất gì. Không tự cài: đưa lệnh cho chủ app chạy, hoặc cài khi họ đồng ý. Công cụ ảnh và video viết cho Windows.
 
-## 4. Kiểm tra với chủ app
+| Cần | Dùng để | Cài |
+|---|---|---|
+| Kết nối Google Sheets | Đọc sheet, tạo dự án | Cài đặt Claude, mục Connectors |
+| Claude in Chrome | Đăng bài bằng Chrome của chủ app | Tiện ích Claude trên Chrome |
+| Python, Pillow, numpy | Chọn ảnh, tạo video | `winget install Python.Python.3.12`, rồi `python -m pip install pillow numpy` |
+| Node.js | Ảnh Pinterest, tra Google | `winget install OpenJS.NodeJS.LTS` |
+| FFmpeg | Audio Firstory, video YouTube | `winget install Gyan.FFmpeg` |
+| Google Chrome | Tạo ảnh Pinterest | Thường có sẵn |
+
+Cài xong phải mở lại ứng dụng Claude thì lệnh mới chạy được.
+
+## 5. Hỏi những việc được tự làm
+
+Hỏi từng việc, nói rõ hệ quả, ghi câu trả lời vào `dong_y` là true hoặc false. Không tự ghi true, không gộp nhiều việc vào một câu "đồng ý hết".
+
+| Khóa | Câu cần hỏi |
+|---|---|
+| `tu_dang` | Bài bạn đã duyệt mà bấm Đăng ngay hoặc tới lịch, Claude đăng luôn không hỏi lại, được không? Bài sẽ công khai ngay. |
+| `tu_mo_phien` | Phiên trực đã đóng mà bạn bấm Đăng ngay, Claude tự mở một phiên mới để đăng, được không? |
+| `safechat_bo_anh` | SafeChat xử lý ảnh quá 1 phút thì bỏ ảnh, chỉ đăng chữ và link, được không? |
+| `ameba_sua_form` | Ameba hay bị chặn cửa sổ mới khi đăng. Claude chỉnh form ngay trên trang để gửi trong cùng tab, được không? |
+| `firstory_quang_cao` | Firstory gói miễn phí tự chèn quảng cáo, không tắt được. Vẫn đăng, được không? |
+| `tra_google` | Mỗi tuần Claude tra Google một lần xem link nào đã index, được không? |
+
+Chỉ hỏi câu của SafeChat, Ameba, Firstory khi chủ app dùng kênh đó.
+
+## 6. Tạo Google Sheet từ form
+
+Form là `<APP>/mau-sheet-social.xlsx`, có tab "Hướng dẫn" chỉ cách điền.
+
+- Chủ app tự làm: tạo một Google Sheet trống, vào **Tệp > Nhập > Tải lên**, chọn form, chọn **Thay thế bảng tính**. Đừng mở thẳng file xlsx trên Drive, vì file ở chế độ Office thì app không đọc được.
+- Có kết nối Google Drive thì hỏi rồi tạo giúp: `create_file` với file form, `contentMimeType` là `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, để Google tự đổi thành Google Sheet.
+
+Xong thì đọc thử bằng `get_spreadsheet` của Google Sheets. Bị từ chối quyền nghĩa là Google Sheets đang nối tài khoản Google khác với tài khoản giữ sheet: nhờ chủ app chia sẻ sheet cho tài khoản đó, quyền chỉnh sửa.
+
+Nhắc chủ app đừng ghi mật khẩu vào sheet.
+
+## 7. Tạo dự án đầu tiên
 
 1. Đưa link app. Mở ra phải thấy "Dán link Google Sheet để tạo dự án đầu tiên".
-2. Nhắc chủ app kết nối Google Sheets trong Cài đặt Claude, mục Connectors, nếu chưa có.
-3. Hướng dẫn tạo sheet từ `mau-sheet-social.csv` theo README, rồi bấm Thêm dự án.
+2. Chủ app điền link website (dòng `H`) và link các kênh vào sheet, rồi trong app bấm **Thêm dự án**, dán link sheet, bấm **Đọc sheet**, điền thông tin, bấm **Tạo dự án**.
+3. Trong **Cài đặt** cần có: thông tin thương hiệu, thư mục ảnh, và mã Chrome dùng để đăng (gọi `list_connected_browsers`, đưa mã cho chủ app dán vào).
+4. Chủ app tự đăng nhập các kênh trong Chrome đó. Claude không nhập mật khẩu, mã xác minh, không giải CAPTCHA.
 
-Tới đây app dùng được. Hỏi chủ app có muốn nút Đăng ngay và tự đăng theo lịch không. Không muốn thì dừng.
+## 8. Bật phiên trực
 
-## 5. Phần thêm: đăng bài tự động
+Các nút trong app cần một phiên Claude đang trực. Trong app bấm biểu tượng bật phiên trực, chép câu lệnh, mở một phiên Claude mới ở thư mục `<APP>`, dán vào. Phiên đó làm theo `huong-dan/quy-trinh-dang.md`, mục NHẬN TRỰC. Mỗi dự án một phiên.
 
-Làm sau khi chủ app đã tạo dự án đầu tiên.
+Phiên đang cài app cũng tự nhận bình luận của app vì vừa đăng app. Chủ app không dùng phiên này để trực thì gọi `unwatch`, để lệnh không tới nhầm chỗ.
 
-1. Hỏi chủ app cho rõ: dự án nào, kênh nào được đăng, tối đa mấy bài một ngày, có cho tự đăng bài đã duyệt mà không hỏi lại không.
-2. Đọc collection `projects` của artifact để lấy ID dự án.
-3. Điền `huong-dan/tac-vu-dang-bai.md` theo các câu trả lời đó, cho chủ app xem, rồi tạo tác vụ theo lịch tên `dang-social-cheo`, chạy lúc 9:37 và 15:37 mỗi ngày (cron `37 9,15 * * *`). App hiện giờ kiểm tra tới theo đúng hai mốc này.
-4. Chủ app vào Cài đặt dự án, bật **Đã cài tác vụ đăng bài trên máy**. Muốn tự đăng thì bật thêm **Claude tự đăng bài đã duyệt**.
-5. Để nút Đăng ngay gọi được Claude liền, làm theo `huong-dan/truc-app.md`.
+Lịch tự đăng: chủ app đặt trong Cài đặt, mục Lịch tự đăng. Phiên trực sẽ tạo lịch trong Lịch trình của Claude. Máy phải bật và ứng dụng Claude phải mở thì lịch mới chạy.
 
-Chủ app tự đăng nhập từng kênh trong trình duyệt của ứng dụng Claude. Claude không nhập mật khẩu, mã xác minh hay giải CAPTCHA.
+## 9. Báo lại
+
+Báo ngắn: link app, thư mục app, phần nào chưa dùng được và vì sao, cách cập nhật (mở Claude ở thư mục app, nhắn "cập nhật app").

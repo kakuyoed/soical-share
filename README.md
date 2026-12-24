@@ -1,63 +1,63 @@
 # Lịch social chéo
 
-App quản lý lịch đăng bài mạng xã hội cho nhiều dự án, chạy dưới dạng artifact trên Claude. Dán link Google Sheet là app tạo lịch, chia bài cho từng kênh, nhờ Claude viết bài, cho bạn duyệt và theo dõi link chéo giữa các kênh.
+App lên lịch, viết và đăng bài mạng xã hội cho nhiều dự án, chạy trên Claude. Dán link Google Sheet là app chia bài cho từng kênh, nhờ Claude viết, cho bạn duyệt, rồi Claude đăng bằng Chrome của bạn và ghi lại link.
 
 Mỗi người cài có app và dữ liệu riêng. Repo này không chứa dữ liệu của ai.
 
 ## Cần có
 
-- Tài khoản Claude dùng được Claude Code trong ứng dụng máy tính và tạo được artifact có lưu dữ liệu.
+- Ứng dụng Claude trên Windows, dùng được Claude Code và tạo được artifact có lưu dữ liệu.
 - Kết nối Google Sheets trong Cài đặt Claude, mục Connectors.
+- Tiện ích Claude trên Chrome, để đăng bài.
+- Python, Node.js, FFmpeg nếu muốn Claude tự làm ảnh, audio, video. Lúc cài Claude sẽ kiểm tra và chỉ cách cài.
 
 ## Cài app
 
-Mở Claude Code ở một thư mục trống, rồi gửi:
+Mở Claude Code, gửi:
 
 ```
 Cài app trong repo https://github.com/kakuyoed/soical-share cho tôi, làm theo file CAI-DAT.md
 ```
 
-Claude đăng app lên tài khoản của bạn và đưa lại link. App ban đầu để riêng tư, chỉ bạn mở được.
+Claude đăng app lên tài khoản của bạn và đưa lại link. App để riêng tư, chỉ bạn mở được.
 
-## Tạo dự án đầu tiên
+## Form sheet
 
-1. Tạo một Google Sheet trống, vào **Tệp > Nhập > Tải lên**, chọn `mau-sheet-social.csv`.
-2. Điền link website ở dòng mã `H` và link trang của bạn ở các dòng `S1`, `S2`... trong cột Link social.
-3. Trong app, bấm **Thêm dự án**, dán link sheet, bấm **Đọc sheet**, rồi **Tạo dự án**.
-4. Vào **Cài đặt**, điền thông tin thương hiệu thật để Claude viết bài.
+Có sẵn trong bộ cài: [mau-sheet-social.xlsx](mau-sheet-social.xlsx)
 
-### Mẫu sheet
+1. Tạo một Google Sheet trống, vào **Tệp > Nhập > Tải lên**, chọn file form, chọn **Thay thế bảng tính**. Đừng mở thẳng file trên Drive, vì app chỉ đọc được Google Sheet.
+2. Điền link website ở dòng `H`, link các kênh chính ở dòng `S1` đến `S12`, kênh phụ ở mục Social phụ. Không dùng kênh nào thì xóa tên ở cột Nền tảng.
+3. Trong app bấm **Thêm dự án**, dán link sheet, bấm **Đọc sheet**, điền thông tin rồi bấm **Tạo dự án**.
 
-| Phần | Cách dùng |
-|---|---|
-| Cột `Nền tảng`, `Mã`, `Link social` | Danh sách kênh. `H` là website, `S1`, `S2`... là các kênh |
-| Các cặp cột từ E trở đi | Mỗi kênh một cặp: ô trái là mã được link tới, ô phải (`Link chéo`) là link bài sau khi đăng |
-| Tên miền ở hàng 1 của mỗi cặp | Phải trùng cột Nền tảng của kênh đó |
-| `Link trần` hoặc `Anchor text` ở hàng 2 | Kiểu chèn link của kênh |
-| Khu `Share social` | Mỗi cột từ E trở đi là một bài viết trên website: ô trên là chữ gắn link, ô dưới là link bài |
+Cách điền chi tiết nằm ở tab Hướng dẫn trong form. Đừng ghi mật khẩu vào sheet: app không cần, bạn tự đăng nhập các kênh trên Chrome.
 
-Muốn một bài chứa nhiều link thì gộp các ô `Link chéo` liền nhau của kênh đó.
-Thêm kênh: thêm một dòng mã mới, một cặp cột mới, và một dòng ở khu Share social. Khu Share social phải cách phần trên ít nhất một dòng trống.
-App không đọc cột mật khẩu, nhưng tốt nhất đừng để mật khẩu trong sheet.
+## Dùng hằng ngày
 
-## Đăng bài
+1. Bấm viết bài, xem lại rồi duyệt.
+2. Bấm **Đăng ngay**, hoặc đặt **Lịch tự đăng** trong Cài đặt để Claude đăng theo giờ. Claude chỉ đăng bài bạn đã duyệt.
+3. Các nút gọi Claude cần một phiên trực đang mở. App có sẵn câu lệnh để bật, mỗi dự án một phiên.
 
-- **Không cần cài gì thêm:** duyệt bài xong, bấm **Chép lệnh** rồi dán vào khung chat Claude. Claude đăng qua trình duyệt trong ứng dụng, bằng tài khoản bạn đã tự đăng nhập.
-- **Nút Đăng ngay và tự đăng theo lịch:** cần cài thêm tác vụ đăng bài, xem bước 5 trong `CAI-DAT.md`. Máy phải bật và ứng dụng Claude phải mở.
+Máy phải bật và ứng dụng Claude phải mở thì lịch mới chạy. Gửi index dùng tài khoản và credit Sinbyte của bạn.
 
-## Chưa có
+## Cập nhật
 
-- Không tự tạo ảnh, video, audio. Bạn tự bỏ file vào thư mục `dang-bai/<ô>/`.
-- Không tự tra link đã lên Google hay chưa.
-- Phiên Claude do lịch mở có thể không tải được ảnh lên. Bài có ảnh nên đăng bằng nút Đăng ngay khi đã bật phiên trực.
+Mở Claude Code ở thư mục app, nhắn:
+
+```
+cập nhật app
+```
+
+Claude lấy bản mới từ GitHub, nói có gì thay đổi, rồi cập nhật đúng app đang dùng. Dự án, bài viết, cài đặt giữ nguyên. Các thay đổi ghi ở [NHAT-KY.md](NHAT-KY.md).
 
 ## Trong repo
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `app/index.html` | Toàn bộ app |
-| `app/capabilities.json` | Các quyền app cần khai báo |
-| `mau-sheet-social.csv` | Sheet mẫu trống |
-| `CAI-DAT.md` | Các bước cài, viết cho Claude làm theo |
-| `huong-dan/tac-vu-dang-bai.md` | Mẫu tác vụ đăng bài |
-| `huong-dan/truc-app.md` | Cách một phiên Claude nhận lệnh từ các nút trong app |
+| `app/` | Trang app và các quyền cần khai báo |
+| `mau-sheet-social.xlsx` | Form sheet trống |
+| `CAI-DAT.md` | Các bước cài, viết cho Claude |
+| `CAP-NHAT.md` | Các bước cập nhật, viết cho Claude |
+| `CLAUDE.md` | Cho Claude biết file nào dùng khi nào |
+| `huong-dan/quy-trinh-dang.md` | Cách Claude trực app và đăng bài |
+| `cong-cu/` | Chọn ảnh, tạo ảnh, audio, video, gửi index |
+| `rieng/`, `dang-bai/`, `sinbyte/` | Chỉ có trên máy bạn, không nằm trên GitHub |

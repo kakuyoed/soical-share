@@ -1,4 +1,10 @@
-data/
+# Của riêng từng máy, không đưa lên GitHub và không bị ghi đè khi cập nhật
+rieng/
 dang-bai/
+sinbyte/
+data/
+cong-cu/nhac-nen.wav
+cong-cu/nhac-rieng.mp3
+__pycache__/
 .env
 *.log

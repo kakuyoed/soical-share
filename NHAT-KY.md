@@ -1,0 +1,19 @@
+Bản mới nhất: 2026.12.24
+
+# Nhật ký thay đổi
+
+## 2026.12.24
+
+- Giao diện vũ trụ mới, có nút đổi về giao diện cũ. Trang Tổng quan cho nhiều dự án.
+- Social phụ: ma trận link riêng, tới 21 kênh, có trong cả bài share website.
+- Hơn 100 chủ đề share chéo, trộn ngẫu nhiên cho mỗi dự án.
+- Bài viết có title, link trần có ⏩⏩, chữ gắn link theo tên dự án. Bài share website viết theo key chính, key phụ và nội dung thật của trang.
+- Claude đọc link thương hiệu và trang bài viết để viết cho đúng, có nút Đọc lại trang.
+- Lịch tự đăng theo giai đoạn, mỗi dự án một lịch riêng, giờ riêng.
+- Mỗi dự án dùng một Chrome riêng, một phiên trực riêng. Hai dự án không đăng chồng lên nhau.
+- Gửi index qua Sinbyte và tra Google (cần tài khoản Sinbyte của bạn).
+- Công cụ chọn ảnh, tạo ảnh Pinterest, audio Firstory, video YouTube.
+- Form sheet mới `mau-sheet-social.xlsx`, đủ kênh chính, kênh phụ và bài share. Thay cho file csv cũ.
+- Cập nhật được từ GitHub: nhắn Claude "cập nhật app" trong thư mục app.
+
+Cần làm khi cập nhật: người cài bản cũ làm theo mục CÀI TỪ BẢN CŨ trong `CAP-NHAT.md`. Sheet cũ vẫn dùng được, không phải làm lại.
