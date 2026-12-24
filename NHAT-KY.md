@@ -1,6 +1,12 @@
-Bản mới nhất: 2026.12.24-2
+Bản mới nhất: 2026.12.24-3
 
 # Nhật ký thay đổi
+
+## 2026.12.24-3
+
+- Kênh Mstdn (mstdn.social) tự có giới hạn 500 ký tự như Mastodon, bài viết ra không còn bị dài quá.
+
+Cần làm khi cập nhật: ai đã có kênh Mstdn trong app thì mở Cài đặt kênh, đặt giới hạn ký tự là 500. Kênh thêm sau bản này tự có.
 
 ## 2026.12.24-2
 

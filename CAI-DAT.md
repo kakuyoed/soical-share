@@ -27,7 +27,7 @@ Hỏi chủ app muốn để thư mục app ở đâu, gợi ý `D:/lich-social-
 {
   "app": "https://claude.ai/artifact/...",
   "slug": "mã artifact, dạng UUID",
-  "ban": "2026.12.24-2",
+  "ban": "2026.12.24-3",
   "dong_y": {}
 }
 ```

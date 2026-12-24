@@ -818,7 +818,7 @@ const D=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,
 const F=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return F(d)};
 const mon=s=>add(s,-((D(s).getDay()+6)%7)),dm=s=>D(s).getDate()+'/'+(D(s).getMonth()+1),today=()=>F(new Date());
-const CF={url:'',dir:''},VER='2026.12.24-2';
+const CF={url:'',dir:''},VER='2026.12.24-3';
 let db=null,posts=[],chs=[],gotP=false,gotC=false,week=null,cur=null,prj=[],gotJ=false,pid='',uns=[],undo=null,tt=0,pend=null;
 const fl={q:'',s:'',c:'',k:''};
 const pj=()=>prj.find(x=>x.id===pid),P=p=>(pj()?.root?'':'projects/'+pid+'/')+p,LK=c=>pj()?.links?.[c]||{};
@@ -1397,7 +1397,7 @@ function mxSub(){const S=chs.filter(c=>c.sub);if(!S.length)return `<h2 style="ma
  return T(C.length)+`<p class="msg" style="margin-top:8px">${P.filter(p=>p.status==='posted').length}/${P.length} bài đã đăng. Quy tắc lấy từ sheet, sửa trong sheet rồi bấm Đồng bộ sheet. Xếp ngày đăng ở tab Lịch tuần.</p><div class="scroll panel"><table class="mx mxs" style="min-width:${Math.min(2360,113+107*C.length)}px;max-width:${140+180*C.length}px"><thead><tr><th></th>${C.map(c=>`<th scope="col">${lg(c.id)}${aTo(url(c.id),esc(c.name))||esc(c.name)}</th>`).join('')}</tr></thead><tbody>${b}</tbody></table></div>`}
 
 /* Đọc Google Sheet */
-const NAMES={'scoop.it':'Scoop.it','sooplive.co.kr':'SOOP','mewe.com':'MeWe','soundcloud.com':'SoundCloud','hoyolab.com':'HoYoLAB','stylevore.com':'StyleVore','youtube.com':'YouTube','safechat.com':'SafeChat','x.com':'X','tiktok.com':'TikTok','linkedin.com':'LinkedIn','bsky.app':'Bluesky'},LIM={'x.com':280,'spoutible.com':300,'pinterest.com':800,'threads.com':500,'threads.net':500,'bsky.app':300,'mastodon.social':500},NOTE={'x.com':'','pinterest.com':'Ảnh tạo tự động','open.firstory.fm':'Audio tạo tự động'};
+const NAMES={'scoop.it':'Scoop.it','sooplive.co.kr':'SOOP','mewe.com':'MeWe','soundcloud.com':'SoundCloud','hoyolab.com':'HoYoLAB','stylevore.com':'StyleVore','youtube.com':'YouTube','safechat.com':'SafeChat','x.com':'X','tiktok.com':'TikTok','linkedin.com':'LinkedIn','bsky.app':'Bluesky'},LIM={'x.com':280,'spoutible.com':300,'pinterest.com':800,'threads.com':500,'threads.net':500,'bsky.app':300,'mastodon.social':500,'mstdn.social':500},NOTE={'x.com':'','pinterest.com':'Ảnh tạo tự động','open.firstory.fm':'Audio tạo tự động'};
 const dom=s=>String(s||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];
 const nice=d=>{if(NAMES[d])return NAMES[d];const a=d.split('.'),x=a.length>1?a[a.length-2]:a[0];return x?x[0].toUpperCase()+x.slice(1):d};
 const col=n=>{let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
