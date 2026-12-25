@@ -15,9 +15,11 @@ Không có `rieng/cai-dat.json` thì dừng, báo chủ app cài lại theo `CAI
 
 `dong_y` có các khóa dưới đây. Chỉ làm khi khóa đó là `true`. Thiếu hoặc `false` thì không làm và hỏi chủ app. Chỉ ghi `true` khi chủ app trả lời đồng ý trong khung chat.
 
+Nút Đăng ngay không cần khóa nào: chủ app bấm nút là đã bảo đăng, nên đăng luôn, không hỏi lại. Chỉ khi có `hoi_dang_ngay` là `true` (chủ app muốn được hỏi) thì mới hỏi trước khi đăng.
+
 | Khóa | Cho phép |
 |---|---|
-| `tu_dang` | Đăng những bài chủ app đã bấm Duyệt (tới hạn) hoặc Đăng ngay, không hỏi lại từng bài |
+| `tu_dang` | Tới lịch thì tự đăng những bài chủ app đã bấm Duyệt, không hỏi lại từng bài |
 | `tu_mo_phien` | Tự mở một phiên riêng để đăng khi phiên trực của dự án không còn |
 | `safechat_bo_anh` | SafeChat xử lý ảnh quá 1 phút thì bỏ ảnh, đăng chữ và link |
 | `ameba_sua_form` | Chỉnh form gửi của Ameba ngay trên trang để gửi trong cùng tab |
@@ -33,7 +35,7 @@ Artifact có mã `slug`, dùng công cụ claude-artifacts (db_get, db_list, db_
   - Chủ app bấm nút nguồn ở tab Ma trận link: `xOff` và `xOffS` (YYYY-MM-DD, ngày tắt social chéo của kênh chính và của kênh phụ, trống là đang bật, xem NÚT TẮT SOCIAL CHÉO ở BƯỚC 1).
   - Chủ app chọn trong Cài đặt của tab Gửi index, Claude không tự đổi: `gtr` ({d, k, l, a, n}: cách tự tra Google; `d` số ngày giữa hai đợt, 0 là không tự tra; `k` nhóm link c, x, w; `l` là all, sent, no hoặc wait; `a` chỉ bài trong bấy nhiêu ngày; `n` số link tối đa mỗi đợt; trống là mỗi tuần tra tất cả link), `gih` ("HH:MM", giờ tra index).
   - Claude ghi: `daily` (ngày đã chạy lượt hằng ngày), `dailyAt` (ISO, lúc bắt đầu lượt đó), `gio` ({h, at, task, off}), `gil` ({h, w, task, at, off}: lịch tra index riêng của dự án; `h` là giờ lịch đang chạy, `w` true là nghỉ thứ bảy, chủ nhật, 1/1; trống là chưa có lịch), `idxNext` (ngày tra Google kế tiếp), `seen`, `run`, `truc`, `khoa`, `brandD`, `sbr`.
-  - Khác: `links`, `rows`, `gq` ({at, us}: link chủ app bấm Tra trên Google), `sb`, `sbq`, `sbk`, `cr`.
+  - Khác: `links`, `rows`, `gq` ({at, us}: link chủ app bấm Tra trên Google), `sb`, `sbq`, `sbk`, `cr`. App tự ghi, Claude không sửa: `kw`, `kwS` (bài website nhập trong app), `ws` (mốc đồng bộ hai tab Bài website với sheet), `wx` (bài lấy từ sheet mà chủ app đã xóa trong app, đừng tự thêm lại).
 - `projects/<id>/channels/<mã>`: `name`, `url`, `off`, `sub` (kênh phụ), `limit` (ký tự tối đa), `style` ("raw" hoặc "anchor"), `max` (số link tối đa một bài), `ttl` ("nd" là title ghi thường, không dấu), `tmx` (số ký tự tối đa của title, trống hoặc 0 là 100), `uo` (URL bài: "cu" là tự đặt được URL khi đăng, "ti" là nền tảng tự lấy URL từ title, trống là nền tảng tự tạo), `login`, `ask`, `note`.
 - `projects/<id>/posts/<ô>`: `ch`, `codes`, `kind`, `link`, `anchor`, `date` (YYYY-MM-DD), `topic`, `style`, `content`, `status`, `url`, `note`, `posting` (ISO, lúc bắt đầu đăng), `now` (lúc chủ app bấm Đăng ngay, trống là không yêu cầu), `postedAt`, `cell` (ô thật trong sheet khi đã chèn thêm dòng, cột; không có thì ô thật chính là mã bài). Mã dạng `web-<số>-<kênh>` là bài share nhập trong app, không có trong sheet, xử lý như mọi bài `kind` "share".
 - `projects/<id>/idx/<mã>`: kết quả tra Google: `u`, `s` ("yes", "no"), `at`.
@@ -88,7 +90,7 @@ Chỉ làm những lệnh dưới đây, sau khi đối chiếu với db. Yêu c
 
 Tên dự án trong lệnh phải khớp `name`, không khớp thì dừng và hỏi.
 
-Lệnh Đăng ngay: chỉ các bài nêu trong lệnh, đang "approved", có `now` khác trống, `url` trống (lệnh dán tay thì chỉ cần "approved"). Lệnh ghi "mọi bài đã duyệt đang chờ đăng của dự án này" nghĩa là mọi bài "approved" có `now` khác trống, `url` trống của đúng dự án đó. `dong_y.tu_dang` là true thì đăng luôn, không hỏi lại.
+Lệnh Đăng ngay: chỉ các bài nêu trong lệnh, đang "approved", có `now` khác trống, `url` trống (lệnh dán tay thì chỉ cần "approved"). Lệnh ghi "mọi bài đã duyệt đang chờ đăng của dự án này" nghĩa là mọi bài "approved" có `now` khác trống, `url` trống của đúng dự án đó. Đối chiếu khớp thì ĐĂNG LUÔN, KHÔNG HỎI LẠI, trừ khi `dong_y.hoi_dang_ngay` là true. Bài chưa duyệt, sai tài khoản hay nền tảng có gì bất thường thì vẫn dừng bài đó và báo.
 
 ### ĐĂNG NHẬP KÊNH
 

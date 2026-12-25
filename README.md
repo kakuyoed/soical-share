@@ -36,7 +36,7 @@ Cách điền chi tiết nằm ở tab Hướng dẫn trong form. Link không m�
 ## Dùng hằng ngày
 
 1. Bấm viết bài, xem lại rồi duyệt.
-2. Bấm **Đăng ngay**, hoặc đặt **Lịch tự đăng** trong Cài đặt để Claude đăng theo giờ. Claude chỉ đăng bài bạn đã duyệt.
+2. Bấm **Đăng ngay** là Claude đăng luôn, không hỏi lại. Hoặc đặt **Lịch tự đăng** trong Cài đặt để Claude đăng theo giờ. Claude chỉ đăng bài bạn đã duyệt.
 3. Các nút gọi Claude cần một phiên trực đang mở. App có sẵn câu lệnh để bật, mỗi dự án một phiên.
 
 Máy phải bật và ứng dụng Claude phải mở thì lịch mới chạy. Gửi index dùng tài khoản và credit Sinbyte của bạn.

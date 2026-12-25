@@ -51,9 +51,11 @@ Cài xong phải mở lại ứng dụng Claude thì lệnh mới chạy đượ
 
 Hỏi từng việc, nói rõ hệ quả, ghi câu trả lời vào `dong_y` là true hoặc false. Không tự ghi true, không gộp nhiều việc vào một câu "đồng ý hết".
 
+Trước khi hỏi, nói rõ một điều: bấm **Đăng ngay** trong app là Claude đăng luôn, không hỏi lại, bài công khai ngay. Chỉ áp cho bài đã duyệt. Chủ app muốn được hỏi trước mỗi lần thì ghi `"hoi_dang_ngay": true` vào `dong_y`.
+
 | Khóa | Câu cần hỏi |
 |---|---|
-| `tu_dang` | Bài bạn đã duyệt mà bấm Đăng ngay hoặc tới lịch, Claude đăng luôn không hỏi lại, được không? Bài sẽ công khai ngay. |
+| `tu_dang` | Bài bạn đã duyệt, tới lịch thì Claude tự đăng không hỏi lại, được không? Bài sẽ công khai ngay. |
 | `tu_mo_phien` | Phiên trực đã đóng mà bạn bấm Đăng ngay, Claude tự mở một phiên mới để đăng, được không? |
 | `safechat_bo_anh` | SafeChat xử lý ảnh quá 1 phút thì bỏ ảnh, chỉ đăng chữ và link, được không? |
 | `ameba_sua_form` | Ameba hay bị chặn cửa sổ mới khi đăng. Claude chỉnh form ngay trên trang để gửi trong cùng tab, được không? |

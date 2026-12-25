@@ -1,6 +1,20 @@
-Bản mới nhất: 2026.12.25-4
+Bản mới nhất: 2026.12.25-5
 
 # Nhật ký thay đổi
+
+## 2026.12.25-5
+
+- Bài website đồng bộ hai chiều với Google Sheet: app tạo hai tab riêng "Bài website" và "Bài website phụ", bên nào vừa sửa thì theo bên đó, hai bên cùng sửa thì hỏi. Các tab khác của sheet giữ nguyên. Bấm Đồng bộ sheet trong tab Bài website.
+- Đọc được bảng "Share social" xếp mỗi bài một cột trên sheet, app tự xoay thành mỗi bài một hàng. Lấy về được cả danh sách trên trăm bài, chọn ngày bắt đầu và số bài mỗi ngày.
+- Bảng Bài website mỗi hàng là một bài viết, mỗi cột là một kênh. Có nút xóa bài: tick từng bài rồi xóa, hoặc xóa tất cả. Bài đã đăng được giữ lại. Bài lấy từ sheet mà xóa trong app thì sheet giữ nguyên, muốn lấy lại thì vào Đồng bộ sheet.
+- Ô ngày ở cột Bài viết: chọn một ngày là mọi kênh chưa đăng của bài đó đổi theo.
+- Bấm Đăng ngay là Claude đăng luôn, không hỏi lại. Vẫn chỉ đăng bài đã duyệt.
+- Bỏ các đoạn hướng dẫn dài ở các tab Ma trận link, Bài website, Gửi index và Kênh.
+
+Cần làm khi cập nhật:
+
+- Nói cho chủ app biết: từ bản này bấm Đăng ngay là đăng luôn, không hỏi lại. Trước đây `dong_y.tu_dang` là false hoặc chủ app muốn được hỏi thì ghi `"hoi_dang_ngay": true` vào `dong_y` trong `rieng/cai-dat.json`.
+- App cần thêm một quyền Google Sheets, `update_spreadsheet`, dùng để tạo và ghi hai tab riêng ở trên. Nói cho chủ app biết, họ đồng ý thì `declare_capabilities` theo `app/capabilities.json`. Không đồng ý thì phần đồng bộ hai chiều không chạy, các phần khác vẫn dùng bình thường.
 
 ## 2026.12.25-4
 
