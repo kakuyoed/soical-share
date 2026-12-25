@@ -1,6 +1,16 @@
-Bản mới nhất: 2026.12.25-2
+Bản mới nhất: 2026.12.25-3
 
 # Nhật ký thay đổi
+
+## 2026.12.25-3
+
+- Có sẵn đặc điểm của 36 nền tảng: loại link, số link mỗi bài, giới hạn ký tự. Thêm kênh thuộc các nền tảng này thì app tự điền, không phải nhập lại. Xem ở tab Kênh, nút Nền tảng có sẵn.
+- Sửa đặc điểm trong Cài đặt kênh thì app nhớ luôn, lần sau thêm kênh hoặc dự án có cùng nền tảng sẽ tự điền theo.
+- Lúc đăng, Claude đối chiếu đặc điểm với nền tảng thật. Thấy sai hoặc nền tảng đã đổi thì sửa cài đặt kênh, nhớ vào bảng nền tảng và báo lại, bài không còn hợp thì chuyển về chờ duyệt.
+- Cài đặt kênh có thêm số ký tự tối đa của title và cách tạo URL bài đăng: tự đặt được URL thì lấy title làm URL, nền tảng tự lấy URL từ title thì title ghi thường không dấu.
+- Quy trình đăng có thêm phần xử lý nền tảng không vào được vì mạng chặn, như Tumblr và Band.
+
+Cần làm khi cập nhật: không bắt buộc. Kênh đã có giữ nguyên cài đặt. Muốn điền các mục còn trống thì vào tab Kênh, bấm Nền tảng có sẵn, app liệt kê những gì sẽ điền rồi mới bấm.
 
 ## 2026.12.25-2
 

@@ -664,12 +664,18 @@ dialog{zoom:.92;max-height:calc(100dvh/.92)}#dq,#ed{height:calc(100dvh/.92)}#dq{
 <label for="cN">Tên kênh<input id="cN"></label>
 <h3 style="font-size:18px;margin:8px 0 0">Đặc điểm nền tảng</h3>
 <div class="two"><label for="cK">Loại link<select id="cK"><option value="raw">Link trần</option><option value="anchor">Gắn vào chữ (anchor text)</option></select></label><label for="cMx">Số link tối đa mỗi bài<input id="cMx" type="number" min="1" max="10"></label></div>
-<div class="two"><label for="cTt">Loại title<select id="cTt"><option value="">Không quy tắc nào</option><option value="nd">Ghi thường, không dấu</option></select></label><label for="cG">Giới hạn ký tự (0 là không giới hạn)<input id="cG" type="number" min="0"></label></div>
+<div class="two"><label for="cTt">Loại title<select id="cTt"><option value="">Không quy tắc nào</option><option value="nd">Ghi thường, không dấu</option></select></label><label for="cTm">Ký tự tối đa của title (0 là mặc định 100)<input id="cTm" type="number" min="0" max="300"></label></div>
+<div class="two"><label for="cUo">URL bài đăng<select id="cUo"><option value="">Nền tảng tự tạo, không theo title</option><option value="cu">Tự đặt được, lấy title làm URL</option><option value="ti">Nền tảng tự lấy từ title</option></select></label><label for="cG">Ký tự tối đa cả bài (0 là không giới hạn)<input id="cG" type="number" min="0"></label></div>
+<p class="msg" id="cUh" role="status"></p>
 <p class="msg" id="cW" role="status"></p>
 <label for="cO">Ghi chú<input id="cO"></label>
 <label class="ck" for="cF"><input type="checkbox" id="cF">Tạm dừng kênh này</label><p class="msg">Kênh tạm dừng thì bài của kênh không còn trong lịch, và bài kênh khác không phải chèn link tới nó. Bỏ tạm dừng là bài quay lại lịch.</p>
 <label class="ck" for="cZ" id="cZl" hidden><input type="checkbox" id="cZ" checked><span id="cZt"></span></label>
 <p class="msg bad" id="cE" role="alert"></p><div><button class="p" id="cV" type="button">Lưu kênh</button></div></div></dialog>
+<dialog id="mn" aria-labelledby="mnT"><div class="dh"><div><h2 id="mnT">Nền tảng có sẵn</h2><div id="mnS"></div></div><button id="mnX" type="button">Đóng</button></div><div class="db">
+<p class="msg">Thêm kênh thuộc các nền tảng này thì app tự điền đặc điểm, bạn vẫn sửa lại được. Sửa trong Cài đặt kênh thì app nhớ luôn cho lần sau. Lúc đăng, Claude thấy sai thì tự cập nhật và báo lại bạn.</p>
+<div id="mnF" class="sec" style="border:0;padding:0" hidden><h3 id="mnH"></h3><ul class="dl" id="mnFl"></ul><div><button class="p" id="mnG" type="button"></button></div></div>
+<p class="msg" id="mnM" role="status"></p><ul class="dl" id="mnL" style="max-height:min(420px,46vh)"></ul></div></dialog>
 <dialog id="tr" aria-labelledby="trT"><div class="dh"><h2 id="trT">Bật phiên trực</h2><button id="trX" type="button">Đóng</button></div><div class="db">
 <p class="msg bad" id="trM" role="status"></p><p id="trN" role="status" style="margin:0"></p>
 <p style="margin:0">Phiên trực còn đó thì chỉ cần mở ứng dụng Claude rồi bấm lại. Chưa có hoặc đã xóa phiên trực thì làm như sau:</p>
@@ -851,7 +857,7 @@ const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return F(d)};
 /* Không xếp bài vào thứ bảy, chủ nhật và Tết dương lịch 1/1. wd: rơi vào ngày nghỉ thì sang ngày làm việc kế tiếp. addW: cộng trừ n ngày làm việc */
 const WE=s=>[0,6].includes(D(s).getDay())||String(s).slice(5)==='01-01',wd=s=>{while(WE(s))s=add(s,1);return s},addW=(s,n)=>{for(const k=n<0?-1:1;n;n-=k)do s=add(s,k);while(WE(s));return s};
 const mon=s=>add(s,-((D(s).getDay()+6)%7)),dm=s=>D(s).getDate()+'/'+(D(s).getMonth()+1),today=()=>F(new Date());
-const CF={url:'',dir:''},VER='2026.12.25-2';
+const CF={url:'',dir:''},VER='2026.12.25-3';
 let db=null,posts=[],chs=[],gotP=false,gotC=false,week=null,cur=null,prj=[],gotJ=false,pid='',uns=[],undo=null,tt=0,pend=null;
 const fl={q:'',s:'',c:'',k:''};
 const pj=()=>prj.find(x=>x.id===pid),P=p=>(pj()?.root?'':'projects/'+pid+'/')+p,LK=c=>pj()?.links?.[c]||{};
@@ -976,7 +982,7 @@ const views={
   if(!n)return top+`<div class="panel es"><h3>Chưa có bài viết nào để share</h3><p class="msg">Nhập anchor text và link bài viết ngay tại đây, app tự chia bài cho các kênh và lên lịch.</p><ol><li><b>Nhập danh sách</b>Bấm Nhập bài ở nhóm Social chính hoặc Social phụ bên dưới. Mỗi bài viết điền một link và nhiều key, mỗi dòng một key.</li><li><b>Bấm Lưu</b>Mỗi kênh share bài viết một lần, các key chia đều cho các kênh.</li><li><b>Viết và duyệt</b>Vào Ra lệnh để Claude viết bài, bạn đọc rồi duyệt.</li></ol><div class="row"><button data-a="demo">Xem bản mẫu</button></div></div><div id="wt">${wtab()}</div>`;
   return top+`<p class="msg" style="margin-top:6px">Mỗi hàng là một bài viết trên website, mỗi cột là một kênh share. Bấm vào ô để mở bài, bấm tên bài ở đầu hàng để mở bài viết, cuộn xuống để xem thêm bài.</p><div class="wt"><div><b>${n}</b>bài viết đang share</div><div><b>${k('posted')}/${A.length}</b>lượt share đã đăng</div><div><b>${k('approved')}</b>đã duyệt, chờ đăng</div><div><b>${k('review')}</b>chờ bạn duyệt</div></div><label for="wq" style="max-width:420px">Tìm bài viết<input id="wq" type="search" placeholder="Anchor text hoặc link" value="${esc(wq)}"></label><div id="wt">${wtab()}</div>`},
  'danh-sach'(){const N=posts.filter(p=>!xo(p)).length,n=posts.filter(web).length,sg=(k,t,c)=>`<button type="button" data-fk="${k}" aria-pressed="${fl.k===k}">${t} <b>${c}</b></button>`;return `<div class="row sp dsh"><h2>Danh sách bài</h2><div class="sg" role="group" aria-label="Loại bài">${sg('','Tất cả',N)}${sg('x','Social chéo',N-n)}${sg('w','Share bài website',n)}</div></div><div class="filters f3"><label for="fq">Tìm<input id="fq" type="search" placeholder="Chủ đề, key, link hoặc nội dung" value="${esc(fl.q)}"></label><label for="fs">Trạng thái<select id="fs"><option value="">Tất cả</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}"${fl.s===k?' selected':''}>${v}</option>`).join('')}</select></label><label for="fc">Kênh<select id="fc"><option value="">Tất cả</option>${chs.map(c=>`<option value="${esc(c.id)}"${fl.c===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select></label></div><div class="row sp"><span class="msg" id="cnt"></span><button data-a="copy">Chép link đã đăng</button></div><div id="list"></div>`},
- 'kenh'(){const card=c=>{const a=posts.filter(p=>p.ch===c.id&&!xo(p)),k=a.filter(p=>p.status==='posted').length;return `<div class="ch"><div class="hd">${lg(c.id)}<div>${aTo(url(c.id),esc(c.name))||`<b>${esc(c.name)}</b>`}${c.sub&&c.name!==c.id?` <span class="msg">${esc(c.id)}</span>`:''}${c.off?' <span class="st off">Tạm dừng</span>':''}<small>${url(c.id)?'':'Chưa có link. '}${(c.max||1)>1?'Tối đa '+Number(c.max)+' link mỗi bài':'1 link mỗi bài'}, ${minW(c,1)?'250 chữ mỗi link':'tối đa '+Number(c.limit)+' ký tự'}, ${c.style==='anchor'?'gắn vào chữ':'link trần'}${c.ttl==='nd'?', title ghi thường không dấu':''}</small></div></div><div><div class="pb"><i style="width:${a.length?k/a.length*100:0}%"></i></div><small>${k}/${a.length} bài đã đăng${c.note?'. '+esc(c.note):''}</small></div><div class="row">${aTo(url(c.id),'Mở kênh'+I('out'),'b')}<button data-e="${esc(c.id)}">Cài đặt kênh</button>${lgB(c)}</div>${lgM(c)}</div>`},m=mch(),s=chs.filter(c=>c.sub);return `<h2>${m.length} kênh chính</h2><p class="msg" style="margin:6px 0 16px">Muốn thêm hoặc bớt kênh thì sửa trong Google Sheet, rồi bấm Đồng bộ sheet.</p><div class="chs">${m.map(card).join('')}</div>`+(s.length?`<div class="row sp" style="margin:36px 0 14px"><h2>Social phụ</h2><div class="row"><button data-a="subon">Bật tất cả</button><button data-a="suboff">Tạm dừng tất cả</button></div></div><div class="chs">${s.map(card).join('')}</div>`:`<h2 style="margin:36px 0 6px">Social phụ</h2><p class="msg">Dự án này chưa có kênh nào. Điền Nền tảng và Link social vào mục Social phụ trong Google Sheet, rồi bấm Đồng bộ sheet.</p>`)}
+ 'kenh'(){const card=c=>{const a=posts.filter(p=>p.ch===c.id&&!xo(p)),k=a.filter(p=>p.status==='posted').length;return `<div class="ch"><div class="hd">${lg(c.id)}<div>${aTo(url(c.id),esc(c.name))||`<b>${esc(c.name)}</b>`}${c.sub&&c.name!==c.id?` <span class="msg">${esc(c.id)}</span>`:''}${c.off?' <span class="st off">Tạm dừng</span>':''}<small>${url(c.id)?'':'Chưa có link. '}${dacT(c)}</small></div></div><div><div class="pb"><i style="width:${a.length?k/a.length*100:0}%"></i></div><small>${k}/${a.length} bài đã đăng${c.note?'. '+esc(c.note):''}</small></div><div class="row">${aTo(url(c.id),'Mở kênh'+I('out'),'b')}<button data-e="${esc(c.id)}">Cài đặt kênh</button>${lgB(c)}</div>${lgM(c)}</div>`},m=mch(),s=chs.filter(c=>c.sub);return `<div class="row sp"><h2>${m.length} kênh chính</h2><button data-a="mau">Nền tảng có sẵn</button></div><p class="msg" style="margin:6px 0 16px">Muốn thêm hoặc bớt kênh thì sửa trong Google Sheet, rồi bấm Đồng bộ sheet.</p><div class="chs">${m.map(card).join('')}</div>`+(s.length?`<div class="row sp" style="margin:36px 0 14px"><h2>Social phụ</h2><div class="row"><button data-a="subon">Bật tất cả</button><button data-a="suboff">Tạm dừng tất cả</button></div></div><div class="chs">${s.map(card).join('')}</div>`:`<h2 style="margin:36px 0 6px">Social phụ</h2><p class="msg">Dự án này chưa có kênh nào. Điền Nền tảng và Link social vào mục Social phụ trong Google Sheet, rồi bấm Đồng bộ sheet.</p>`)}
 };
 let lim=200;
 $('view').addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(!b)return;const k=b.dataset.dm;dM.has(k)?dM.delete(k):dM.add(k);const y=scrollY;draw();scrollTo(0,y);const x=[...document.querySelectorAll('[data-dm]')].find(x=>x.dataset.dm===k);x?.focus({preventScroll:true});if(!dM.has(k))x?.scrollIntoView({block:'center'})});
@@ -1082,6 +1088,7 @@ $('view').addEventListener('click',async e=>{const b=e.target.closest('button');
  else if(d.a==='new')newP();else if(d.a==='web')swOpen(false);else if(d.a==='demo'){demo=!demo;wq='';draw();scrollTo(0,0)}else if(d.a==='showoff'){showOff=!showOff;draw()}else if(d.a==='dcell')toast('Đây là ô mẫu. Với bài thật, bấm vào là mở bài để đọc và duyệt.');
  else if(d.a==='more'){lim+=200;$('list')?rows():draw()}
  else if(d.a==='websub')swOpen(true);
+ else if(d.a==='mau')mnOpen();
  else if(d.a==='subon'||d.a==='suboff'){const off=d.a==='suboff',ops=[];b.disabled=true;for(const c of chs.filter(c=>c.sub&&!!c.off!==off)){for(const o of chOps(c.id,{off},false))ops.push(o)}try{await run(ops);toast(off?'Đã tạm dừng social phụ':'Đã bật social phụ',back(ops))}catch(x){toast('Chưa lưu xong, thử lại')}b.disabled=false}
  else if(d.a==='xt')xGo(false);else if(d.a==='xts')xGo(true);
  else if(d.a==='sched')schedGo(b);else if(d.a==='scheds')schedGo(b,true);else if(d.a==='ysync')sync();
@@ -1108,7 +1115,9 @@ const noLead=(p,t)=>{const k=keyA(p).normalize('NFC').toLowerCase();if(!k||p.sty
 /* Title: dòng đầu của bài luôn là một câu title. Bài social chéo có tên thương hiệu, bài website có anchor text */
 const keyT=p=>web(p)?(p.anchor||'').trim():pj()?.name||'',titleOf=t=>t.trim().split('\n')[0].replace(/^#+\s*/,'').trim(),longC=(p,c)=>p.style==='anchor'&&!(c.limit&&c.limit<1250);
 const ndT=p=>ch(p.ch)?.ttl==='nd',noD=s=>s.normalize('NFD').replace(/\p{M}/gu,'').replace(/[đĐ]/g,'d').toLowerCase().normalize('NFC'),keyN=p=>ndT(p)?noD(keyT(p)):keyT(p),ndF=t=>{const a=t.replace(/^\s+/,''),i=a.indexOf('\n');return i<0?noD(a):noD(a.slice(0,i))+a.slice(i)};
-const badT=(p,t)=>{const l=t.trim().split('\n').filter(x=>x.trim()),a=titleOf(t),k=keyN(p);return!l.length?'':l.length<2||[...a].length>100?'dòng đầu phải là một câu title ngắn (tối đa 100 ký tự), xuống dòng rồi mới tới nội dung':/https?:/.test(a)?'title không được có link':k&&!a.normalize('NFC').toLowerCase().includes(k.normalize('NFC').toLowerCase())?`title (dòng đầu) phải có chữ "${k}"`:ndT(p)&&a.normalize('NFC')!==noD(a)?'title của kênh này phải ghi thường, không dấu':''};
+/* Đặc điểm title và URL từng kênh (chủ dự án yêu cầu 2026-12-25): `tmx` số ký tự tối đa của title, trống hay 0 là 100; `uo` "cu" là tự đặt được URL, lấy title làm URL, "ti" là nền tảng tự lấy URL từ title nên title luôn ghi thường không dấu (`ttl` "nd") */
+const titM=c=>c?.tmx||100,titR=(c,mw)=>{const M=titM(c),[a,b]=c.limit&&!mw?[30,50]:[40,80];return b<=M?`khoảng ${a} đến ${b}`:`khoảng ${Math.round(M*.6)} đến ${Math.round(M*.9)}`},slugT=t=>noD(titleOf(t)).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const badT=(p,t)=>{const l=t.trim().split('\n').filter(x=>x.trim()),a=titleOf(t),k=keyN(p),M=titM(ch(p.ch)),n=[...a].length;return!l.length?'':l.length<2?`dòng đầu phải là một câu title ngắn (tối đa ${M} ký tự), xuống dòng rồi mới tới nội dung`:[...k.normalize('NFC')].length>M?`chữ bắt buộc "${k}" đã dài hơn giới hạn title ${M} ký tự của kênh, cần tăng giới hạn trong Cài đặt kênh`:n>M?`title dài ${n}/${M} ký tự, cần viết ngắn lại`:/https?:/.test(a)?'title không được có link':k&&!a.normalize('NFC').toLowerCase().includes(k.normalize('NFC').toLowerCase())?`title (dòng đầu) phải có chữ "${k}"`:ndT(p)&&a.normalize('NFC')!==noD(a)?'title của kênh này phải ghi thường, không dấu':''};
 /* Rải link (chủ dự án yêu cầu 2026-12-25): bài từ 2 link trở lên thì mỗi link một đoạn, cách đều nhau, khoảng 250 chữ một link; áp cho cả gắn link vào chữ lẫn link trần. Kênh quá ngắn thì không xét */
 const lkP=t=>[...t.matchAll(URLX)].map(m=>words(t.slice(0,m.index))),bunch=(p,t)=>{const n=needP(p).length,a=lkP(t),W=words(t);if(n<2||a.length<2||!minW(ch(p.ch),n))return'';const e=W/a.length;return t.split('\n').some(l=>URLS(l).length>1)?'nhiều link đang nằm chung một đoạn, mỗi đoạn chỉ một link':a.some((x,i)=>i&&x-a[i-1]<e*.55)?'các link đang dồn gần nhau, cần rải đều, khoảng 250 chữ một link':a[0]>e*1.6||W-a[a.length-1]>e*1.6?'link chưa rải đều trong bài, có đoạn dài không có link nào':''};
 /* Chèn câu có link vào cuối đoạn ở xa các link khác nhất; bài ngắn thì để cuối bài */
@@ -1119,7 +1128,7 @@ const errs=(p,t)=>{const r=exam(p,t);return[!t.trim()&&'chưa có nội dung',r.
 const miss=()=>exam(cur,$('eText').value).m;
 function check(){
  const t=$('eText').value,{m,ex,len,over,wn,mw,low,an,nl,tt,bn,c}=exam(cur,t);
- $('eCheck').innerHTML=`<p class="msg${over?' bad':''}">${len}${c.limit?'/'+c.limit:''} ký tự${c.limit===280?X2:''}</p><p class="msg${low&&t.trim()?' bad':''}">${wn} chữ${mw?', tối thiểu '+mw+' chữ':', kênh này không tính số chữ tối thiểu'}</p>`+(t.trim()?(tt?`<p class="msg bad">${esc(tt[0].toUpperCase()+tt.slice(1))}</p>`:`<p class="msg">Title: ${esc(titleOf(t))}</p>`)+(m.length?`<p class="msg bad">Còn thiếu link: ${esc(m.map(([k])=>lab(k)).join(', '))}</p>`:'<p class="msg">Đủ link yêu cầu</p>')+(ex.length?`<p class="msg bad">Có link ngoài ma trận: ${esc(ex.join(', '))}</p>`:'')+(an.length?`<p class="msg bad">Chữ gắn link phải là "${esc(keyA(cur))}", đang là: ${esc(an.join(', '))}</p>`:'')+(nl.length?`<p class="msg bad">Câu dẫn ngay trước link phải có chữ "${esc(keyA(cur))}": ${esc(nl.join(', '))}</p>`:'')+(bn?`<p class="msg bad">${esc(bn[0].toUpperCase()+bn.slice(1))}</p>`:'')+(cur.status!=='posted'&&icoL(cur,t)!==t?`<p class="msg">Khi lưu, app tự thêm ${IC} trước link trần</p>`:''):'');
+ $('eCheck').innerHTML=`<p class="msg${over?' bad':''}">${len}${c.limit?'/'+c.limit:''} ký tự${c.limit===280?X2:''}</p><p class="msg${low&&t.trim()?' bad':''}">${wn} chữ${mw?', tối thiểu '+mw+' chữ':', kênh này không tính số chữ tối thiểu'}</p>`+(t.trim()?(tt?`<p class="msg bad">${esc(tt[0].toUpperCase()+tt.slice(1))}</p>`:`<p class="msg">Title: ${esc(titleOf(t))} (${[...titleOf(t)].length}/${titM(c)} ký tự)</p>${c.uo?`<p class="msg" style="overflow-wrap:anywhere">${c.uo==='cu'?'URL sẽ điền khi đăng':'URL nền tảng sẽ tạo, gần giống'}: ${esc(slugT(t))}</p>`:''}`)+(m.length?`<p class="msg bad">Còn thiếu link: ${esc(m.map(([k])=>lab(k)).join(', '))}</p>`:'<p class="msg">Đủ link yêu cầu</p>')+(ex.length?`<p class="msg bad">Có link ngoài ma trận: ${esc(ex.join(', '))}</p>`:'')+(an.length?`<p class="msg bad">Chữ gắn link phải là "${esc(keyA(cur))}", đang là: ${esc(an.join(', '))}</p>`:'')+(nl.length?`<p class="msg bad">Câu dẫn ngay trước link phải có chữ "${esc(keyA(cur))}": ${esc(nl.join(', '))}</p>`:'')+(bn?`<p class="msg bad">${esc(bn[0].toUpperCase()+bn.slice(1))}</p>`:'')+(cur.status!=='posted'&&icoL(cur,t)!==t?`<p class="msg">Khi lưu, app tự thêm ${IC} trước link trần</p>`:''):'');
  $('eIns').disabled=!m.length;return{m,ex,over,low,wn,mw,an,nl,tt,bn};
 }
 const vals=()=>({date:$('eDate').value,status:$('eStatus').value,topic:$('eTopic').value.trim(),content:$('eText').value,url:$('eUrl').value.trim(),note:$('eNote').value.trim()});
@@ -1189,7 +1198,7 @@ ${nd.map(x=>'- '+(x[0]==='W'?'trang trên website về "'+p.anchor+'"':x[0]==='H
 Cách ghi link: ${p.style==='anchor'?(keyA(p)?'gắn link vào đúng anchor text, luôn viết y nguyên ['+keyA(p)+'](link). Trong ngoặc vuông chỉ có "'+keyA(p)+'", giữ đúng chữ hoa chữ thường, không thêm chữ nào khác. Anchor là một phần tự nhiên của câu đang nói về nó, có ngữ cảnh trước và sau':'gắn vào chữ theo dạng [chữ dẫn](link)'):'để link trần, ngay trước mỗi link luôn có biểu tượng '+IC+' rồi một dấu cách rồi tới link, không có dấu câu dính vào cuối link'+(keyA(p)?'. Mỗi link có một câu dẫn riêng chứa nguyên chữ "'+keyA(p)+'", link nằm cuối câu đó, ví dụ: '+(web(p)?'Bạn có thể xem thêm chi tiết về '+keyA(p)+' tại '+IC+' <link>':'Bạn có thể xem thêm về '+keyA(p)+' tại '+IC+' <link>')+'. Đổi cách diễn đạt cho hợp bài, không chép y câu ví dụ':'')}. Không viết "bấm vào đây", "link này". Không thêm link nào khác.
 
 Bố cục:
-- Dòng đầu tiên luôn là MỘT câu title, đứng riêng một dòng, sau đó để một dòng trống rồi mới tới nội dung. Title phải có nguyên cụm "${keyN(p)}", ${ndT(p)?'viết thường toàn bộ và KHÔNG DẤU tiếng Việt (chỉ riêng title, phần nội dung vẫn có dấu đầy đủ), ':''}dài ${c.limit&&!mw?'khoảng 30 đến 50 ký tự (tính vào giới hạn ký tự)':'khoảng 40 đến 80 ký tự, tối đa 100'}, nói đúng ý chính của bài, đọc tự nhiên. Title không có link, không có dấu # và không có dấu chấm cuối câu. Câu mở bài không lặp lại title.
+- Dòng đầu tiên luôn là MỘT câu title, đứng riêng một dòng, sau đó để một dòng trống rồi mới tới nội dung. Title phải có nguyên cụm "${keyN(p)}", ${ndT(p)?'viết thường toàn bộ và KHÔNG DẤU tiếng Việt (chỉ riêng title, phần nội dung vẫn có dấu đầy đủ), ':''}dài ${titR(c,mw)} ký tự${c.limit&&!mw?' (tính vào giới hạn ký tự)':''}, TỐI ĐA ${titM(c)} ký tự kể cả dấu cách, nói đúng ý chính của bài, đọc tự nhiên. Title không có link, không có dấu # và không có dấu chấm cuối câu.${c.uo?' Title này còn được dùng làm URL của bài, nên viết gọn, rõ từ khóa, ít dấu câu, không có ký tự đặc biệt.':''} Câu mở bài không lặp lại title.
 - ${longC(p,c)?'Phần nội dung có thể chia mục bằng tiêu đề phụ "## " (H2) hoặc "### " (H3) nếu giúp bài dễ đọc, không bắt buộc. Tiêu đề phụ đứng riêng một dòng, không có link.':'Phần nội dung chỉ gồm các đoạn văn, không có tiêu đề phụ.'}
 
 Quy tắc:
@@ -1469,8 +1478,52 @@ function mxSub(){const S=chs.filter(c=>c.sub);if(xOf(true))return xHd('Ma trận
  return T(C.length)+`<p class="msg" style="margin-top:8px">${P.filter(p=>p.status==='posted').length}/${P.length} bài đã đăng. Quy tắc lấy từ sheet, sửa trong sheet rồi bấm Đồng bộ sheet. Xếp ngày đăng ở tab Lịch tuần.</p><div class="scroll panel"><table class="mx mxs" style="min-width:${Math.min(2360,113+107*C.length)}px;max-width:${140+180*C.length}px"><thead><tr><th></th>${C.map(c=>`<th scope="col">${lg(c.id)}${aTo(url(c.id),esc(c.name))||esc(c.name)}</th>`).join('')}</tr></thead><tbody>${b}</tbody></table></div>`}
 
 /* Đọc Google Sheet */
-const NAMES={'scoop.it':'Scoop.it','sooplive.co.kr':'SOOP','mewe.com':'MeWe','soundcloud.com':'SoundCloud','hoyolab.com':'HoYoLAB','stylevore.com':'StyleVore','youtube.com':'YouTube','safechat.com':'SafeChat','x.com':'X','tiktok.com':'TikTok','linkedin.com':'LinkedIn','bsky.app':'Bluesky'},LIM={'x.com':280,'spoutible.com':300,'pinterest.com':800,'threads.com':500,'threads.net':500,'bsky.app':300,'mastodon.social':500,'mstdn.social':500},NOTE={'x.com':'','pinterest.com':'Ảnh tạo tự động','open.firstory.fm':'Audio tạo tự động'};
+const NAMES={'scoop.it':'Scoop.it','sooplive.co.kr':'SOOP','mewe.com':'MeWe','soundcloud.com':'SoundCloud','hoyolab.com':'HoYoLAB','stylevore.com':'StyleVore','youtube.com':'YouTube','safechat.com':'SafeChat','x.com':'X','tiktok.com':'TikTok','linkedin.com':'LinkedIn','bsky.app':'Bluesky'},NOTE={'x.com':'','pinterest.com':'Ảnh tạo tự động','open.firstory.fm':'Audio tạo tự động'};
 const dom=s=>String(s||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];
+/* Bảng đặc điểm nền tảng có sẵn (chủ dự án yêu cầu 2026-12-25), để người khác hay dự án mới khỏi nhập lại: loại link, số link tối đa, ký tự cả bài, loại title, ký tự title, URL bài. Chỉ là đặc điểm nền tảng, không có link trang hay tài khoản.
+   Người dùng sửa trong Cài đặt kênh thì app nhớ vào rieng/nen-tang = {l:[{d,...}]}, dùng thay cho bảng này. Mục có by:'c' là Claude thấy sai lúc đăng rồi sửa, kèm at, why. Chỉ điền cho kênh mới hoặc mục chưa ai chỉnh, không ghi đè */
+const MAU0=Object.fromEntries(`youtube.com raw 3
+spoutible.com raw 1 300
+safechat.com raw 3
+ofuse.me anchor 3
+x.com raw 1 280
+ameba.jp anchor 3
+pinterest.com raw 1 800
+blogger.com anchor 3 0 - 0 cu
+threads.com raw 1 500
+tooter.in raw 3
+firstory.fm anchor 3
+blockdit.com raw 3
+gettr.com raw 3
+postype.com anchor 3
+audius.co raw 1
+stylevore.com raw 1
+pearltrees.com anchor 3
+mewe.com anchor 3
+discord.me raw 3
+bitchute.com anchor 3
+foriio.com raw 3
+bresdel.com anchor 3
+mastodon.social raw 1 500
+ely.by raw 1
+bsky.app raw 1 300
+mstdn.social raw 1 500
+justnock.com anchor 3
+hoyolab.com anchor 3
+shareyoursocial.com raw 3
+vimeo.com anchor 3
+sooplive.com raw 3
+soundcloud.com raw 3
+parler.com raw 1
+tumblr.com anchor 3
+friend007.com anchor 3
+band.us raw 3`.split('\n').map(x=>{const[d,style,max,limit,ttl,tmx,uo]=x.split(' ');return[d,{d,style,max:+max,limit:+limit||0,ttl:ttl==='nd'?ttl:'',tmx:+tmx||0,uo:uo||''}]})),MAUA={'threads.net':'threads.com','ameblo.jp':'ameba.jp','blogspot.com':'blogger.com','firstory.me':'firstory.fm','sooplive.co.kr':'sooplive.com','twitter.com':'x.com','youtu.be':'youtube.com'};let mauL=[];
+const mauG=()=>db.doc('rieng/nen-tang').get().then(s=>{mauL=(s.exists&&s.data().l)||[]}).catch(()=>{});
+const mauK=d=>{const a=String(d||'').split('.'),k=a.slice(a.length>2&&/^(co|com|net|org|edu|gov|ac)$/.test(a[a.length-2])?-3:-2).join('.');return MAUA[k]||k},mau=d=>{const k=mauK(d);return mauL.find(x=>x.d===k)||MAU0[k]||null};
+const nzC=c=>({style:c.style==='anchor'?'anchor':'raw',max:c.max||1,limit:c.limit||0,ttl:c.ttl||'',tmx:c.tmx||0,uo:c.uo||''});
+const dacT=c=>`${(c.max||1)>1?'Tối đa '+Number(c.max)+' link mỗi bài':'1 link mỗi bài'}, ${minW(c,1)?'250 chữ mỗi link':'tối đa '+Number(c.limit)+' ký tự'}, ${c.style==='anchor'?'gắn vào chữ':'link trần'}${c.ttl==='nd'?', title ghi thường không dấu':''}${c.tmx?`, title tối đa ${Number(c.tmx)} ký tự`:''}${c.uo==='cu'?', tự đặt URL theo title':c.uo==='ti'?', URL lấy từ title':''}`;
+/* Kênh mới từ sheet: điền theo bảng. Loại link và số link ghi rõ trong sheet thì theo sheet, chỉ hạ số link khi nền tảng không cho nhiều tới vậy */
+const preS=(cs,ps)=>cs.forEach(c=>{const t=mau(dom(c.url))||mau(c.d);if(!t)return;for(const k of ['limit','ttl','tmx','uo'])if(t[k])c[k]=t[k];if(!(c.sub?c.sty:c.sx)&&c.style!==t.style){c.style=t.style;if(!c.sub)c.cfg=true;ps.forEach(p=>{if(p.ch===c.id)p.style=t.style})}if(c.max>t.max){c.max=t.max;c.cfg=true}});
 const nice=d=>{if(NAMES[d])return NAMES[d];const a=d.split('.'),x=a.length>1?a[a.length-2]:a[0];return x?x[0].toUpperCase()+x.slice(1):d};
 const col=n=>{let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
 const low=s=>String(s||'').normalize('NFC').trim().toLowerCase();
@@ -1495,7 +1548,7 @@ async function readSheet(link){
   const find=re=>{for(const r of H){const i=r.findIndex(v=>re.test(low(v)));if(i>=0)return i}return -1};
   const cM=find(/^mã$/),cL=find(/^link social$/),cN=find(/^nền tảng$/),pairs=[];
   const lr=H.findIndex(r=>r.some(v=>low(v)==='link chéo'));if(cM<0||cL<0||lr<1)continue;
-  for(let c=Math.max(cM,cL)+1;c<W-1;c++)if(H[0][c]&&low(H[lr][c+1])==='link chéo')pairs.push({c,d:dom(H[0][c]),style:/anchor/.test(low(H[lr][c]))?'anchor':'raw'});
+  for(let c=Math.max(cM,cL)+1;c<W-1;c++)if(H[0][c]&&low(H[lr][c+1])==='link chéo')pairs.push({c,d:dom(H[0][c]),style:/anchor/.test(low(H[lr][c]))?'anchor':'raw',sx:/anchor|link trần/.test(low(H[lr][c]))});
   if(pairs.length)return parse(id,p,meta.properties?.title||'',pairs,cM,cL,cN,q,F1,H,lr)}
  oops('Không thấy ma trận link chéo trong sheet này. Hàng 1 đến 3 cần có "Mã", "Link social" và "Link chéo".')}
 async function parse(id,p,title,pairs,cM,cL,cN,q,F1,H,lr){
@@ -1512,7 +1565,7 @@ async function parse(id,p,title,pairs,cM,cL,cN,q,F1,H,lr){
  let h2=-1;for(let r=3;r<E;r++)if(low(gM[r+','+cM]?.formattedValue)==='mã'){h2=r;break}
  const subP=h2<0?[]:plat.filter(y=>at[y.c]>h2),mt=(y,d)=>!!d&&(y.d===d||y.u===d||y.u.endsWith('.'+d));
  if(subP.length){const nM=plat.length-subP.length,tk={},k=pairs.findIndex((x,i)=>{if(i>=nM)return true;const h=plat.find(y=>!subP.includes(y)&&!tk[y.c]&&mt(y,x.d));if(h){tk[h.c]=1;return false}return subP.some(y=>mt(y,x.d))});if(k>0)pairs=pairs.slice(0,k)}
- const used={},hit=pairs.map(x=>{const h=plat.find(y=>!used[y.c]&&(y.d===x.d||y.u===x.d||y.u.endsWith('.'+x.d)));if(h)used[h.c]=1;return h}),chans=pairs.map((x,i)=>{let h=hit[i];if(!h&&plat[i]&&!used[plat[i].c])h=plat[i];const cid=h?h.c:'K'+(i+1);used[cid]=1;return{id:cid,c:x.c,order:i+1,name:nice(x.d),url:links[cid]?.url||'',style:x.style,limit:LIM[x.d],note:NOTE[x.d]||'',max:1}});
+ const used={},hit=pairs.map(x=>{const h=plat.find(y=>!used[y.c]&&(y.d===x.d||y.u===x.d||y.u.endsWith('.'+x.d)));if(h)used[h.c]=1;return h}),chans=pairs.map((x,i)=>{let h=hit[i];if(!h&&plat[i]&&!used[plat[i].c])h=plat[i];const cid=h?h.c:'K'+(i+1);used[cid]=1;return{id:cid,c:x.c,order:i+1,name:nice(x.d),url:links[cid]?.url||'',d:x.d,sx:x.sx,style:x.style,note:NOTE[x.d]||'',max:1}});
  chans.forEach(c=>{if(links[c.id])links[c.id].name=c.name});
  const mg={},rows={},ps=[],lost=new Set;m.flatMap(x=>x.sheets[0].merges||[]).forEach(x=>{mg[(x.startRowIndex||0)+','+(x.startColumnIndex||0)]=x.endRowIndex-(x.startRowIndex||0)});
  chans.forEach(c=>{for(let r=3;r<E;){const span=mg[r+','+(c.c+1)]||1,codes=[];
@@ -1528,7 +1581,7 @@ async function parse(id,p,title,pairs,cM,cL,cN,q,F1,H,lr){
  if(mk>=0){let r=mk+1;const ul=r=>{const v=gL[r+','+cL];return v?U1(v.hyperlink,v.formattedValue):''};while(r<mk+15&&!ul(r))r++;const st=r,L=[];for(;ul(r)&&L.length<chans.length;r++)L.push(r);
   if(L.length&&st-2>mk){const tk={},who=L.map(r=>{const c=chans.find(c=>c.url&&c.url===ul(r)&&!tk[c.id]);if(c)tk[c.id]=1;return c});who.forEach((c,i)=>{if(!c&&chans[i]&&!tk[chans[i].id]){who[i]=chans[i];tk[chans[i].id]=1}});
    L.forEach((r,i)=>{if(who[i])shareRows.push({r,id:who[i].id,url:ul(r),fx:!!gL[r+','+cL]?.userEnteredValue?.formulaValue})});table(st-2,L.map((r,i)=>who[i]&&[r,who[i].id,who[i].style]).filter(Boolean),false)}}
- for(let h=3;h<E;h++)if(low(gM[h+','+cM]?.formattedValue)==='mã'){const L=[];for(let r=h+1;r<E;r++){const c=String(gM[r+','+cM]?.formattedValue||'').trim().toUpperCase();if(/^S\d+$/.test(c)&&at[c]===r&&!chans.some(x=>x.id===c)){const d=plat.find(y=>y.c===c),dm=d.d||d.u;L.push([r,{id:c,c:null,order:100+L.length,name:links[c].name,url:links[c].url,style:/^(blogger|ameba|ofuse|open\.firstory)\./.test(dm)?'anchor':'raw',limit:LIM[dm],note:NOTE[dm]||'',max:1,sub:true,off:false}])}}
+ for(let h=3;h<E;h++)if(low(gM[h+','+cM]?.formattedValue)==='mã'){const L=[];for(let r=h+1;r<E;r++){const c=String(gM[r+','+cM]?.formattedValue||'').trim().toUpperCase();if(/^S\d+$/.test(c)&&at[c]===r&&!chans.some(x=>x.id===c)){const d=plat.find(y=>y.c===c),dm=d.d||d.u;L.push([r,{id:c,c:null,order:100+L.length,name:links[c].name,url:links[c].url,style:/^(blogger|ameba|ofuse|open\.firstory)\./.test(dm)?'anchor':'raw',d:dm,note:NOTE[dm]||'',max:1,sub:true,off:false}])}}
   for(let i=L.length;i--;){const y=L[i][1];if(!y.url&&!String(gN[L[i][0]+','+cN]?.formattedValue||'').trim())L.splice(i,1)} /* dòng chỉ còn mã, không tên không link: coi như đã bỏ kênh */
   table(h,L.filter(([,c])=>c.url).map(([r,c])=>[r,c.id,c.style]),true);L.forEach(([,c])=>subs.push(c));break}
  /* Ma trận link chéo của kênh phụ. Mỗi kênh một cột: ô ghi Link (hoặc link bài đã đăng) thì mã lấy theo dòng của ma trận kênh chính, ô gộp nhiều dòng là một bài nhiều link; ô ghi thẳng mã cũng được. Hoặc hai cột (mã, Link chéo) như kênh chính. Cột trống tên ở hàng 1 thì tính theo thứ tự */
@@ -1650,7 +1703,7 @@ function plan(ps,chans,from,k,off,topics,taken=new Set,load={}){ /* xếp lịch
   out.push({...p,date:d,topic:p.kind?p.topic:pick(topics,p,n,o(p.ch))})}d=add(d,1)}return out}
 const loadW=a=>{const l={};a.forEach(p=>{if(web(p)&&p.status!=='posted')l[p.date]=(l[p.date]||0)+1});return l};
 const docP=p=>({...(p.cell?{cell:p.cell}:{}),...(p.kind?{kind:p.kind,link:p.link,anchor:p.anchor,art:p.art,sub:!!p.sub,...(p.own?{own:true}:{})}:{}),ch:p.ch,codes:p.codes,span:p.span,date:p.date,topic:p.topic,style:p.style,content:'',status:p.url?'posted':'todo',url:p.url,note:''});
-const docC=c=>{const d={order:c.order,name:c.name,url:c.url,max:c.max,style:c.style,login:false,note:c.note};if(c.limit)d.limit=c.limit;if(c.sub){d.sub=true;d.off=!!c.off}return d};
+const docC=c=>{const d={order:c.order,name:c.name,url:c.url,max:c.max,style:c.style,login:false,note:c.note};for(const k of ['limit','ttl','tmx','uo','cfg'])if(c[k])d[k]=c[k];if(c.sub){d.sub=true;d.off=!!c.off}return d};
 
 /* Ô riêng của mỗi dự án, dùng chung cho Thêm dự án (n) và Cài đặt (p) */
 const ROOT={},info=J=>({dir:'',logoF:'',foot:'',lang:'vi',...(J?.root?ROOT:{}),...Object.fromEntries(['dir','logoF','foot','lang'].filter(k=>J?.[k]!=null).map(k=>[k,J[k]]))});
@@ -1679,7 +1732,7 @@ const end=()=>{if(!S)return;const k=Math.max(1,Math.trunc(+$('nK').value)||0),v=
 $('nS').oninput=$('nK').oninput=end;
 $('nL').oninput=()=>{S=null;$('nP').hidden=true};
 $('nR').onclick=async()=>{if(busy)return;const n=++nN;$('nR').disabled=$('nL').disabled=true;$('nP').hidden=true;nmsg('Đang đọc sheet. Nếu Claude hỏi quyền dùng Google Sheets, bạn bấm cho phép.');
- try{const s1=await readSheet($('nL').value.trim());if(n!==nN)return;S=s1;npid='p'+Date.now().toString(36);nmsg('');$('nC').textContent=`Tìm thấy ${S.chans.length} kênh, ${S.posts.length} bài`;
+ try{const s1=await readSheet($('nL').value.trim());if(n!==nN)return;S=s1;preS(S.all,S.posts);npid='p'+Date.now().toString(36);nmsg('');$('nC').textContent=`Tìm thấy ${S.chans.length} kênh, ${S.posts.length} bài`;
   $('nD').textContent=`Tab ${S.tab}: ${S.chans.map(c=>c.name).join(', ')}.`+(S.posts.some(p=>p.kind)?` Trong đó ${S.posts.filter(p=>p.kind).length} bài share website.`:'')+(S.warn.length?' '+S.warn.join('. ')+'.':'')+(S.lost.length?` Chưa có link cho mã ${S.lost.join(', ')}.`:'')+(prj.some(x=>x.sheetId===S.sheetId&&(x.gid||0)===S.gid)?' Sheet này đã có trong app, tạo nữa sẽ thành dự án thứ hai.':'');
   $('nN').value=(S.title.split('|').pop()||S.title).trim();$('nO').value=BRAND($('nN').value);$('nS').value=add(mon(today()),7);$('nP').hidden=false;end()}catch(e){if(n!==nN)return;nmsg(say(e),true)}
  $('nR').disabled=$('nL').disabled=false};
@@ -1776,37 +1829,54 @@ $('swG').onclick=async()=>{if(busy)return;const y=swPlan();swErr(y);if(y.er.leng
  catch(e){$('swE').textContent='Chưa lưu xong. Bấm Lưu lần nữa để làm tiếp.'}busy=false;$('swG').disabled=false;draw()};
 
 /* Sửa, thay hoặc tạm dừng kênh */
-const defs=u=>{const d=dom(u);return{name:nice(d),limit:LIM[d]||0,note:NOTE[d]||''}};
+const defs=u=>{const d=dom(u),t=mau(d)||{};return{name:nice(d),limit:t.limit||0,ttl:t.ttl||'',tmx:t.tmx||0,uo:t.uo||'',note:NOTE[d]||''}};
 const swap=(s,a,b)=>a?String(s||'').replace(new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\w/-])','g'),()=>b):s;
 function chOps(id,u,reset){ /* trả về [đường dẫn, giá trị mới, giá trị cũ] */
  const o=ch(id),old=url(id),nu=u.url??old,moved=dom(nu)!==dom(old),ops=[],up={},add1=(path,v,cur,z)=>{const b={};for(const k in v)b[k]=cur[k]??z[k]??'';ops.push([path,v,b])};
  posts.forEach(p=>{const x={},has=p.codes.includes(id)&&old&&swap(p.content,old,'')!==(p.content||'');
   if(p.status!=='posted'){if(p.ch===id&&u.style&&p.style!==u.style)x.style=u.style;if(has&&nu!==old)x.content=swap(p.content,old,nu);
-   const tc=p.ch===id&&u.ttl!=null&&u.ttl!==(o.ttl||'')&&!!p.content,mc=p.ch===id&&u.max&&!web(p)&&live(p).length>u.max&&u.max<(o.max||1);if(tc&&u.ttl==='nd')x.content=ndF(x.content??p.content);
-   if(p.status==='approved'&&((p.ch===id&&(moved||x.style||tc||mc))||(has&&(nu!==old||u.off&&!o.off))))x.status='review'}
+   const tc=p.ch===id&&u.ttl!=null&&u.ttl!==(o.ttl||'')&&!!p.content,mc=p.ch===id&&u.max&&!web(p)&&live(p).length>u.max&&u.max<(o.max||1);if(tc&&u.ttl==='nd')x.content=ndF(x.content??p.content);const tl=p.ch===id&&u.tmx!=null&&!!p.content&&[...titleOf(p.content)].length>titM(u);
+   if(p.status==='approved'&&((p.ch===id&&(moved||x.style||tc||mc||tl))||(has&&(nu!==old||u.off&&!o.off))))x.status='review'}
   else if(reset&&p.ch===id){x.status=p.content?'review':'todo';x.url='';x.note=[p.note,'Link cũ: '+p.url].filter(Boolean).join('. ')}
   if(Object.keys(x).length)up[p.id]=x});
  if(!(u.off??o.off)){const back=posts.filter(p=>p.date<today()&&(up[p.id]?.url===''||(o.off&&p.status!=='posted'&&(p.ch===id||p.codes.length&&p.codes.every(c=>c===id)))));
   cadence(back.map(p=>({...p,row:rowN(p)})),chs,add(today(),1),[],lastD(posts.filter(p=>!back.includes(p)&&p.status!=='posted'))).forEach(p=>{up[p.id]={...up[p.id],date:p.date}})}
- add1(P('channels/'+id),u,o,{off:false,limit:0,login:false,max:1,ttl:'',cfg:false});for(const i in up)add1(P('posts/'+i),up[i],posts.find(p=>p.id===i),{});
+ add1(P('channels/'+id),u,o,{off:false,limit:0,login:false,max:1,ttl:'',tmx:0,uo:'',cfg:false});for(const i in up)add1(P('posts/'+i),up[i],posts.find(p=>p.id===i),{});
  const L=pj().links?.[id];if((u.url&&u.url!==L?.url)||(u.name&&u.name!==L?.name)){const n={url:nu,name:u.name||o.name};ops.push(['projects/'+pid,{links:{[id]:n}},{links:{[id]:L||n}}])}
  return ops}
 const run=(ops,tick)=>many(ops,([p,v])=>db.doc(p).update(v),tick),back=ops=>ops.map(([p,,b])=>[p,b]);
 let ce='';
 const mxV=()=>Math.min(10,Math.max(1,Math.trunc(+$('cMx').value)||1));
+/* URL lấy từ title thì title bắt buộc không dấu: khóa ô Loại title, bỏ chọn thì trả lại lựa chọn cũ */
+const tmV=()=>Math.min(300,Math.max(0,Math.trunc(+$('cTm').value)||0));let tt0='';
+const uoU=()=>{const t=$('cTt'),k=$('cUo').value==='ti';if(k&&!t.disabled){tt0=t.value;t.value='nd'}else if(!k&&t.disabled)t.value=tt0;t.disabled=k;hint()};
 const hint=()=>{const o=ch(ce),v=$('cU').value.trim(),mv=/^https:\/\/\S+$/.test(v)&&dom(v)!==dom(url(ce)),n=posts.filter(p=>p.ch===ce&&p.status==='posted').length,lim=+$('cG').value;
+ {const u=$('cUo').value,M=tmV()||100,w=posts.filter(p=>p.ch===ce&&p.status!=='posted'),L=w.filter(p=>[...keyT(p)].length>M).length,N=w.filter(p=>p.content&&[...titleOf(p.content)].length>M).length,h=$('cUh');
+  h.textContent=[u==='cu'?`Lúc đăng, Claude điền URL theo title, ví dụ ${noD(pj()?.name||'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}-dong-hanh-cung-khach-hang.`:u==='ti'?'Nền tảng lấy title làm URL nên title luôn ghi thường, không dấu.':'',L?`${L} bài có tên thương hiệu hoặc anchor text dài hơn ${M} ký tự, sẽ không viết được title đúng quy tắc.`:N?`${N} bài đã viết có title dài hơn ${M} ký tự, cần viết lại title trước khi duyệt.`:''].filter(Boolean).join(' ');h.classList.toggle('bad',!!(L||N));h.hidden=!h.textContent}
  {const x=mxV(),has=Math.max(0,...posts.filter(p=>p.ch===ce&&!web(p)&&p.status!=='posted').map(p=>live(p).length));$('cW').textContent=(lim&&lim<1250?`Kênh giới hạn ${lim} ký tự nên không tính số chữ tối thiểu.`:`Số chữ tối thiểu: ${Array.from({length:x},(_,i)=>`${i+1} link ${250*(i+1)} chữ`).join(', ')}.`)+(has>x?` Bài social chéo của kênh đang có tới ${has} link, app chỉ giữ ${x} link đầu.`:has&&has<x?` Bài social chéo của kênh hiện nhiều nhất ${has} link. Muốn nhiều link hơn thì gộp ô của kênh trong sheet rồi đồng bộ.`:'')+' Bài website luôn 1 link.'}
  $('cZl').hidden=!mv||!n;$('cZt').textContent=`Đăng lại ${n} bài đã đăng trên nền tảng cũ`;const c=posts.filter(p=>p.codes.includes(ce)&&p.status==='posted').length;
  $('cH').textContent=mv?`Thay ${o.name} bằng ${$('cN').value}. Link trong các bài chưa đăng sẽ đổi theo.`+(c?` ${c} bài đã đăng vẫn chứa link cũ, bạn cần sửa trên nền tảng.`:'')+(lim&&lim<1250&&o.max>1?' Nền tảng này chỉ đủ chỗ cho 1 link mỗi bài: tách ô gộp của kênh trong sheet rồi bấm Đồng bộ sheet.':''):'Nền tảng lỗi thì dán link nền tảng thay thế vào đây.'};
-function editCh(id){const c=ch(id);ce=id;$('cT').textContent=c.name;$('cS').textContent='Mã '+id+' trong sheet';$('cU').value=url(id);$('cN').value=c.name;$('cK').value=c.style==='anchor'?'anchor':'raw';$('cMx').value=c.max||1;$('cTt').value=c.ttl||'';$('cG').value=c.limit||0;$('cO').value=c.note||'';$('cF').checked=!!c.off;$('cZ').checked=true;$('cE').textContent='';hint();$('ce').showModal()}
-$('cU').oninput=()=>{const v=$('cU').value.trim();if(/^https:\/\/[^\s/]+\.\S+$/.test(v)){const c=ch(ce),d=dom(v)===dom(url(ce))?{name:c.name,limit:c.limit||0,note:c.note||''}:defs(v);$('cN').value=d.name;$('cG').value=d.limit;$('cO').value=d.note}hint()};
-$('cG').oninput=$('cN').oninput=$('cMx').oninput=hint;$('cX').onclick=()=>{if(!busy)$('ce').close()};
-$('cV').onclick=async()=>{if(busy)return;const c=ch(ce),v={url:$('cU').value.trim(),name:$('cN').value.trim(),style:$('cK').value,limit:Math.max(0,Math.trunc(+$('cG').value)||0),note:$('cO').value.trim(),off:$('cF').checked,max:mxV(),ttl:$('cTt').value};if(v.style!==(c.style==='anchor'?'anchor':'raw')||v.max!==(c.max||1))v.cfg=true;
+function editCh(id){mauG();const c=ch(id);ce=id;$('cT').textContent=c.name;$('cS').textContent='Mã '+id+' trong sheet';$('cU').value=url(id);$('cN').value=c.name;$('cK').value=c.style==='anchor'?'anchor':'raw';$('cMx').value=c.max||1;$('cTt').disabled=false;$('cTt').value=c.ttl||'';$('cTm').value=c.tmx||0;$('cUo').value=c.uo||'';$('cG').value=c.limit||0;$('cO').value=c.note||'';$('cF').checked=!!c.off;$('cZ').checked=true;$('cE').textContent='';uoU();$('ce').showModal()}
+$('cU').oninput=()=>{const v=$('cU').value.trim();if(/^https:\/\/[^\s/]+\.\S+$/.test(v)){const c=ch(ce),sm=dom(v)===dom(url(ce)),t=sm?nzC(c):mau(dom(v)),d=sm?{...t,name:c.name,note:c.note||''}:defs(v);$('cN').value=d.name;$('cG').value=d.limit;$('cO').value=d.note;if(t){$('cK').value=t.style;$('cMx').value=t.max}$('cTt').disabled=false;$('cTt').value=d.ttl;$('cTm').value=d.tmx;$('cUo').value=d.uo;return uoU()}hint()};
+$('cG').oninput=$('cN').oninput=$('cMx').oninput=$('cTm').oninput=$('cTt').onchange=hint;$('cUo').onchange=uoU;$('cX').onclick=()=>{if(!busy)$('ce').close()};
+$('cV').onclick=async()=>{if(busy)return;const c=ch(ce),v={url:$('cU').value.trim(),name:$('cN').value.trim(),style:$('cK').value,limit:Math.max(0,Math.trunc(+$('cG').value)||0),note:$('cO').value.trim(),off:$('cF').checked,max:mxV(),ttl:$('cTt').value,tmx:tmV(),uo:$('cUo').value};if(v.style!==(c.style==='anchor'?'anchor':'raw')||v.max!==(c.max||1))v.cfg=true;
  if(!/^https:\/\/\S+$/.test(v.url))return $('cE').textContent='Link trang phải bắt đầu bằng https://';if(!v.name)return $('cE').textContent='Nhập tên kênh.';
  if(chs.some(x=>x.id!==ce&&url(x.id)===v.url))return $('cE').textContent='Link này đang dùng cho kênh khác.';
  const mv=dom(v.url)!==dom(url(ce));if(mv){v.login=false;v.ask=''}const ops=chOps(ce,v,mv&&!$('cZl').hidden&&$('cZ').checked);busy=true;$('cV').disabled=true;
- try{await run(ops);$('ce').close();toast(v.off&&!c.off?'Đã tạm dừng '+v.name:mv?`Đã thay ${c.name} bằng ${v.name}. Bấm Đồng bộ sheet để ghi lên sheet.`:'Đã lưu kênh '+v.name,back(ops))}catch(e){$('cE').textContent='Chưa lưu xong. Bấm Lưu kênh lần nữa.'}
+ try{await run(ops);mauS(v,c,mv);$('ce').close();toast(v.off&&!c.off?'Đã tạm dừng '+v.name:mv?`Đã thay ${c.name} bằng ${v.name}. Bấm Đồng bộ sheet để ghi lên sheet.`:'Đã lưu kênh '+v.name,back(ops))}catch(e){$('cE').textContent='Chưa lưu xong. Bấm Lưu kênh lần nữa.'}
  busy=false;$('cV').disabled=false};
+
+/* Nhớ đặc điểm người dùng vừa chỉnh cho nền tảng đó, để kênh và dự án thêm sau tự điền theo */
+async function mauS(v,c,mv){const d=mauK(dom(v.url)),n=nzC(v),b=mv?mau(d)||{}:nzC(c);if(!Object.keys(n).some(k=>n[k]!==b[k]))return;try{const x=await db.doc('rieng/nen-tang').get(),l=((x.exists&&x.data().l)||[]).filter(y=>y.d!==d);l.push({d,...n});await db.doc('rieng/nen-tang').set({l});mauL=l}catch(e){}}
+/* Popup Nền tảng có sẵn: điền các mục chưa ai chỉnh (chưa từng lưu trong Cài đặt kênh) cho kênh đang có */
+const mnU=c=>{const t=mau(dom(url(c.id))),u={};if(!t)return u;for(const k of ['limit','ttl','tmx','uo'])if(c[k]==null&&t[k])u[k]=t[k];if(!c.cfg){if(c.sub&&c.style!==t.style)u.style=t.style;if((c.max||1)>t.max)u.max=t.max;if(u.style||u.max)u.cfg=true}return u};
+const mnW=u=>[u.style&&(u.style==='anchor'?'gắn link vào chữ':'link trần'),u.max&&`tối đa ${u.max} link mỗi bài`,u.limit&&`tối đa ${u.limit} ký tự cả bài`,u.ttl&&'title ghi thường, không dấu',u.tmx&&`title tối đa ${u.tmx} ký tự`,u.uo&&(u.uo==='cu'?'tự đặt URL theo title':'URL lấy từ title')].filter(Boolean).join(', ');
+const mnL=()=>chs.map(c=>[c,mnU(c)]).filter(([,u])=>Object.keys(u).length);
+function mnD(){const L=mnL(),A=[...mauL,...Object.values(MAU0).filter(x=>!mauL.some(y=>y.d===x.d))].sort((a,b)=>nice(a.d).localeCompare(nice(b.d),'vi'));$('mnS').textContent=A.length+' nền tảng';$('mnF').hidden=!L.length;$('mnH').textContent=`${L.length} kênh của ${pj().name} còn mục chưa điền`;$('mnFl').innerHTML=L.map(([c,u])=>`<li><b>${esc(c.name)}</b>: ${esc(mnW(u))}</li>`).join('');$('mnG').textContent=`Điền cho ${L.length} kênh`;
+ $('mnL').innerHTML=A.map(x=>`<li><b>${esc(nice(x.d))}</b> <span class="msg">${esc(x.d)}${!mauL.includes(x)?'':x.by==='c'?', Claude cập nhật'+(x.at?' '+dm(x.at):''):', theo bạn chỉnh'}</span><br>${esc(dacT(x))}${x.why?`<br><span class="msg">${esc(x.why)}</span>`:''}</li>`).join('')}
+const mnOpen=()=>{if(!pj())return;$('mnM').textContent='';mnD();$('mn').showModal();$('mnL').scrollTop=0;mauG().then(()=>{if($('mn').open&&!busy)mnD()})};
+$('mnX').onclick=()=>{if(!busy)$('mn').close()};$('mn').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+$('mnG').onclick=async()=>{if(busy)return;const L=mnL(),ops=[];L.forEach(([c,u])=>ops.push(...chOps(c.id,u,false)));busy=true;$('mnG').disabled=true;try{await run(ops);$('mn').close();toast(`Đã điền đặc điểm cho ${L.length} kênh`,back(ops))}catch(e){$('mnM').textContent='Chưa lưu xong. Bấm lại lần nữa.'}busy=false;$('mnG').disabled=false;draw()};
 
 /* Đồng bộ hai chiều với sheet */
 let Y=null;
@@ -1822,10 +1892,11 @@ function diff(s){
  const J=pj(),{m:pm,used}=pair(s.posts,posts.filter(p=>!p.own)),ids=new Set(posts.map(p=>p.id)),A=[],W=[],
  /* mã bài mới là mã ô; ô đó đang là mã của một bài khác thì lấy số dòng khác, ô thật ghi ở cell */
  nid=p=>{let i=p.id;if(ids.has(i)){const[,c,r]=/^([A-Z]+)(\d+)$/.exec(i);for(const k of [c,'ZZ','ZY']){let n=+r+200;while(n<1000&&ids.has(k+n))n++;if(n<1000){i=k+n;break}}}ids.add(i);return i},q=r=>"'"+s.tab.replace(/'/g,"''")+"'!"+r,cell=(r,v,w)=>W.push({r,v,w});
+ preS(s.all.filter(c=>!chs.some(x=>x.id===c.id)),s.posts);
  const nw=s.posts.filter(p=>!pm.has(p.id)&&(p.kind||p.url||!xOf(!!p.sm))).map(p=>{const o=chs.find(x=>x.id===p.ch),id=nid(p);return{...p,...(o&&(o.cfg||p.keep)?{style:o.style}:{}),id,...(id!==p.id?{cell:p.id}:{})}}),ed=[],cn=s.all.filter(c=>!chs.some(x=>x.id===c.id)),cu=[];
  const ns=cn.filter(c=>c.sub).length;if(ns)A.push(`${ns} kênh social phụ mới, bật sẵn`);
  s.all.forEach(c=>{const o=chs.find(x=>x.id===c.id);if(!o){if(!c.sub)A.push('Kênh mới: '+c.name);return}const u={},a=url(o.id);
-  if(c.url&&c.url!==a){u.url=c.url;if(dom(c.url)!==dom(a)){Object.assign(u,defs(c.url),{login:false});A.push(`${o.name} đổi thành ${u.name}: ${c.url}`)}else A.push(`${o.name}: link mới ${c.url}`)}
+  if(c.url&&c.url!==a){u.url=c.url;if(dom(c.url)!==dom(a)){Object.assign(u,defs(c.url),{login:false});const t=mau(dom(c.url));if(t&&c.sub&&!c.sty)u.style=t.style;A.push(`${o.name} đổi thành ${u.name}: ${c.url}`)}else A.push(`${o.name}: link mới ${c.url}`)}
   if((!c.sub||c.sty)&&!o.cfg&&c.style!==o.style){u.style=c.style;A.push(`${o.name}: chuyển sang ${c.style==='anchor'?'gắn link vào chữ':'link trần'}`)}if(!o.cfg&&c.max!==o.max){u.max=c.max;A.push(`${o.name}: ${c.max} link mỗi bài`)}
   if(Object.keys(u).length)cu.push([o.id,u]);
   if(a&&a!==c.url){const r=s.at[o.id];if(r!=null){cell(col(s.cL)+(r+1),a,o.name+', link trang');if(dom(a)!==dom(c.url)){const d=dom(a);if(s.cN>=0)cell(col(s.cN)+(r+1),d,'tên nền tảng');if(c.c!=null)cell(col(c.c)+'1',d,'tiêu đề ma trận')}}}});
@@ -1911,6 +1982,7 @@ async function start(st){
  const bad=onBad=()=>{clearTimeout(t);if(!gotP||!gotC)fail('Không đọc được dữ liệu. Mở lại trang để thử lần nữa.');else toast('Mất kết nối dữ liệu')};
  let dq=0;const on=onData=()=>{if(gotP&&gotC){clearTimeout(t);if(busy){dq=dq||setTimeout(()=>{dq=0;draw()},700)}else draw();check0();if(pend){const x=pend;pend=null;if(!x.pid||x.pid===pid)open(x.id,x.v)}}};
  let want=st?.pid;for(const s of ['sessionStorage','localStorage'])try{want=want||window[s].getItem('pid')}catch(e){}
+ mauG();
  db.doc('caidat/app').get().then(s=>{if(s.exists)Object.assign(CF,s.data())}).catch(()=>{});
  db.collection('projects').onSnapshot(s=>{prj=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.created||0)-(b.created||0));if(!prj.length&&s.metadata?.fromCache)return;gotJ=true;if($('ps').open)drS();if($('sw').open)swRef();if($('tr').open)trL();if(pid&&!pj()&&pid!==dlP)lostP();nmP=pj()?.name||'';
   if(!pj()){const x=prj.find(x=>x.id===want)||prj[0];if(!x){clearTimeout(t);uns.forEach(f=>f());uns=[];pid='';return draw()}if(!want||x.id===want)keepJ(x.id);else upid=x.id;go(x.id,true);draw()}else draw();if(prj.some(x=>!sum[x.id]))setTimeout(loadSum,300)},bad);
