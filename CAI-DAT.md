@@ -83,7 +83,7 @@ Nhắc chủ app đừng ghi mật khẩu vào sheet.
 
 1. Đưa link app. Mở ra phải thấy "Dán link Google Sheet để tạo dự án đầu tiên".
 2. Chủ app điền link website (dòng `H`) và link các kênh vào sheet, rồi trong app bấm **Thêm dự án**, dán link sheet, bấm **Đọc sheet**, điền thông tin, bấm **Tạo dự án**.
-3. Trong **Cài đặt** cần có: thông tin thương hiệu, thư mục ảnh, và mã Chrome dùng để đăng (gọi `list_connected_browsers`, đưa mã cho chủ app dán vào).
+3. Trong **Cài đặt** cần có: thông tin thương hiệu, thư mục ảnh, và mã Chrome dùng để đăng, mỗi dự án một mã riêng, chưa nhập thì Claude không đăng (gọi `list_connected_browsers`, đưa mã cho chủ app dán vào).
 4. Chủ app tự đăng nhập các kênh trong Chrome đó. Claude không nhập mật khẩu, mã xác minh, không giải CAPTCHA.
 
 ## 8. Bật phiên trực

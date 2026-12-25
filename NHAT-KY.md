@@ -1,6 +1,12 @@
-Bản mới nhất: 2026.12.25-6
+Bản mới nhất: 2026.12.25-7
 
 # Nhật ký thay đổi
+
+## 2026.12.25-7
+
+- Mỗi dự án dùng một mã Chrome riêng. Dự án chưa nhập mã thì Claude dừng và báo, không mượn Chrome đang kết nối, để khỏi đăng nhầm tài khoản của dự án khác.
+
+Cần làm khi cập nhật: xem từng dự án đã có Mã Chrome trong Cài đặt chưa. Trước đây để trống vẫn đăng được, từ bản này thì không. Dự án nào trống thì gọi `list_connected_browsers`, đưa mã cho chủ app dán vào.
 
 ## 2026.12.25-6
 
