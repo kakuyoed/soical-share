@@ -29,6 +29,9 @@ if t((p.get("sbq") or {}).get("at")) > t((p.get("sbr") or {}).get("at")):
 sb = p.get("sb") or {}
 if sb.get("st") == "wait":
     ra.append(f"GUI SINBYTE lo {sb.get('id')}, {len(sb.get('us') or [])} link: HOI CHU DU AN TRUOC")
+gq = p.get("gq") or {}
+if gq.get("us") and (now - t(gq.get("dang"))).total_seconds() > 2700:
+    ra.append(f"CHECK GOOGLE luot {gq.get('id')}, {len(gq['us'])} link")
 if p.get("brandAt") and t(p["brandAt"]) > t((p.get("brandD") or {}).get("at")) and (now - t(p["brandAt"])).total_seconds() < 3600:
     ra.append("DOC LINK THUONG HIEU")
 print("truc:", (p.get("truc") or {}).get("id"))

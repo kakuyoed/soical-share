@@ -1,10 +1,13 @@
 // Chọn link tới lượt tra index trên Google. Chỉ đọc file, không ghi gì.
 // Dùng: node kiem-index.mjs toi-luot projects.txt [mã dự án]             dự án nào tới lượt tra, có mã thì chỉ xét dự án đó
 //       node kiem-index.mjs <mã dự án> projects.txt posts.txt channels.txt idx.txt [số link tối đa, mặc định 20]
+//       thêm chữ chi-bam ở cuối: chỉ in các link chủ dự án chọn trong hộp Check Google (gq.us), tối đa 100
 // Bốn file là kết quả db_list lưu ra file (as_file) của projects và posts, channels, idx của đúng dự án đó. Chưa có idx thì ghi "-".
 import fs from 'fs';
 const doc = f => f === '-' || !f ? [] : fs.readFileSync(f, 'utf8').split('\n').map(x => x.trim()).filter(x => x.startsWith('{')).map(x => { try { return JSON.parse(x) } catch { return {} } }).filter(x => x.id && x.data);
-const [ID, ...fs0] = process.argv.slice(2), [pj, ps, cs, ix] = (ID === 'toi-luot' ? fs0.slice(0, 1) : fs0.slice(0, 4)).map(doc), TOI_DA = Math.max(0, Math.min(20, +(fs0[4] ?? 20) || 0));
+const [ID, ...fs0] = process.argv.slice(2), [pj, ps, cs, ix] = (ID === 'toi-luot' ? fs0.slice(0, 1) : fs0.slice(0, 4)).map(doc), BAM = fs0.includes('chi-bam'), TOI_DA = Math.max(0, Math.min(BAM ? 100 : 20, +(fs0[4] ?? 20) || 0));
+// phiên trực đang check các link này (gq.dang trong vòng 45 phút) thì lịch tra để yên
+const dangCheck = J => !!J.gq?.dang && Date.now() - new Date(J.gq.dang) < 27e5;
 // cách tự tra Google của dự án, chọn trong Cài đặt của tab Gửi index; phải giống hàm gkM trong app
 const co = (v, L, m) => L.includes(+v) && v !== null && v !== '' ? +v : m;
 const cai = J => { const g = J.gtr || {}, k = Array.isArray(g.k) ? g.k.filter(x => ['c', 'x', 'w'].includes(x)) : [];
@@ -14,7 +17,7 @@ if (ID === 'toi-luot' && pj) {
   // đi chung lịch đăng thì chờ từ 10 giờ, trừ khi lịch chỉ chạy trước 10 giờ. Phải giống hàm gN trong app
   const d = new Date(), p2 = n => String(n).padStart(2, '0'), nay = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`, goc = pj.find(x => x.data.root)?.data;
   const gio = J => { if (J.gil?.h?.length) return true; const h = (goc || J).gio?.h || (goc ? ['09:30', '15:30'] : []); return d.getHours() >= 10 || (h.length > 0 && h.every(x => x < '10:00')) };
-  const L = pj.filter(x => !fs0[1] || x.id === fs0[1]).map(({ id, data: J }) => ({ ma: id, ten: J.name, tuan: cai(J).d > 0 && (!J.idxNext || J.idxNext <= nay) && gio(J), bam: J.gq?.us?.length || 0, han: J.idxNext || '' })).filter(x => x.tuan || x.bam);
+  const L = pj.filter(x => !fs0[1] || x.id === fs0[1]).map(({ id, data: J }) => ({ ma: id, ten: J.name, tuan: cai(J).d > 0 && (!J.idxNext || J.idxNext <= nay) && gio(J), bam: dangCheck(J) ? 0 : J.gq?.us?.length || 0, han: J.idxNext || '' })).filter(x => x.tuan || x.bam);
   L.sort((a, b) => !!b.bam - !!a.bam || (a.han < b.han ? -1 : a.han > b.han ? 1 : 0));
   console.log(JSON.stringify({ toi_luot: L }, null, 1)); process.exit(0);
 }
@@ -27,7 +30,7 @@ const ok = u => /^https?:\/\/\S+$/.test(u || ''), NGAY = 864e5, C = cai(J), TUAN
 const all = new Map(), them = (k0, u, gui, dang) => { if (!ok(u) || all.has(u)) return; const x = gui?.u === u && gui.at || '', d = J.sbr?.m?.[hk(u)]?.d || ''; all.set(u, { k0, u, gui: x > d ? x : d, dang }) };
 ps.filter(p => p.data.status === 'posted').sort((a, b) => (b.data.date || '').localeCompare(a.data.date || '')).forEach(p => them(p.data.kind === 'share' ? 'w' : 'x', p.data.url, p.data.idx, p.data.date || ''));
 cs.filter(c => !c.data.off).forEach(c => { const u = J.links?.[c.id]?.url || c.data.url; them('c', u, c.data.idx, '') });
-const kq = Object.fromEntries((ix || []).map(x => [x.id, x])), yc = new Set(J.gq?.us || []);
+const kq = Object.fromEntries((ix || []).map(x => [x.id, x])), yc = new Set(!BAM && dangCheck(J) ? [] : J.gq?.us || []);
 // kết quả Sinbyte của nhóm link có từ lúc nào, giống sbT trong app
 const sbT = k => { const A = J.sbr?.at || '', q = J.sbq || {}; return !A || !q.ks || (A > (q.at || '') && q.ks.includes(k)) ? A : q.t?.[k] || '' };
 const p2 = n => String(n).padStart(2, '0'), td = new Date(); td.setDate(td.getDate() - C.a);
@@ -42,9 +45,9 @@ const gan = [...all.values()].map(l => { const k = hk(l.u), r = kq[k]?.data, tra
   else if (r?.s === 'no' && tra >= TUAN) uu = 3;
   else if (r?.s === 'yes' && tra >= TUAN) uu = 4;                        // xem còn trên Google không
   if (r && tra < TUAN && (C.k.includes(l.k0))) xong++;
-  if (uu && !trong(l)) uu = 9; // theo cài đặt của dự án
+  if (uu && (BAM || !trong(l))) uu = 9; // theo cài đặt của dự án
   return { ...l, k, tra, uu, ver: kq[k]?.version } }).filter(l => l.uu < 9).sort((a, b) => !!a.uu - !!b.uu || (C.n ? 0 : a.uu - b.uu) || b.tra - a.tra || a.uu - b.uu);
-if (C.n) { const bam = gan.filter(l => !l.uu).length; gan.length = Math.min(gan.length, bam + Math.max(0, C.n - xong)) } // có giới hạn thì link lâu chưa tra nhất đi trước
+if (C.n && !BAM) { const bam = gan.filter(l => !l.uu).length; gan.length = Math.min(gan.length, bam + Math.max(0, C.n - xong)) } // có giới hạn thì link lâu chưa tra nhất đi trước
 const lay = gan.slice(0, TOI_DA).map(l => { let g = l.u.replace(/^https?:\/\/(www\.|m\.)?/, '').replace(/[?#].*$/, '').replace(/\/$/, ''), q = 'site:' + g;
   const yt = l.u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/)([\w-]{11})/)?.[1]; if (yt) { q = `site:youtube.com "${yt}"`; g = yt }
   return { u: l.u, tim: 'https://www.google.com/search?hl=vi&q=' + encodeURIComponent(q), khop: g, path: (J.root ? '' : `projects/${ID}/`) + 'idx/' + l.k, ...(l.ver ? { ifVersion: l.ver } : {}) } });

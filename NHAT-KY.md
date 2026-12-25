@@ -1,6 +1,16 @@
-Bản mới nhất: 2026.12.25-5
+Bản mới nhất: 2026.12.25-6
 
 # Nhật ký thay đổi
+
+## 2026.12.25-6
+
+- Giao diện mới màu xanh dương, sáng hoặc tối theo máy. Thanh tab, nút, thẻ, bảng, popup và phông chữ gọn và mềm hơn. Màu đỏ chỉ dùng cho lỗi, quá hạn và kênh cần đăng nhập.
+- Bỏ giao diện vũ trụ và nền 3D, app chỉ còn một giao diện nên nhẹ hơn.
+- Tab Gửi index có nút Check Google ở từng nhóm link: chọn link theo tình trạng, theo kênh, theo lần check cuối, theo số lượng, rồi Claude check ngay, mỗi lượt tối đa 100 link. Không tốn credit.
+- Nút Cập nhật index đổi tên thành Cập nhật Sinbyte, để phân biệt với Check Google.
+- Bấm qua lại giữa các tab mượt hơn.
+
+Cần làm khi cập nhật: dán lại câu trực vào phiên trực của từng dự án, để Claude nhận được nút Check Google.
 
 ## 2026.12.25-5
 

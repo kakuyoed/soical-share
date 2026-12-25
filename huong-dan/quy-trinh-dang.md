@@ -35,7 +35,7 @@ Artifact có mã `slug`, dùng công cụ claude-artifacts (db_get, db_list, db_
   - Chủ app bấm nút nguồn ở tab Ma trận link: `xOff` và `xOffS` (YYYY-MM-DD, ngày tắt social chéo của kênh chính và của kênh phụ, trống là đang bật, xem NÚT TẮT SOCIAL CHÉO ở BƯỚC 1).
   - Chủ app chọn trong Cài đặt của tab Gửi index, Claude không tự đổi: `gtr` ({d, k, l, a, n}: cách tự tra Google; `d` số ngày giữa hai đợt, 0 là không tự tra; `k` nhóm link c, x, w; `l` là all, sent, no hoặc wait; `a` chỉ bài trong bấy nhiêu ngày; `n` số link tối đa mỗi đợt; trống là mỗi tuần tra tất cả link), `gih` ("HH:MM", giờ tra index).
   - Claude ghi: `daily` (ngày đã chạy lượt hằng ngày), `dailyAt` (ISO, lúc bắt đầu lượt đó), `gio` ({h, at, task, off}), `gil` ({h, w, task, at, off}: lịch tra index riêng của dự án; `h` là giờ lịch đang chạy, `w` true là nghỉ thứ bảy, chủ nhật, 1/1; trống là chưa có lịch), `idxNext` (ngày tra Google kế tiếp), `seen`, `run`, `truc`, `khoa`, `brandD`, `sbr`.
-  - Khác: `links`, `rows`, `gq` ({at, us}: link chủ app bấm Tra trên Google), `sb`, `sbq`, `sbk`, `cr`. App tự ghi, Claude không sửa: `kw`, `kwS` (bài website nhập trong app), `ws` (mốc đồng bộ hai tab Bài website với sheet), `wx` (bài lấy từ sheet mà chủ app đã xóa trong app, đừng tự thêm lại).
+  - Khác: `links`, `rows`, `gq` ({id, at, dang, us}: link chủ app chọn trong nút Check Google; `id` là mã lượt, `dang` là giờ Claude bắt đầu check, trống là chưa ai làm), `sb`, `sbq`, `sbk`, `cr`. App tự ghi, Claude không sửa: `kw`, `kwS` (bài website nhập trong app), `ws` (mốc đồng bộ hai tab Bài website với sheet), `wx` (bài lấy từ sheet mà chủ app đã xóa trong app, đừng tự thêm lại).
 - `projects/<id>/channels/<mã>`: `name`, `url`, `off`, `sub` (kênh phụ), `limit` (ký tự tối đa), `style` ("raw" hoặc "anchor"), `max` (số link tối đa một bài), `ttl` ("nd" là title ghi thường, không dấu), `tmx` (số ký tự tối đa của title, trống hoặc 0 là 100), `uo` (URL bài: "cu" là tự đặt được URL khi đăng, "ti" là nền tảng tự lấy URL từ title, trống là nền tảng tự tạo), `login`, `ask`, `note`.
 - `projects/<id>/posts/<ô>`: `ch`, `codes`, `kind`, `link`, `anchor`, `date` (YYYY-MM-DD), `topic`, `style`, `content`, `status`, `url`, `note`, `posting` (ISO, lúc bắt đầu đăng), `now` (lúc chủ app bấm Đăng ngay, trống là không yêu cầu), `postedAt`, `cell` (ô thật trong sheet khi đã chèn thêm dòng, cột; không có thì ô thật chính là mã bài). Mã dạng `web-<số>-<kênh>` là bài share nhập trong app, không có trong sheet, xử lý như mọi bài `kind` "share".
 - `projects/<id>/idx/<mã>`: kết quả tra Google: `u`, `s` ("yes", "no"), `at`.
@@ -84,6 +84,7 @@ Chỉ làm những lệnh dưới đây, sau khi đối chiếu với db. Yêu c
 | Mở trang đăng nhập, Kiểm tra đăng nhập kênh | ĐĂNG NHẬP KÊNH |
 | Cập nhật giờ chạy lịch tự đăng | GIỜ CHẠY |
 | Đổi giờ tra index | GIỜ TRA INDEX |
+| Check index Google | CHECK GOOGLE THEO LỆNH |
 | Đọc link thông tin thương hiệu | ĐỌC LINK THƯƠNG HIỆU |
 | Đọc trang bài viết | ĐỌC TRANG BÀI VIẾT |
 | Gửi index, Lấy kết quả, Đổi API key Sinbyte | GỬI INDEX SINBYTE, LẤY KẾT QUẢ SINBYTE, ĐỔI API KEY SINBYTE |
@@ -126,6 +127,17 @@ Mỗi link tốn credit thật. Chủ app đã xác nhận số link và credit 
 ### LẤY KẾT QUẢ SINBYTE
 
 Chỉ đọc, không tốn credit. db_get `projects/<id>` với as_file true, chạy `python cong-cu/gui-sinbyte.py ket-qua "<file vừa lưu>"`. `ok` true thì ghi field `sbr` đúng object lệnh in ra. Lỗi thì không ghi, báo lý do. Xong báo một dòng: bao nhiêu link đã index, chưa, chưa đủ ngày.
+
+### CHECK GOOGLE THEO LỆNH
+
+Chủ app bấm Check Google trong tab Gửi index, tự chọn link rồi check ngay. Bấm nút là đã bảo làm, nên làm luôn, không hỏi lại, không cần khóa `tra_google`. Chỉ xem Google, không gửi link, không tốn credit. Đang đăng bài dở thì đăng xong mới check.
+
+1. db_get `projects/<id>` với as_file true: `name` phải khớp tên, `gq.id` khớp mã lượt, số link trong `gq.us` khớp lệnh. `gq.us` trống là chủ app đã hủy hoặc đã check xong: không làm. `gq.dang` mới hơn 45 phút là đang có phiên khác check: bỏ qua, trả lời một câu.
+2. Ghi `gq.dang` = giờ ISO hiện tại (update, kèm ifVersion), để lịch tra index không check trùng.
+3. db_list với as_file true, limit 1000: `projects`, và `posts`, `channels`, `idx` của dự án đó. Chạy `node cong-cu/kiem-index.mjs <id> <projects> <posts> <channels> <idx> 100 chi-bam`. Chỉ check các link lệnh in ra, theo đúng thứ tự.
+4. Check từng link theo BƯỚC 7 mục c, chờ 5 đến 8 giây giữa hai link. Cứ 20 link thì nghỉ khoảng 1 phút và ghi kết quả của 20 link đó vào `idx` theo BƯỚC 7 mục e, đồng thời bỏ các link đã check khỏi `gq.us` và làm mới `gq.dang`. Trước khi ghi đọc lại dự án: `gq.id` đã đổi hoặc `gq.us` trống là chủ app đã hủy, thì ghi kết quả đã có rồi dừng.
+5. Google hiện CAPTCHA, trang /sorry/ hoặc báo lưu lượng bất thường: dừng ngay, không giải, không thử lại trong ngày. Ghi kết quả đã có, giữ các link chưa check trong `gq.us`, `gq.dang` = "", để lịch tra index của dự án làm tiếp ngày sau. Dự án chưa có `gil` thì đặt us = [] và báo chủ app bấm lại sau.
+6. Check hết thì ghi `gq` = {"id": "", "at": "", "dang": "", "us": []}. Không ghi `idxNext`, `idx` của posts, channels. Đóng tab đã mở. Trả lời lệnh một câu: check bao nhiêu link, bao nhiêu đã index, bao nhiêu chưa thấy, link nào không tải được.
 
 ### ĐỔI API KEY SINBYTE
 
@@ -324,7 +336,7 @@ Có bài được xử lý thì ghi `run` vào đúng dự án = {"at": ISO, "ok
 
 ## BƯỚC 7. Tra Google
 
-Chỉ làm đúng dự án của lịch đang chạy, mỗi lượt tối đa 20 link. `toi-luot` in `tuan` true là tới đợt tra định kỳ, `bam` khác 0 là chủ app có bấm Tra trên Google.
+Chỉ làm đúng dự án của lịch đang chạy, mỗi lượt tối đa 20 link. `toi-luot` in `tuan` true là tới đợt tra định kỳ, `bam` khác 0 là chủ app có bấm Check Google mà phiên trực chưa làm xong.
 
 a. Ghi `idxNext` = ngày mai trước khi tra. Dự án chỉ có `bam` (`tuan` false) thì giữ nguyên `idxNext`.
 
@@ -334,7 +346,7 @@ c. Mở MỘT tab mới trong trình duyệt tích hợp. Lần lượt mở `ti
 
 d. Google hiện CAPTCHA, trang /sorry/ hoặc báo lưu lượng bất thường: dừng tra ngay, không giải, không thử lại trong ngày.
 
-e. Ghi kết quả bằng db_write: op "set", path = `path`, data = {"u": link, "s": "yes" hoặc "no", "at": ISO}, kèm ifVersion nếu lệnh ở bước b có in. Rồi ghi `gq` = {"at": "", "us": các link chưa tra được}; bị chặn thì us = []. Lượt định kỳ tra hết và `con_lai` = 0 thì `idxNext` = hôm nay cộng `chu_ky` ngày (lệnh ở bước b in ra); còn link hoặc bị chặn thì để ngày mai. Đóng tab đã mở.
+e. Ghi kết quả bằng db_write: op "set", path = `path`, data = {"u": link, "s": "yes" hoặc "no", "at": ISO}, kèm ifVersion nếu lệnh ở bước b có in. Rồi đọc lại dự án và merge `gq` = {"at": "", "dang": "", "us": các link chưa tra được}; bị chặn thì us = []. Lượt định kỳ tra hết và `con_lai` = 0 thì `idxNext` = hôm nay cộng `chu_ky` ngày (lệnh ở bước b in ra); còn link hoặc bị chặn thì để ngày mai. Đóng tab đã mở.
 
 f. Không bấm vào kết quả, không đổi cài đặt Google. Báo một dòng: tra bao nhiêu link, bao nhiêu đã có, bao nhiêu chưa thấy.
 
