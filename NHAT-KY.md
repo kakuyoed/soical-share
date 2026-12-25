@@ -1,6 +1,15 @@
-Bản mới nhất: 2026.12.25-3
+Bản mới nhất: 2026.12.25-4
 
 # Nhật ký thay đổi
+
+## 2026.12.25-4
+
+- Đăng xong bài nào, Claude mở lại bài đó và soát từng link: đủ số link, đúng trang đích, đúng chữ gắn link, bấm được, trang đích không lỗi. Link sai thì ghi vào ghi chú của bài và báo lại, không tự sửa, không xóa, không đăng lại.
+- Đăng kỹ theo cách riêng của từng nền tảng. Kênh đăng lần đầu thì xem hết trang soạn bài trước khi gõ, không chắc thì bỏ qua và báo.
+- Thấy gì bất thường (giao diện đổi, bài thiếu ảnh hay link, bài bị ẩn hoặc chờ duyệt, cảnh báo lạ, tài khoản đòi xác minh) thì dừng bài đó và báo lại.
+- Bảng nền tảng có sẵn: Ameba giới hạn title 48 ký tự.
+
+Cần làm khi cập nhật: không bắt buộc. Có kênh Ameba thì vào tab Kênh, bấm Nền tảng có sẵn để điền số ký tự title.
 
 ## 2026.12.25-3
 

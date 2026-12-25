@@ -245,7 +245,7 @@ b. Mở nền tảng, kiểm tra ĐÚNG tài khoản, khớp `url` của kênh. 
 
 c. Ghi `posting` = thời điểm hiện tại. Soạn đúng nguyên văn chữ trong `content`. Kênh "anchor" thì đổi [chữ](link) thành chữ có gắn link thật bằng trình soạn của nền tảng; không gắn được thì bỏ qua bài. Gắn anh.jpg bằng file_upload (tìm ô type="file"), chờ ảnh hiện trong bản xem trước. Bài dài có trình soạn (Blogger, Ameba, Ofuse, Blockdit) thì đặt ảnh ở đầu bài, mô tả ảnh dùng title. Không gắn được ảnh thì KHÔNG đăng, bỏ qua và báo lại. Xem lại chữ, link, ảnh rồi mới bấm đăng, chỉ bấm một lần.
 
-d. Mở bài vừa đăng, xác nhận bài công khai và có ảnh, lấy link https của chính bài đó. Ghi `url`, status "posted", `postedAt` = ISO, `date` = ngày đăng thật, `now` = "", xóa `posting`. Bài đã lên mà thiếu ảnh thì vẫn ghi "posted", không đăng lại, nêu trong báo cáo.
+d. Mở bài vừa đăng, xác nhận bài công khai và có ảnh, lấy link https của chính bài đó, rồi soát từng link theo mục Kiểm tra link sau khi đăng. Ghi `url`, status "posted", `postedAt` = ISO, `date` = ngày đăng thật, `now` = "", xóa `posting`. Bài đã lên mà thiếu ảnh thì vẫn ghi "posted", không đăng lại, nêu trong báo cáo.
 
 e. Lỗi thì status "error", `now` = "", nối lý do ngắn vào cuối `note`. Không thử lại nếu có khả năng bài đã lên. Bài bị bỏ qua trước khi bấm đăng thì giữ "approved", xóa `posting`, đặt `now` = "", nêu trong báo cáo.
 
@@ -256,6 +256,26 @@ Có nơi mạng Việt Nam chặn (đã gặp: Tumblr, Band). Tải lại một 
 - Có chủ app đang trực tiếp: đăng hết bài ở các kênh vào được trước, rồi nhắn một câu nêu kênh nào bị chặn. Chủ app có VPN thì nhờ họ tự bật, bật xong tải lại, kiểm tra đúng tài khoản rồi mới đăng, đăng xong nhắc họ tắt. Trong lúc chờ không giữ khóa, không để `posting`.
 - Lượt chạy theo lịch: bỏ qua bài, giữ "approved", ghi vào `run.msg` kênh nào không vào được.
 - Claude không tự bật, tắt được extension VPN, không tìm cách khác để lách. Khi VPN đang bật chỉ đăng các kênh bị chặn. Nền tảng đòi xác minh thì dừng kênh đó và báo lại.
+
+### Đăng kỹ, có gì bất thường thì báo
+
+Mỗi nền tảng có cách đăng khác nhau.
+
+- Làm theo đúng mục riêng của nền tảng ở phần Cách đăng từng nền tảng, không đem cách của nền tảng này áp cho nền tảng khác. Nền tảng chưa có mục riêng hoặc kênh đăng lần đầu: xem hết trình soạn trước khi gõ (loại bài, ô title, chỗ chèn link, ảnh, chuyên mục, chế độ công khai, nút đăng ngay hay hẹn giờ), chưa chắc thì xem trang trợ giúp chính thức; vẫn không chắc thì bỏ qua bài và báo lại.
+- Trước khi bấm đăng, xem bản xem trước: chữ đủ, không mất dấu, không lặp title, xuống dòng đúng, link và ảnh đúng, để công khai.
+- Bất thường gồm: giao diện hay nút đổi; bài lên nhưng thiếu chữ, ảnh, link; bài chờ kiểm duyệt, bị ẩn, bị giới hạn người xem; cảnh báo lạ; tài khoản đòi xác minh. Chưa bấm đăng thì dừng bài đó, đã đăng thì để nguyên. Ghi vào `run.msg` và báo cáo: kênh nào, thấy gì, bài đã lên chưa, chủ app cần làm gì.
+
+### Kiểm tra link sau khi đăng
+
+Đăng xong bài nào thì xem lại bài đó, kể cả lượt chạy theo lịch. Chỉ xem, không sửa.
+
+- Xem trên trang bài đã công khai, không xem trong trình soạn hay bản nháp. Trang tải chậm hoặc nội dung thu gọn (nút Xem thêm) thì chờ, mở ra rồi mới đọc.
+- Lấy link trong `content` đã duyệt làm chuẩn, so với `href` thật trên trang, không chỉ nhìn chữ: đủ số link, đúng thứ tự, đích đúng từng ký tự (chỉ được khác dấu / ở cuối), chữ gắn link đúng như bài đã duyệt, bấm được, không dính dấu chấm, ngoặc hay chữ liền sau vào cuối link.
+- Nền tảng bọc link thì so đích thật, không coi là sai: X dùng t.co, Threads dùng l.threads.com/?u=, YouTube dùng youtube.com/redirect?q=. Pinterest xem link của ghim, không tìm trong mô tả.
+- Mỗi đích khác nhau mở thử một lần trong lượt, xem trang có lên đúng, không lỗi 404. Đích là nền tảng đang bị chặn mạng thì chỉ so chữ link. Chỉ mở link nằm trong bài đã duyệt.
+- Sai hoặc không bấm được: không xóa bài, không đăng lại, không tự sửa bài. Bài vẫn ghi "posted" kèm `url`, nối vào `note` câu "Link cần xem: <link nào, sai thế nào>", nêu trong `run.msg` và báo cáo để chủ app quyết định. Cùng kênh đó trong lượt này còn bài thì để lại, giữ "approved". Bài đã duyệt ghi sai link sẵn thì nói rõ là sai từ nội dung.
+- Không đọc được link thì ghi là chưa kiểm tra được, không ghi là đúng. Báo cáo mỗi bài có thêm một ý: link đúng, link sai hoặc chưa kiểm tra được.
+- Mô tả video YouTube có kênh chỉ hiện link dạng chữ, không bấm được. Vẫn đăng bình thường và báo cho chủ app biết.
 
 ### Tự kiểm tra đặc điểm nền tảng
 
