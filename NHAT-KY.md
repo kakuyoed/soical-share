@@ -1,6 +1,14 @@
-Bản mới nhất: 2026.12.24-3
+Bản mới nhất: 2026.12.25
 
 # Nhật ký thay đổi
+
+## 2026.12.25
+
+- Tab Ma trận link có nút nguồn để tắt social chéo, riêng cho kênh chính và kênh phụ. Đang tắt thì Claude không viết, không xếp lịch, không đăng phần đó; bài share website vẫn chạy. Bật lại thì làm tiếp từ chỗ cũ.
+- Lịch nghỉ thứ bảy, chủ nhật và 1/1. Bài rơi vào ngày nghỉ thì sang ngày làm việc kế tiếp, kênh 3 link vẫn cách nhau ít nhất 3 ngày. Claude không tự đăng trong ngày nghỉ, bài bạn bấm Đăng ngay thì vẫn đăng.
+- Nút Dời lịch tính theo ngày làm việc.
+
+Cần làm khi cập nhật: bài đã xếp từ trước vẫn giữ ngày cũ. Muốn bỏ ngày nghỉ thì mở từng dự án, vào tab Lịch tuần, chọn ngày bắt đầu rồi bấm Xếp lịch, có kênh phụ thì bấm thêm Xếp lịch kênh phụ.
 
 ## 2026.12.24-3
 

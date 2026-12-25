@@ -30,6 +30,7 @@ Artifact có mã `slug`, dùng công cụ claude-artifacts (db_get, db_list, db_
 
 - `projects/<id>`:
   - Chủ app đặt trong Cài đặt: `name`, `dir` (thư mục ảnh), `logoF` (file logo), `foot` (tối đa 2 dòng cuối ảnh), `lang` ("vi" hoặc "en"), `brand`, `src`, `chrome` (mã thiết bị của Chrome dành cho dự án, trống là chưa chọn), `autopost` và `ap` (lịch tự đăng, xem BƯỚC 1), `logoI` (ảnh nhỏ hiện trên app, không dùng làm ảnh bài).
+  - Chủ app bấm nút nguồn ở tab Ma trận link: `xOff` và `xOffS` (YYYY-MM-DD, ngày tắt social chéo của kênh chính và của kênh phụ, trống là đang bật, xem NÚT TẮT SOCIAL CHÉO ở BƯỚC 1).
   - Claude ghi: `daily` (ngày đã chạy lượt hằng ngày), `dailyAt` (ISO, lúc bắt đầu lượt đó), `gio` ({h, at, task, off}), `idxNext` (ngày tra Google kế tiếp), `seen`, `run`, `truc`, `khoa`, `brandD`, `sbr`.
   - Khác: `links`, `rows`, `gq` ({at, us}: link chủ app bấm Tra trên Google), `sb`, `sbq`, `sbk`, `cr`.
 - `projects/<id>/channels/<mã>`: `name`, `url`, `off`, `sub` (kênh phụ), `limit` (ký tự tối đa), `style` ("raw" hoặc "anchor"), `max` (số link tối đa một bài), `ttl` ("nd" là title ghi thường, không dấu), `login`, `ask`, `note`.
@@ -174,7 +175,9 @@ Lượt theo lịch chỉ làm đúng dự án của lịch đó. Đọc `projec
 
 - Ghi `seen` = thời điểm ISO, để app biết bạn còn hoạt động.
 - HÀNG CHỜ: bài approved có `now` khác trống, `url` trống. Đăng kể cả khi `autopost` tắt và chưa tới `date`.
-- LƯỢT HẰNG NGÀY: chỉ khi `autopost` là true, có giai đoạn chứa hôm nay, và đã tới giờ đăng. Lấy bài approved có `date` <= hôm nay.
+- NÚT TẮT SOCIAL CHÉO, áp cho mọi lần đăng, kể cả hàng chờ và lệnh Đăng ngay: `xOff` khác trống thì bỏ hẳn mọi bài không phải `kind` "share" của kênh chính (kênh không có `sub` true); `xOffS` khác trống thì bỏ mọi bài không phải "share" của kênh phụ (`sub` true). Coi như không có các bài đó: không viết, không chuẩn bị ảnh, không đăng, không đổi `status`, `date`, `now`, không tính là bài đang chặn, không nhắc trong báo cáo. Lệnh Đăng ngay chỉ gồm bài đã tắt thì trả lời một câu là phần đó đang tắt. Bài "share" vẫn đăng bình thường. Không tự sửa hai field này.
+- NGÀY NGHỈ: hôm nay theo giờ máy là thứ bảy, chủ nhật hoặc ngày 1 tháng 1 thì không có LƯỢT HẰNG NGÀY, kể cả bài sót từ hôm trước; để nguyên "approved" và `date`, ngày làm việc kế tiếp đăng, không ghi `daily` và `dailyAt`. Bài hàng chờ thì vẫn đăng. Khi cần đặt hoặc đổi `date` của bài thì không chọn các ngày này, rơi vào thì lấy ngày làm việc kế tiếp.
+- LƯỢT HẰNG NGÀY: chỉ khi `autopost` là true, hôm nay không phải NGÀY NGHỈ, có giai đoạn chứa hôm nay, và đã tới giờ đăng. Lấy bài approved có `date` <= hôm nay.
   - `ap` là danh sách {"f": từ ngày, "t": đến hết ngày, trống là không hạn, "g": các giờ đăng "HH:MM", "m": số bài tối đa mỗi ngày, 0 là không giới hạn}. Trống nghĩa là CHƯA ĐẶT LỊCH, không có lượt hằng ngày. Không có giai đoạn chứa hôm nay thì bài để nguyên chờ giai đoạn sau, không đổi `date`.
   - Tới giờ đăng nghĩa là trong `g` của giai đoạn hôm nay có giờ <= giờ máy, và `dailyAt` trống hoặc sớm hơn giờ gần nhất trong số đó. Nhờ vậy lượt dư không đăng lặp, còn máy tắt lỡ giờ thì lượt sau trong ngày đăng bù.
   - `m` khác 0: số bài được đăng thêm = `m` trừ số bài "posted" có `postedAt` là hôm nay. Bài hàng chờ không bị giới hạn `m`.
@@ -211,7 +214,7 @@ File của mỗi bài nằm ở `dang-bai/<id>/<ô>/`. `dir` của dự án tr�
 
 Dùng Chrome của chủ app (Claude in Chrome). Dự án có `chrome` thì trước mỗi bài gọi list_connected_browsers, tìm đúng mã đó rồi select_browser. Không thấy mã đó thì bỏ qua các bài và báo chủ app mở Chrome đó, không dùng Chrome khác. `chrome` trống thì dùng Chrome đang kết nối; lượt theo lịch mà có từ hai Chrome đang kết nối thì bỏ qua, báo chủ app chọn Chrome trong Cài đặt. Mở tab mới, xong thì đóng tab mình mở. Chrome không kết nối được thì bỏ qua các bài và báo lại.
 
-a. Đọc lại bài ngay trước khi đăng, bảo đảm vẫn "approved" (bài hàng chờ thì `now` vẫn khác trống). `posting` mới dưới 60 phút thì bỏ qua. Cũ hơn thì có thể đã đăng dở, mở trang kênh tìm bài trùng nội dung: thấy thì lấy link và sang bước d; không chắc thì chuyển "error", ghi note, không đăng lại.
+a. Đọc lại bài ngay trước khi đăng, bảo đảm vẫn "approved" (bài hàng chờ thì `now` vẫn khác trống). Bài không phải "share" thì xem lại `xOff`, `xOffS` của dự án: chủ app vừa tắt nhóm đó thì bỏ bài này. `posting` mới dưới 60 phút thì bỏ qua. Cũ hơn thì có thể đã đăng dở, mở trang kênh tìm bài trùng nội dung: thấy thì lấy link và sang bước d; không chắc thì chuyển "error", ghi note, không đăng lại.
 
 b. Mở nền tảng, kiểm tra ĐÚNG tài khoản, khớp `url` của kênh. Sai tài khoản hoặc bị đăng xuất thì bỏ qua bài. Chỉ chuyển tài khoản khi tài khoản đúng có sẵn trong danh sách và không đòi mật khẩu.
 
