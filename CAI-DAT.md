@@ -58,7 +58,7 @@ Hỏi từng việc, nói rõ hệ quả, ghi câu trả lời vào `dong_y` là
 | `safechat_bo_anh` | SafeChat xử lý ảnh quá 1 phút thì bỏ ảnh, chỉ đăng chữ và link, được không? |
 | `ameba_sua_form` | Ameba hay bị chặn cửa sổ mới khi đăng. Claude chỉnh form ngay trên trang để gửi trong cùng tab, được không? |
 | `firstory_quang_cao` | Firstory gói miễn phí tự chèn quảng cáo, không tắt được. Vẫn đăng, được không? |
-| `tra_google` | Mỗi tuần Claude tra Google một lần xem link nào đã index, được không? |
+| `tra_google` | Claude tra Google định kỳ xem link nào đã index, mặc định mỗi tuần, được không? Mỗi dự án có một lịch riêng, chạy thứ hai đến thứ sáu, giờ và cách tra chỉnh trong tab Gửi index. |
 
 Chỉ hỏi câu của SafeChat, Ameba, Firstory khi chủ app dùng kênh đó.
 

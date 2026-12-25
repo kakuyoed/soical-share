@@ -1,6 +1,16 @@
-Bản mới nhất: 2026.12.25
+Bản mới nhất: 2026.12.25-2
 
 # Nhật ký thay đổi
+
+## 2026.12.25-2
+
+- Tra index Google: mỗi dự án một lịch riêng trong Lịch trình của Claude, chạy thứ hai đến thứ sáu. Trong tab Gửi index, nút Cài đặt cho chọn giờ tra, bao lâu một đợt, tra link nào, bài đăng lúc nào, tối đa bao nhiêu link. Chỉ tra link trên social, không tra trang của chính website.
+- Bài có nhiều link thì link được rải đều, cứ khoảng 250 chữ một link, không dồn vào một đoạn. App báo và không cho duyệt bài còn dồn link.
+- Chọn ngày nghỉ khi nhập bài website hoặc khi sửa bài thì app tự chuyển sang ngày làm việc kế tiếp và báo cho biết.
+- Dời lịch lùi về trước: không cho bài rơi vào ngày đã qua.
+- Câu báo rõ hơn khi để trống tên dự án, hoặc đánh dấu đã đăng mà bài thiếu link.
+
+Cần làm khi cập nhật: dán lại câu trực vào phiên trực của từng dự án, Claude sẽ hỏi rồi tạo lịch tra index cho dự án đó. Chưa tạo lịch riêng thì việc tra index vẫn đi chung giờ đăng bài như trước. Bài đã đăng giữ nguyên; bài đã viết mà link còn dồn một đoạn thì sửa lại rồi mới duyệt được.
 
 ## 2026.12.25
 
