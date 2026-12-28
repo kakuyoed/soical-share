@@ -1,6 +1,14 @@
-Bản mới nhất: 2026.12.28-2
+Bản mới nhất: 2026.12.28-3
 
 # Nhật ký thay đổi
+
+## 2026.12.28-3
+
+- Sửa bộ lọc trong tab Gửi index. Trước đây đổi nhóm link mà tình trạng hoặc kênh chọn từ trước vẫn còn giữ, nên danh sách trống. Giờ đổi nhóm là hiện đủ link của nhóm đó.
+- Lọc xong trang tự cuộn tới danh sách. Ô Tình trạng và Kênh có kèm số link, danh sách trống thì có nút Bỏ lọc.
+- Chọn tất cả nhóm thì link share website xếp đầu, rồi tới share chéo, trang kênh ở cuối.
+
+Cần làm khi cập nhật: không cần làm gì thêm.
 
 ## 2026.12.28-2
 
