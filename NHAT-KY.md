@@ -1,6 +1,12 @@
-Bản mới nhất: 2026.12.28-3
+Bản mới nhất: 2026.12.28-4
 
 # Nhật ký thay đổi
+
+## 2026.12.28-4
+
+- Bài website tự ghi lên sheet. Khi mở app hoặc sang ngày mới, bài mới và link vừa đăng được ghi vào tab Bài website và Bài website phụ, không cần bấm Đồng bộ sheet. Trên sheet cũng có thay đổi thì app chưa ghi mà chờ bạn xem. Dự án tắt tự quét sheet thì vẫn bấm nút như cũ.
+
+Cần làm khi cập nhật: xem khai báo quyền của app có đủ ba công cụ Google Sheets như trong `app/capabilities.json` chưa: `get_spreadsheet`, `update_values`, `update_spreadsheet`. Thiếu `update_spreadsheet` thì app không ghi được hai tab này. Thêm quyền xong, chủ app tải lại app và chọn cho phép nếu Claude hỏi.
 
 ## 2026.12.28-3
 
