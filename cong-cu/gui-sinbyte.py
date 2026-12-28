@@ -131,12 +131,12 @@ def ket_qua(f):
                 s = "yes" if x.get("indexed") == "yes" else "no" if xong and x.get("indexed") == "no" else ""
                 cu = m.get(hk(u), {})
                 m[hk(u)] = {"d": t0.strftime("%Y-%m-%d"), "s": "yes" if cu.get("s") == "yes" else s}
-    # credit đã dùng từ lúc chủ dự án nhập số credit (sbq.cr); gửi thường 3, gửi tức thì 30 mỗi link
+    # credit đã dùng từ lúc chủ dự án nhập số credit (sbq.cr); gửi thường 3, gửi tức thì 30 mỗi link; `total` có thể giảm sau khi gửi nên lấy số link đã gửi
     used, cr = 0, str(q.get("cr") or "")
     for t in L if cr else []:
         try:
             if datetime.fromisoformat(t["added_at"]) > datetime.fromisoformat(cr.replace("Z", "+00:00")):
-                used += int(t.get("total") or 0) * (3 if t.get("submission_type", "fast") == "fast" else 30)
+                used += max(int(t.get(k) or 0) for k in ("total", "total_submitted", "submitted_count")) * (3 if t.get("submission_type", "fast") == "fast" else 30)
         except (KeyError, TypeError, ValueError):
             pass
     v = [x["s"] for x in m.values()]

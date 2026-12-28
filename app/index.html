@@ -451,7 +451,7 @@ dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1)}#ed[open]{animation-nam
 <p class="msg" id="swH"></p><p class="msg">Mỗi khung là một bài viết trên website: một link và nhiều key. Mỗi kênh share bài viết đó một lần. Key chính để dòng đầu, được 60% số kênh; các key phụ chia nhau 40% còn lại, key phụ quan trọng để lên trên.</p>
 <div class="we" id="swL"></div><div><button id="swA" type="button">Thêm bài viết</button></div>
 <p class="msg" id="swI" role="status"></p><p class="msg bad" id="swE" role="alert"></p><div><button class="p" id="swG" type="button">Lưu</button></div></div></dialog>
-<dialog id="wx" aria-labelledby="wxT"><div class="dh"><h2 id="wxT">Xóa bài website</h2><button id="wxX" class="cx" type="button" aria-label="Đóng" title="Đóng"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="db"><p id="wxM"></p><p class="msg" id="wxN"></p><p class="msg" id="wxE" role="status"></p><div class="row"><button class="p" id="wxG" type="button">Xóa</button></div></div></dialog>
+<dialog id="wx" aria-labelledby="wxT"><div class="dh"><h2 id="wxT">Xóa bài website</h2><button id="wxX" class="cx" type="button" aria-label="Đóng" title="Đóng"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="db"><p id="wxM"></p><p class="msg" id="wxN"></p><p class="msg" id="wxE" role="status"></p><div class="row"><button class="p" id="wxG" type="button">Xóa</button><button id="wxR" type="button" hidden>Nhờ Claude gỡ</button></div></div></dialog>
 <dialog id="np" aria-labelledby="nT"><div class="dh"><h2 id="nT">Thêm dự án</h2><button id="nX" class="cx" type="button" aria-label="Đóng" title="Đóng"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="db">
 <label for="nL">Link Google Sheet<input id="nL" type="url" placeholder="https://docs.google.com/spreadsheets/d/…"></label>
 <p class="msg">Đọc sheet xong sẽ hiện các ô thông tin dự án để bạn điền. Chưa có sheet thì <a href="https://docs.google.com/spreadsheets/d/1mUIFm0NhNO8zCq06x8GgDlYIMOTlAzgui3NjnPUvFg8/copy" target="_blank" rel="noopener" style="color:var(--pb)">tạo bản sao từ form mẫu</a>. Sheet cần có cột "Mã", "Link social" và các cặp cột có tiêu đề "Link chéo". App không đọc cột User, Email, Pass.</p>
@@ -516,7 +516,7 @@ const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return F(d)};
 /* Không xếp bài vào thứ bảy, chủ nhật và Tết dương lịch 1/1. wd: rơi vào ngày nghỉ thì sang ngày làm việc kế tiếp. addW: cộng trừ n ngày làm việc */
 const WE=s=>[0,6].includes(D(s).getDay())||String(s).slice(5)==='01-01',wd=s=>{while(WE(s))s=add(s,1);return s},addW=(s,n)=>{for(const k=n<0?-1:1;n;n-=k)do s=add(s,k);while(WE(s));return s};
 const mon=s=>add(s,-((D(s).getDay()+6)%7)),dm=s=>D(s).getDate()+'/'+(D(s).getMonth()+1),today=()=>F(new Date());
-const CF={url:'',dir:''},VER='2026.12.25-7';
+const CF={url:'',dir:''},VER='2026.12.28';
 let db=null,posts=[],chs=[],gotP=false,gotC=false,week=null,cur=null,prj=[],gotJ=false,pid='',uns=[],undo=null,tt=0,pend=null;
 const fl={q:'',s:'',c:'',k:''};
 const pj=()=>prj.find(x=>x.id===pid),P=p=>(pj()?.root?'':'projects/'+pid+'/')+p,LK=c=>pj()?.links?.[c]||{};
@@ -734,10 +734,12 @@ async function wdSet(s,a,v){if(busy)return toast(BZ);const J=pj(),d=wd(v),m={},p
  const n=ps.filter(p=>posts.some(o=>o.id!==p.id&&o.ch===p.ch&&o.date===d&&o.status!=='posted'&&!xo(o))).length;busy=true;let ok=false;try{await run(ops);ok=true;Object.assign(prj.find(x=>x.id===J.id)||{},i>=0?{[f]:L.map((x,j)=>j===i?{...x,d}:x)}:{});toast(`Đã lưu: ${ps.length} kênh đăng ngày ${dm(d)}${d!==v?`, vì ${dm(v)} là ngày nghỉ`:''}${n?`. ${n} kênh có thêm bài khác cùng ngày`:''}`,back(ops))}catch(x){toast('Chưa lưu xong, thử lại')}busy=false;draw();if(ok&&i>=0)wAuto(J)}
 /* Bài lấy từ sheet mà xóa trong app thì nhớ dấu ở projects/<id>.wx để lần quét sau không tự lấy lại */
 const wxK=p=>wH(p.link,[low(p.anchor)],p.sub?'s':'m');let wxS=false,wxA=null;
-const wxL=()=>wG(wxS).filter(p=>wxA.has(p.art));
+const wxL=()=>wG(wxS).filter(p=>wxA.has(p.art)),wxP=()=>wxL().filter(p=>p.status==='posted'&&p.url);
 function wxOpen(s){if(busy)return toast(BZ);wxS=s;const c=wCh(s);wxA=c.size?c:new Set(wG(s).map(p=>p.art));if(!wxA.size)return;wxD();$('wxE').textContent='';$('wx').showModal()}
 function wxD(){const l=wxL(),o=l.filter(wOpen),w=o.filter(p=>p.content).length,k=l.length-o.length,sh=o.some(p=>!p.own),all=wxA.size===new Set(wG(wxS).map(p=>p.art)).size;$('wxM').innerHTML=`Xóa <b>${all&&wxA.size>1?'tất cả ':''}${wxA.size} bài viết</b> ở ${wxS?'social phụ':'social chính'}, gồm ${o.length} bài share chưa đăng${w?`, trong đó ${w} bài đã viết nội dung`:''}. Xóa rồi không hoàn tác được.`;
- $('wxN').textContent=[k&&`${k} bài đã đăng hoặc đang đăng được giữ lại.`,sh&&'Sheet giữ nguyên, app không tự lấy lại các bài này. Muốn lấy lại thì vào Đồng bộ sheet.',o.length>200&&`Mất khoảng ${Math.ceil(o.length/180)} phút, giữ trang mở.`].filter(Boolean).join(' ');$('wxG').textContent=`Xóa ${wxA.size} bài viết`;$('wxG').disabled=!o.length}
+ $('wxN').textContent=[k&&`${k} bài đã đăng hoặc đang đăng được giữ lại.`,sh&&'Sheet giữ nguyên, app không tự lấy lại các bài này. Muốn lấy lại thì vào Đồng bộ sheet.',o.length>200&&`Mất khoảng ${Math.ceil(o.length/180)} phút, giữ trang mở.`].filter(Boolean).join(' ');$('wxG').textContent=`Xóa ${wxA.size} bài viết`;$('wxG').disabled=!o.length;$('wxG').hidden=!o.length;const g=wxP().length;$('wxR').hidden=!g;$('wxR').disabled=false;$('wxR').textContent=`Nhờ Claude gỡ ${g} bài đã đăng`;if(!o.length&&g)$('wxM').innerHTML=`<b>${wxA.size} bài viết</b> này đã đăng hết. Muốn xóa thì Claude gỡ bài trên từng kênh trước, rồi bỏ khỏi app.`}
+/* Bài đã đăng: phiên trực gỡ trên từng kênh rồi mới bỏ khỏi app, trước khi gỡ Claude liệt kê link và hỏi lại trong chat */
+$('wxR').onclick=async()=>{const J=pj(),n=wxP().length,b=$('wxR');if(busy||!n)return;b.disabled=true;const m=await sendC(`Gỡ ${n} bài đã đăng cho dự án ${J.name} (mã ${J.id}) trong app Lịch social chéo. Bài viết: ${[...new Set(wxP().map(p=>p.art))].join(', ')}, ở ${wxS?'social phụ':'social chính'}. Làm theo file huong-dan/quy-trinh-dang.md trong thư mục app, mục GỠ BÀI ĐÃ ĐĂNG.`,J.id);b.disabled=false;$('wxE').textContent=m||'Đã gửi. Claude sẽ liệt kê link và hỏi lại trong chat trước khi gỡ.'};
 $('wxX').onclick=()=>{if(!busy)$('wx').close()};$('wx').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
 $('wxG').onclick=async()=>{if(busy)return;const J=pj(),Q=PB(),l=wxL(),o=l.filter(wOpen),f=wxS?'kwS':'kw',own=l.some(p=>p.own),n=wxA.size,at=i=>db.doc(Q('posts/'+i));busy=true;$('wxG').disabled=true;let ok=false;
  try{const u={},L=J[f]||[];if(L.some(e=>wxA.has(e.id)))u[f]=L.filter(e=>!wxA.has(e.id));const h=[...new Set([...(J.wx||[]),...o.filter(p=>!p.own).map(wxK)])];if(h.length!==(J.wx||[]).length)u.wx=h;
@@ -756,7 +758,8 @@ const EMO=/\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier}|\u200D\p{Extend
 const xlen=t=>{let n=0;const s=t.normalize('NFC').replace(URLX,()=>{n+=23;return''}).replace(EMO,()=>{n+=2;return''});for(const c of s){const k=c.codePointAt(0);n+=k<=4351||k>=8192&&k<=8205||k>=8208&&k<=8223||k>=8242&&k<=8247?1:2}return n},X2=', X tính chữ như ạ, ế, ộ là 2 ký tự';
 const words=t=>t.replace(/\]\(https?:(?:\([^\s()]*\)|[^()])*\)/g,'] ').replace(/https?:\/\/\S+/g,' ').split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length;
 /* 250 chữ cho mỗi link; kênh giới hạn ký tự quá ngắn thì không tính tối thiểu */
-const minW=(c,n)=>c.limit&&c.limit<1250?0:250*n;
+/* Nền tảng có giới hạn ký tự không chứa nổi 250 chữ mỗi link thì hạ số chữ tối thiểu theo giới hạn (Tooter 3000 ký tự: 3 link còn 500 chữ, nên viết khoảng 600) */
+const minW=(c,n)=>c.limit&&c.limit<1250?0:c.limit?Math.min(250*n,Math.max(250,Math.floor(c.limit/6))):250*n;
 /* Anchor bắt buộc: bài social chéo là tên thương hiệu, bài share website là anchor trong sheet. Gắn vào chữ thì chữ gắn link đúng là anchor; link trần thì câu dẫn ngay trước link phải có anchor */
 /* Link trần luôn có ⏩⏩ ngay phía trước ; thiếu thì app tự thêm, có rồi thì không thêm nữa */
 const IC='⏩⏩',icoL=(p,t)=>p.style==='anchor'?t:String(t||'').replace(/(?:⏩\uFE0F?[ \t]*)*(https?:\/\/(?:\([^\s()]*\)|[^\s()\]])+)/g,(m,u,i,s)=>s.slice(Math.max(0,i-2),i)===']('?m:(i&&/[^\s(]/.test(s[i-1])?' ':'')+IC+' '+u);
@@ -1158,9 +1161,9 @@ ofuse.me anchor 3
 x.com raw 1 280
 ameba.jp anchor 3 0 - 48
 pinterest.com raw 1 800
-blogger.com anchor 3 0 - 0 cu
+blogger.com anchor 3
 threads.com raw 1 500
-tooter.in raw 3
+tooter.in raw 3 3000
 firstory.fm anchor 3
 blockdit.com raw 3
 gettr.com raw 3
@@ -1190,7 +1193,7 @@ band.us raw 3`.split('\n').map(x=>{const[d,style,max,limit,ttl,tmx,uo]=x.split('
 const mauG=()=>db.doc('rieng/nen-tang').get().then(s=>{mauL=(s.exists&&s.data().l)||[]}).catch(()=>{});
 const mauK=d=>{const a=String(d||'').split('.'),k=a.slice(a.length>2&&/^(co|com|net|org|edu|gov|ac)$/.test(a[a.length-2])?-3:-2).join('.');return MAUA[k]||k},mau=d=>{const k=mauK(d);return mauL.find(x=>x.d===k)||MAU0[k]||null};
 const nzC=c=>({style:c.style==='anchor'?'anchor':'raw',max:c.max||1,limit:c.limit||0,ttl:c.ttl||'',tmx:c.tmx||0,uo:c.uo||''});
-const dacT=c=>`${(c.max||1)>1?'Tối đa '+Number(c.max)+' link mỗi bài':'1 link mỗi bài'}, ${minW(c,1)?'250 chữ mỗi link':'tối đa '+Number(c.limit)+' ký tự'}, ${c.style==='anchor'?'gắn vào chữ':'link trần'}${c.ttl==='nd'?', title ghi thường không dấu':''}${c.tmx?`, title tối đa ${Number(c.tmx)} ký tự`:''}${c.uo==='cu'?', tự đặt URL theo title':c.uo==='ti'?', URL lấy từ title':''}`;
+const dacT=c=>`${(c.max||1)>1?'Tối đa '+Number(c.max)+' link mỗi bài':'1 link mỗi bài'}, ${minW(c,1)?'250 chữ mỗi link'+(c.limit?', tối đa '+Number(c.limit)+' ký tự cả bài':''):'tối đa '+Number(c.limit)+' ký tự'}, ${c.style==='anchor'?'gắn vào chữ':'link trần'}${c.ttl==='nd'?', title ghi thường không dấu':''}${c.tmx?`, title tối đa ${Number(c.tmx)} ký tự`:''}${c.uo==='cu'?', tự đặt URL theo title':c.uo==='ti'?', URL lấy từ title':''}`;
 /* Kênh mới từ sheet: điền theo bảng. Loại link và số link ghi rõ trong sheet thì theo sheet, chỉ hạ số link khi nền tảng không cho nhiều tới vậy */
 const preS=(cs,ps)=>cs.forEach(c=>{const t=mau(dom(c.url))||mau(c.d);if(!t)return;for(const k of ['limit','ttl','tmx','uo'])if(t[k])c[k]=t[k];if(!(c.sub?c.sty:c.sx)&&c.style!==t.style){c.style=t.style;if(!c.sub)c.cfg=true;ps.forEach(p=>{if(p.ch===c.id)p.style=t.style})}if(c.max>t.max){c.max=t.max;c.cfg=true}});
 const nice=d=>{if(NAMES[d])return NAMES[d];const a=d.split('.'),x=a.length>1?a[a.length-2]:a[0];return x?x[0].toUpperCase()+x.slice(1):d};

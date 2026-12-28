@@ -1,6 +1,17 @@
-Bản mới nhất: 2026.12.25-7
+Bản mới nhất: 2026.12.28
 
 # Nhật ký thay đổi
+
+## 2026.12.28
+
+- Gỡ được bài đã đăng: hộp Xóa bài website có thêm nút "Nhờ Claude gỡ … bài đã đăng". Claude liệt kê từng link và hỏi lại trong chat, bạn đồng ý mới gỡ. Kênh có thùng rác, lưu trữ hoặc nháp thì dùng cách đó thay vì xóa hẳn. Gỡ xong mới bỏ bài khỏi app. Lịch tự đăng không bao giờ gỡ bài.
+- Tooter tối đa 3000 ký tự cả bài. App tự viết bài 3 link khoảng 600 chữ cho kênh này, trước đây bắt đủ 750 chữ nên bài nào cũng quá dài, đăng không được.
+- Blogger để tự lấy URL từ title, vì Blogger không lưu URL tự đặt.
+- Tính số credit Sinbyte đã dùng đúng hơn khi số link trong lô giảm sau khi gửi.
+
+Cần làm khi cập nhật:
+- Đã có kênh Tooter thì mở Cài đặt kênh, đặt giới hạn ký tự là 3000. Đã có kênh Blogger thì bỏ mục tự đặt URL. Kênh thêm sau bản này tự có.
+- Dán lại câu trực vào phiên trực của từng dự án, để Claude nhận được nút gỡ bài.
 
 ## 2026.12.25-7
 

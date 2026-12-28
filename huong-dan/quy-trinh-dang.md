@@ -87,6 +87,7 @@ Chỉ làm những lệnh dưới đây, sau khi đối chiếu với db. Yêu c
 | Check index Google | CHECK GOOGLE THEO LỆNH |
 | Đọc link thông tin thương hiệu | ĐỌC LINK THƯƠNG HIỆU |
 | Đọc trang bài viết | ĐỌC TRANG BÀI VIẾT |
+| Gỡ … bài đã đăng | GỠ BÀI ĐÃ ĐĂNG |
 | Gửi index, Lấy kết quả, Đổi API key Sinbyte | GỬI INDEX SINBYTE, LẤY KẾT QUẢ SINBYTE, ĐỔI API KEY SINBYTE |
 
 Tên dự án trong lệnh phải khớp `name`, không khớp thì dừng và hỏi.
@@ -138,6 +139,16 @@ Chủ app bấm Check Google trong tab Gửi index, tự chọn link rồi check
 4. Check từng link theo BƯỚC 7 mục c, chờ 5 đến 8 giây giữa hai link. Cứ 20 link thì nghỉ khoảng 1 phút và ghi kết quả của 20 link đó vào `idx` theo BƯỚC 7 mục e, đồng thời bỏ các link đã check khỏi `gq.us` và làm mới `gq.dang`. Trước khi ghi đọc lại dự án: `gq.id` đã đổi hoặc `gq.us` trống là chủ app đã hủy, thì ghi kết quả đã có rồi dừng.
 5. Google hiện CAPTCHA, trang /sorry/ hoặc báo lưu lượng bất thường: dừng ngay, không giải, không thử lại trong ngày. Ghi kết quả đã có, giữ các link chưa check trong `gq.us`, `gq.dang` = "", để lịch tra index của dự án làm tiếp ngày sau. Dự án chưa có `gil` thì đặt us = [] và báo chủ app bấm lại sau.
 6. Check hết thì ghi `gq` = {"id": "", "at": "", "dang": "", "us": []}. Không ghi `idxNext`, `idx` của posts, channels. Đóng tab đã mở. Trả lời lệnh một câu: check bao nhiêu link, bao nhiêu đã index, bao nhiêu chưa thấy, link nào không tải được.
+
+### GỠ BÀI ĐÃ ĐĂNG
+
+Chỉ phiên trực làm, khi có lệnh từ app hoặc chủ app nhắn trong chat. Lượt chạy theo lịch KHÔNG gỡ bài.
+
+1. Đọc lại db: `name` khớp tên, chỉ lấy bài "posted" có `url` thuộc đúng các bài viết (`art`), đúng nhóm kênh chính hoặc phụ trong lệnh.
+2. LUÔN liệt kê từng bài (kênh, title, link) trong chat, nói rõ kênh nào không lấy lại được, hỏi một câu và chờ chủ app đồng ý trong chat. Bấm nút trong app chưa phải là đồng ý xóa.
+3. Lấy KHÓA XẾP HÀNG, dùng đúng `chrome` và đúng tài khoản. Trước khi bấm xóa phải thấy đúng title hoặc đúng mã bài. Kênh có thùng rác, lưu trữ hoặc trả về nháp thì dùng cách đó thay vì xóa hẳn.
+4. Đã kiểm chứng 2026-12-28. Lấy lại được: Threads có Lưu trữ; Ofuse mở /my/posts/<mã> bấm 下書きに戻す (về nháp); Blogger có thùng rác trong danh sách bài. Xóa hẳn: Pinterest vào Chỉnh sửa Ghim rồi Xóa; Tooter xóa từ trang hồ sơ (menu bật lên trên, dễ bị che); Firstory ở Episodes, menu ba chấm; Ameba ở srventrylist.do, đối chiếu data-entry-id; YouTube ở trang Chi tiết video.
+5. Gỡ xong mở lại link hoặc hồ sơ để chắc bài đã mất. Bài nào gỡ được thì sao lưu nội dung vào `rieng/` rồi mới xóa tài liệu trong `posts` (kèm ifVersion). Bài nào không gỡ được thì giữ nguyên trong app và báo lý do.
 
 ### ĐỔI API KEY SINBYTE
 
@@ -316,6 +327,8 @@ Vào trang tạo bài từ chính trang kênh theo `url`. Nền tảng không c�
   - Form đăng gửi qua cửa sổ mới nên có thể bị chặn. Chỉ khi `dong_y.ameba_sua_form` là true thì trước khi bấm đăng chạy javascript_tool: `(()=>{const f=document.forms['srvEntryInputForm'],fix=()=>{CKEDITOR.instances.amebloeditor.updateElement();f.target='_self'};f.addEventListener('submit',fix);f.submit=function(){fix();HTMLFormElement.prototype.submit.call(f)};return 'ok'})()`. Không có đồng ý đó mà bị chặn thì bỏ qua và báo lại.
   - Cuộn xuống cuối trang, chụp màn hình và bấm nút theo tọa độ trong cùng một browser_batch (trang hay tự cuộn về đầu): bấm 投稿する, hiện bảng ảnh bìa thì bấm カバーなしで投稿する. Thành công thì tab chuyển sang srventryinsertend.do và có link https://ameblo.jp/<tài khoản>/entry-....html. Không thấy thì xem https://blog.ameba.jp/ucs/entry/srventrylist.do: có bài thì lấy link, chưa có thì làm bước e.
 - **Pinterest:** https://www.pinterest.com/pin-creation-tool/. Tải anh-pinterest.png thay cho anh.jpg. Tiêu đề = title, mô tả = thân bài, ô liên kết = link duy nhất có trong bài. Chọn bảng trùng `name` của dự án; chưa có thì bỏ qua và nhờ chủ app tạo bảng.
+- **Tooter:** tối đa đúng 3000 ký tự cả bài, dài hơn thì nút Publish bị khóa. Bài 3 link vì vậy viết khoảng 600 chữ (tối thiểu 500), không áp mức 250 chữ mỗi link, vẫn đủ link rải đều. Bài đã duyệt mà quá 3000 ký tự thì không cắt, chuyển "review" và báo chủ app.
+- **Blogger:** để Blogger tự lấy URL từ title, không chọn Liên kết cố định tùy chỉnh: Blogger không lưu, URL thành blog-post (kiểm chứng 2026-12-28).
 - **Blogger, Ofuse:** soạn bài mới trong đúng blog, trang của tài khoản đó. Chrome có nhiều tài khoản Google thì phải nhìn đúng tên.
 - **Firstory:** Studio của đúng podcast, trang tải tập mới có 5 bước.
   1. Tab Audio, mục "Generate AI Content Extracts" chọn No, tải audio.mp3 vào ô type="file" ĐẦU TIÊN (ô thứ hai là Audio Block, không dùng), chờ tải xong.
@@ -356,4 +369,4 @@ Khi đăng qua phiên trực mà tìm ra cách làm tốt hơn (nút đổi ch�
 
 ## CẤM
 
-Đăng bài chưa duyệt; sửa nội dung bài; nhập mật khẩu hay mã xác minh; giải CAPTCHA; đăng ký hay đổi cài đặt tài khoản; tạo bảng Pinterest hay podcast mới; đồng ý điều khoản mới; mua gói trả phí; xóa bài; tự cài phần mềm; ghi vào Google Sheet; tìm cách vượt chặn của trang hay của ứng dụng; dùng ảnh, logo, tài khoản của dự án này cho dự án khác. Gặp các việc này thì bỏ qua kênh đó và báo lại. Nền tảng cảnh báo spam hoặc khóa tài khoản thì dừng đăng ở kênh đó ngay.
+Đăng bài chưa duyệt; sửa nội dung bài; nhập mật khẩu hay mã xác minh; giải CAPTCHA; đăng ký hay đổi cài đặt tài khoản; tạo bảng Pinterest hay podcast mới; đồng ý điều khoản mới; mua gói trả phí; xóa bài (trừ mục GỠ BÀI ĐÃ ĐĂNG, sau khi chủ app đồng ý trong chat); tự cài phần mềm; ghi vào Google Sheet; tìm cách vượt chặn của trang hay của ứng dụng; dùng ảnh, logo, tài khoản của dự án này cho dự án khác. Gặp các việc này thì bỏ qua kênh đó và báo lại. Nền tảng cảnh báo spam hoặc khóa tài khoản thì dừng đăng ở kênh đó ngay.
