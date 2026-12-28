@@ -295,7 +295,7 @@ dialog{zoom:.92;max-height:calc(100dvh/.92)}#dq,#ed{height:calc(100dvh/.92)}#dq{
 .wm thead th{padding:9px 5px!important;vertical-align:middle!important}.wm thead .rn{gap:6px;font-size:13px}.wm thead .rn .lg{width:24px;height:24px}.wm thead th:first-child{padding-left:12px!important}.wm thead .rn small{margin:0}
 .wm tbody th[scope=row]{padding:7px 12px!important}.wm tbody .an{font:700 14px/1.35 Nunito,sans-serif;-webkit-line-clamp:2}.wm tbody .hl{display:block;border-radius:6px;padding:0}.wm tbody .hl:hover{text-decoration:none}.wm tbody .hl:hover :is(.an,.ul>span){text-decoration:underline;text-underline-offset:3px}
 .wm tbody .ul{display:flex;gap:5px;align-items:center;font-weight:400;font-size:12.500px;color:var(--mute);white-space:nowrap;margin:1px 0 3px}.wm tbody .ul svg{width:13px;height:13px}.wm tbody .ul>span{overflow:hidden;text-overflow:ellipsis}
-.mx.wm td .ci{top:auto;bottom:calc(50% - 25px);right:5px;width:26px;height:24px}
+
 .wm .pr{display:flex;gap:8px;align-items:center}.wm .pr .pb{flex:1;height:5px}.wm .pr .pb i{background:#46bd86}.wm .pr small{font-weight:400;font-size:12.500px;color:var(--mute);white-space:nowrap}
 /* chọn bài để xóa, đặt một ngày cho mọi kênh của bài */
 .wm .wh{display:flex;gap:10px;align-items:flex-start}.wm .wh>:last-child{flex:1;min-width:0}.wm input[type=checkbox]{width:18px;height:18px;min-height:0;margin:1px 0 0;flex:none;cursor:pointer}.wm thead .wh{align-items:center;font-size:14px}.wm thead .wh input{margin:0}
@@ -517,7 +517,7 @@ const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return F(d)};
 /* Không xếp bài vào thứ bảy, chủ nhật và Tết dương lịch 1/1. wd: rơi vào ngày nghỉ thì sang ngày làm việc kế tiếp. addW: cộng trừ n ngày làm việc */
 const WE=s=>[0,6].includes(D(s).getDay())||String(s).slice(5)==='01-01',wd=s=>{while(WE(s))s=add(s,1);return s},addW=(s,n)=>{for(const k=n<0?-1:1;n;n-=k)do s=add(s,k);while(WE(s));return s};
 const mon=s=>add(s,-((D(s).getDay()+6)%7)),dm=s=>D(s).getDate()+'/'+(D(s).getMonth()+1),today=()=>F(new Date());
-const CF={url:'',dir:''},VER='2026.12.28-5';
+const CF={url:'',dir:''},VER='2026.12.28-6';
 let db=null,posts=[],chs=[],gotP=false,gotC=false,week=null,cur=null,prj=[],gotJ=false,pid='',uns=[],undo=null,tt=0,pend=null;
 const fl={q:'',s:'',c:'',k:''};
 const pj=()=>prj.find(x=>x.id===pid),P=p=>(pj()?.root?'':'projects/'+pid+'/')+p,LK=c=>pj()?.links?.[c]||{};
@@ -1257,7 +1257,7 @@ async function parse(id,p,title,pairs,cM,cL,cN,q,F1,H,lr){
  if(!ps.length)oops('Ma trận có tiêu đề nhưng chưa có mã nào (H, S1, S2…) để tạo bài.');
  /* Khu share bài website: mỗi cột một bài, hàng anchor text rồi hàng link, bên dưới là các kênh */
  const subs=[],sc=new Set,warn=rZ>998?['Sheet có dữ liệu từ dòng 1000 trở xuống, app chỉ đọc tới dòng 999']:[],shareRows=[],U1=(...a)=>a.find(x=>/^https?:\/\/\S+$/.test(x||''))||'',V=v=>{const x=String(v?.formattedValue||'').trim();return /^(anchor\s*text|link share|link bài viết|-)$/i.test(x.normalize('NFC'))?'':x};
- const table=(ar,rs,sub)=>{for(let c=c0;c<=W1;c++){const av=G[ar+','+c],lv=G[(ar+1)+','+c],anchor=V(av),lk=U1(lv?.hyperlink,V(lv),av?.hyperlink);if(!anchor&&!lk&&!V(lv))continue;
+ const tb=[null,null],table=(ar,rs,sub)=>{if(rs.length)tb[+sub]={i:+sub,id:p.sheetId||0,ar,rs:rs.map(([r,ch])=>[r,ch]),nC:p.gridProperties.columnCount,rows:[],free:[]};const T=tb[+sub];for(let c=c0;T&&c<=W1;c++){const a=G[ar+','+c],l=G[(ar+1)+','+c],k=V(a),u=U1(l?.hyperlink,V(l),a?.hyperlink)||V(l),x=Object.fromEntries(rs.map(([r,ch])=>{const v=G[r+','+c];return[ch,U1(v?.hyperlink,v?.formattedValue)||String(v?.formattedValue||'').trim()]}));if(k||u)T.rows.push({r:c,l:u,k:keysOf(k),k0:k,u:x});else if(!Object.values(x).some(Boolean)){T.free.push(c);T.ph??=[a,l].map(v=>String(v?.formattedValue||''))}}for(let c=c0;c<=W1;c++){const av=G[ar+','+c],lv=G[(ar+1)+','+c],anchor=V(av),lk=U1(lv?.hyperlink,V(lv),av?.hyperlink);if(!anchor&&!lk&&!V(lv))continue;
   if(!anchor||!lk){warn.push(`Cột ${col(c)}: ${anchor?'thiếu link bài viết hoặc link sai':'thiếu anchor text'} (ô ${col(c)}${ar+(anchor?2:1)})`);continue}
   rs.forEach(([r,ch,style],i)=>{const v=G[r+','+c]||{},u=[v.hyperlink,v.formattedValue].find(x=>/^https:\/\/\S+$/.test(x||''))||'';ps.push({id:col(c)+(r+1),ch,codes:[],span:1,style,url:u,row:(sub?1e7:1000)+c*60+i,kind:'share',link:lk,anchor,topic:anchor,art:col(c),sub})})}};
  let mk=-1;for(let r=3;r<E;r++)if(low(gL[r+','+cL]?.formattedValue)==='share social'){mk=r;break}
@@ -1275,7 +1275,7 @@ async function parse(id,p,title,pairs,cM,cL,cN,q,F1,H,lr){
    for(let r=3;r<E;){const lc=x.two?x.c+1:x.c,span=mg[r+','+lc]||1,codes=[];for(let j=r;j<r+span;j++)(x.lk?lk1(r,x.c)&&rows[j+1]?[rows[j+1]]:[]:cx(j,x.c)).forEach(t=>{if(!links[t])return warn.push(`Ô ${col(x.c)}${j+1}: không có mã ${t}`);if(t!==k.id&&!codes.includes(t)){codes.push(t);sc.add(t);if(!links[t].url)lost.add(t)}});
     if(codes.length){const v=x.two||x.lk?G[r+','+lc]||{}:{},u=[v.hyperlink,v.formattedValue].find(y=>/^https:\/\/\S+$/.test(y||''))||'';ps.push({id:col(lc)+(r+1),ch:k.id,codes,span,style:k.style,url:u,row:r,sm:true,keep:!sty,nl:!x.two&&!x.lk});k.max=Math.max(k.max,codes.length)}r+=span}})}
  const need=new Set([...sc,...chans.map(c=>c.id),...subs.map(c=>c.id),...Object.values(rows),'H']),L={};for(const k in links)if(need.has(k))L[k]=links[k];
- return{sheetId:id,gid:p.sheetId||0,tab:p.title,title,links:L,rows:Object.entries(rows).map(([n,c])=>({n:+n,c})),chans,posts:ps,lost:[...lost],at,cL,cN,subs,warn,shareRows,all:[...chans,...subs],tabs:p.all}}
+ return{sheetId:id,gid:p.sheetId||0,tab:p.title,title,links:L,rows:Object.entries(rows).map(([n,c])=>({n:+n,c})),chans,posts:ps,lost:[...lost],at,cL,cN,subs,warn,shareRows,tb,all:[...chans,...subs],tabs:p.all}}
 const pick=(t,p,n,o)=>!t.length?'':p.codes[0]==='H'||t.length<2?t[0]:t[1+(n+o*5)%(t.length-1)];
 /* 102 chủ đề: dòng đầu cho bài trang chủ, 101 dòng còn lại trộn ngẫu nhiên mỗi lần gọi rồi xoay vòng theo pick(). Thêm bớt thì giữ số dòng còn lại không chia hết cho 5 để các kênh không trùng nhau. */
 const BRAND=n=>`Giới thiệu @
@@ -1577,7 +1577,7 @@ function pair(S,A){const m=new Map,used=new Set,at={},by={},hit=(p,o)=>{if(o){m.
  S.forEach(p=>hit(p,(at[p.id]||[]).find(o=>!used.has(o.id)&&idK(o)===idK(p))));
  A.filter(o=>!used.has(o.id)).sort((a,b)=>rowN(a)-rowN(b)).forEach(o=>(by[idK(o)]??=[]).push(o));left().forEach(p=>hit(p,(by[idK(p)]||[]).shift()));
  left().forEach(p=>hit(p,(at[p.id]||[]).find(o=>!used.has(o.id)&&web(o)===!!p.kind&&(o.ch===p.ch||o.status!=='posted'&&!o.content))));return{m,used}}
-function diff(s){
+function diff(s){const mn=wMan(s);s={...s,posts:s.posts.filter(p=>p.kind!=='share'||!mn.has(p.art+'|'+!!p.sub))};
  const J=pj(),{m:pm,used}=pair(s.posts,posts.filter(p=>!p.own)),ids=new Set(posts.map(p=>p.id)),A=[],W=[],
  /* mã bài mới là mã ô; ô đó đang là mã của một bài khác thì lấy số dòng khác, ô thật ghi ở cell */
  nid=p=>{let i=p.id;if(ids.has(i)){const[,c,r]=/^([A-Z]+)(\d+)$/.exec(i);for(const k of [c,'ZZ','ZY']){let n=+r+200;while(n<1000&&ids.has(k+n))n++;if(n<1000){i=k+n;break}}}ids.add(i);return i},q=r=>"'"+s.tab.replace(/'/g,"''")+"'!"+r,cell=(r,v,w)=>W.push({r,v,w});
@@ -1608,7 +1608,7 @@ function showY(){const y=Y;$('yZ').hidden=!y.wn;$('yZt').textContent=`${y.wn} b�
 /* yN: mã lượt đọc sheet. Đang đọc thì vẫn đóng hộp được, đóng là bỏ lượt đọc đó */
 let yN=0;const yl=b=>{['yR','yG','yW','yCg'].forEach(i=>$(i).disabled=b);if(!b)wOk()},lock=b=>{busy=b;yl(b)};$('sy').addEventListener('close',()=>{yN++;if(!busy)yl(false)});
 async function sync(){if(busy||!pj())return;const n=++yN,id=pid;Y=Yw=null;$('yZ').hidden=$('yA').hidden=$('yB').hidden=$('yC').hidden=true;$('yM').textContent='Đang so app với sheet';if(!$('sy').open)$('sy').showModal();yl(true);
- const[a,b]=await Promise.allSettled([readSheet(link(pj())),readW()]);if(n!==yN||pid!==id)return;
+ const[a]=await Promise.allSettled([readSheet(link(pj()))]),b={value:a.value?.tb};if(n!==yN||pid!==id)return;
  if(b.value)Yw=wDiff(b.value);try{if(a.reason)throw a.reason;Y=diff(a.value);showY();seenS[pid]={at:new Date(),did:'',rev:Y.A.length+(Yw?.rev||0),push:Y.W.length+(Yw?.push||0)};scanUI()}catch(e){$('yM').textContent=say(e)}yl(false);showW(b.reason)}
 /* so hai lần đọc: có gì khác thì phải cho xem lại trước khi áp dụng */
 const yKey=y=>JSON.stringify([y.A,y.ed,y.nw.map(p=>[p.id,p.cell,p.ch,p.codes,p.link]),y.gone.map(p=>p.id),y.gt.map(p=>p.id),y.cu,y.gc.map(c=>c.id)]);
@@ -1626,71 +1626,57 @@ $('yW').onclick=async()=>{if(busy||!Y)return;const k0=++yN,id0=pid,y0=Y;yl(true)
  try{const s1=await readSheet(link(pj()));if(k0!==yN||pid!==id0)return;const f=diff(s1);if(key(f)!==key(y0)){Y=f;showY();$('yM').textContent='Sheet vừa thay đổi. Xem lại danh sách rồi bấm ghi lần nữa.';return yl(false)}if(busy){$('yM').textContent=BZ+'.';return yl(false)}lock(true);
   for(const x of f.W){$('yM').textContent=`Đang ghi ${n+1}/${f.W.length}`;await gs({spreadsheetId:pj().sheetId,range:x.q,values:[[x.v]]},'update_values');n++}
   lock(false);await sync();$('yM').textContent=`Đã ghi ${n} ô lên sheet. `+$('yM').textContent}catch(e){$('yM').textContent=(n?`Mới ghi được ${n} ô. `:'')+(e?.code==='tool_error'?'Google không cho ghi. Kiểm tra quyền chỉnh sửa sheet.':say(e));if(k0===yN)lock(false)}};
-/* BÀI WEBSITE TRÊN SHEET: hai tab riêng, một cho kênh chính, một cho kênh phụ, mỗi dòng một bài viết. Dự án nhớ ở .ws = {sid: mã sheet, t: [mã tab chính, mã tab phụ], b: ["web-1:dấu"]}, dấu là nội dung dòng lúc hai bên khớp nhau lần gần nhất: bên nào khác dấu là bên đó vừa sửa, cả hai cùng khác thì hỏi. Tab ma trận và các tab khác không bị đụng tới */
-const WT=['Bài website','Bài website phụ'],WHd=['Mã (app tự điền)','Link bài viết','Key, mỗi dòng một key, dòng đầu là key chính','Ngày đăng','Đã đăng'];let Yw=null;
-const wS=()=>{const w=pj()?.ws;return w?.sid===pj()?.sheetId?w:null},wC=i=>chs.filter(c=>!!c.sub===!!i&&(!i||url(c.id))),wD=d=>d?d.split('-').reverse().join('/'):'';
-const wR=s=>{const m=/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/.exec(s),n=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s),x=m?[m[3],m[2],m[1]]:n?n.slice(1):null;if(!s)return'';if(!x)return null;const f=x.map((v,i)=>i?v.padStart(2,'0'):v).join('-');return F(D(f))===f?f:null};
-const wH=(l,k,d)=>{let a=0xdeadbeef,b=0x41c6ce57;for(const c of [unU(l),...k,d||''].join('\n')){const x=c.codePointAt(0);a=Math.imul(a^x,2654435761);b=Math.imul(b^x,1597334677)}return(a>>>0).toString(36)+(b>>>0).toString(36)},wA=r=>wH(r.l,keysOf(r.k),r.d);
-async function readW(T){const id=pj().sheetId,w=wS();if(!id)return[null,null];
- if(!T)T=(await gs({spreadsheetId:id,fields:['sheets.properties.title','sheets.properties.sheetId','sheets.properties.gridProperties']})).sheets.map(s=>s.properties).filter(p=>p.gridProperties);
- return Promise.all([0,1].map(async i=>{const p=T.find(p=>w?.t?.[i]&&p.sheetId===w.t[i])||T.find(p=>low(p.title)===low(WT[i]));if(!p)return null;
-  const nC=p.gridProperties.columnCount,nR=p.gridProperties.rowCount,x=await gs({spreadsheetId:id,ranges:["'"+p.title.replace(/'/g,"''")+"'!A1:"+col(nC-1)+Math.min(nR,2000)],fields:['sheets.data.startColumn','sheets.data.startRow','sheets.data.rowData.values.formattedValue','sheets.data.rowData.values.hyperlink']}),
-  R=(x.sheets[0].data?.[0]?.rowData||[]).map(r=>r.values||[]),V=(r,c)=>c<0?'':String(R[r]?.[c]?.formattedValue||'').trim(),t={i,id:p.sheetId||0,title:p.title,nC,nR,rows:[],ch:{},hd:[],bad:false,end:0};
-  t.h=R.findIndex((r,j)=>j<5&&r.some(v=>/^link bài viết/.test(low(v.formattedValue))));if(t.h<0){t.bad=R.some(r=>r.some(v=>v.formattedValue));t.h=0;t.none=!t.bad;t.end=1;return t}
-  t.hd=R[t.h].map(v=>String(v.formattedValue||'').trim());const f=re=>t.hd.findIndex(v=>re.test(low(v)));t.c=[f(/^mã/),f(/^link bài viết/),f(/^key/),f(/^ngày đăng/),f(/^đã đăng/)];if(t.c.slice(0,4).some(c=>c<0)){t.bad=true;return t}
-  t.hd.forEach((v,c)=>{const m=/\(([A-Z]+\d+)\)$/.exec(v);if(m&&!(m[1]in t.ch))t.ch[m[1]]=c});
-  for(let r=t.h+1;r<R.length;r++){if(R[r].some(v=>v.formattedValue))t.end=r+1;const[a,b,k,d]=t.c.map(c=>V(r,c)),l=fixU(b)?b:R[r]?.[t.c[1]]?.hyperlink||b;if(l||k||d)t.rows.push({r,id:low(a),l,k:keysOf(k),d:wR(d),n:V(r,t.c[4]),u:Object.fromEntries(Object.entries(t.ch).map(([c,j])=>[c,V(r,j)]))})}
-  t.end=Math.max(t.end,t.h+1);return t}))}
+/* BÀI WEBSITE TRÊN SHEET: ghi vào bảng Share social và bảng Social phụ có sẵn, mỗi bài một cột: hàng key, hàng link, dưới là link đã đăng của từng kênh. Dự án nhớ ở .ws = {sid: mã sheet, v: 2, m: ["web-1:dấu:cột"] của bảng chính, s: của bảng phụ}, dấu là nội dung cột lúc hai bên khớp nhau lần gần nhất: bên nào khác dấu là bên đó vừa sửa, cả hai cùng khác thì hỏi. Cột nhập thẳng trên sheet với một key vẫn lấy về như cũ, app không đụng tới */
+const WT=['Share social','Social phụ'];let Yw=null;
+const wS=()=>{const w=pj()?.ws;return w?.sid===pj()?.sheetId&&w.v===2?w:null},wB=i=>new Map((wS()?.[i?'s':'m']||[]).map(x=>x.split(':')).map(([a,b,c])=>[a,{h:b,c:+c}])),wC=i=>chs.filter(c=>!!c.sub===!!i&&(!i||url(c.id))),wD=d=>d?d.split('-').reverse().join('/'):'';
+const wH=(l,k,d)=>{let a=0xdeadbeef,b=0x41c6ce57;for(const c of [unU(l),...k,d||''].join('\n')){const x=c.codePointAt(0);a=Math.imul(a^x,2654435761);b=Math.imul(b^x,1597334677)}return(a>>>0).toString(36)+(b>>>0).toString(36)},wA=r=>wH(r.l,keysOf(r.k));
+const readW=async()=>(await readSheet(link(pj()))).tb;
+/* ghép cột với bài trong app. s.a: bài của app, s.dead: bài đã xóa trong app, s.nw: cột mới có nhiều key. Cột khác là bài lấy từ sheet kiểu cũ */
+function wMatch(t,i,L,B){const used=new Set,lg=s=>posts.some(p=>web(p)&&!p.own&&!!p.sub===!!i&&/^[A-Z]+$/.test(p.art)&&unU(p.link||'')===unU(fixU(s.l)||s.l)),R=t.rows.filter(s=>{s.a=null;s.dead=s.keep='';s.nw=false;return !lg(s)}),hit=(s,r)=>{if(r){s.a=r;used.add(r)}};
+ R.forEach(s=>hit(s,fixU(s.l)&&L.find(r=>!used.has(r)&&unU(r.l)===unU(fixU(s.l)))));
+ L.forEach(r=>{const b=B.get(r.id),s=b&&!used.has(r)&&R.find(s=>!s.a&&s.r===b.c),K=keysOf(r.k).map(low);if(s&&s.k.some(k=>K.includes(low(k))))hit(s,r)});
+ R.forEach(s=>{if(s.a)return;/* đã xóa khỏi danh sách nhưng còn bài đã đăng: giữ nguyên cột, gỡ hết bài mới xóa cột */const kp=posts.find(p=>web(p)&&!p.own&&artN(p.art)&&!!p.sub===!!i&&unU(p.link||'')===unU(fixU(s.l)||s.l));if(kp){s.keep=kp.art;return}const h=wH(fixU(s.l)||s.l,s.k);for(const[id,b]of B)if(b.h===h&&!L.some(r=>r.id===id))s.dead=id;if(!s.dead&&s.k.length>1&&s.l&&!(pj()?.wx||[]).includes(wH(s.l,[low(s.k0)],i?'s':'m')))s.nw=true});return used}
+const wLL=()=>[wlF(false),wlF(true)].map(L=>L.filter(r=>r.id&&r.l));
+function wMan(s){const o=new Set,k0=[WL,swM];try{const LL=wLL();(s.tb||[]).forEach((t,i)=>{if(!t)return;wMatch(t,i,LL[i],wB(i));t.rows.forEach(x=>{if(x.a||x.dead||x.nw||x.keep)o.add(col(x.r)+'|'+!!i)})})}finally{[WL,swM]=k0}return o}
 /* last = true: đã lấy hết từ sheet về, phần còn khác là để ghi lên sheet */
 /* chỉ tính, không đụng danh sách của hộp nhập bài đang mở */
 function wDiff(W,last){const k0=[WL,swM];try{return wDiff0(W,last)}finally{[WL,swM]=k0}}
-function wDiff0(W,last){const B=new Map((wS()?.b||[]).map(x=>x.split(':'))),LL=[wlF(false),wlF(true)].map(L=>L.filter(r=>r.id&&r.l)),o={W,G:[],er:[],ask:[],rev:0,push:0,A:[],P:[]},nmL=l=>{const x=unU(l).split('/').pop()||l;try{return decodeURI(x)}catch(e){return x}};
- [0,1].forEach(i=>{const t=W[i],L=LL[i],C=wC(i),nT=t?.title||WT[i],own=new Set(LL[1-i].map(r=>r.id)),g={i,t,C,L,row:[],nw:[],pull:[],add:[],del:[],clr:[],pd:[]};if(!C.length&&!L.length)return;if(!L.length&&(!t||t.none)&&!t?.rows.length&&posts.some(p=>web(p)&&!p.own&&!!p.sub===!!i))return;o.G.push(g);
-  if(!t){if(L.length){g.nw=L.slice();o.P.push(`Tạo tab ${WT[i]}, ghi ${L.length} bài viết`)}return}
-  if(t.bad)return void o.er.push(`Tab ${nT} thiếu hàng tiêu đề (Mã, Link bài viết, Key, Ngày đăng). Sửa lại hoặc xóa tab này rồi đồng bộ, app tạo lại`);
-  const used=new Set,b0=t.rows.length?B:new Map,hit=(s,r)=>{if(r){s.a=r;used.add(r)}};const sl=(s,r)=>!!fixU(s.l)&&unU(r.l)===unU(fixU(s.l));t.rows.forEach(s=>{s.a=null});[(s,r)=>r.id===s.id&&sl(s,r),(s,r)=>r.id===s.id,sl].forEach(f=>t.rows.forEach(s=>{if(!s.a)hit(s,L.find(r=>!used.has(r)&&f(s,r)))}));
-  const lb=s=>`Tab ${nT}, dòng ${s.r+1}`,say1=(k,d)=>`${k.length} key${d?', ngày '+dm(d):''}`;
-  t.rows.forEach(s=>{s.at=lb(s);const r=s.a,hs=wH(fixU(s.l)||s.l,s.k,s.d);if(!last&&s.d===null)return void o.er.push(`${s.at}: ngày đăng cần ghi dạng ngày/tháng/năm`);
-   if(!r){if(s.id&&b0.has(s.id)&&!own.has(s.id)&&!L.some(x=>x.id===s.id)&&(last||b0.get(s.id)===hs))g.clr.push(s);else if(!last)g.add.push(s);return}
-   const ha=wA(r),b=b0.get(r.id);if(ha===hs){if(s.id!==r.id)g.row.push([s,r,1])}else if(last||b===hs)g.row.push([s,r]);else if(b===ha)g.pull.push([s,r]);else o.ask.push({g,s,r,t:`${nmL(r.l)}: app và sheet cùng đổi. App có ${say1(keysOf(r.k),r.d)}. Sheet có ${say1(s.k,s.d)}`,y:'Lấy theo sheet',n:'Lấy theo app'});
-   C.forEach(c=>{const j=t.ch[c.id],v=s.u[c.id]||'',w=wU(r,c.id);if(w){if(v!==w)g.pd.push([s,c.id,w])}else if(v&&r.arts.some(a=>wbH(a+'|'+c.id))&&!posts.some(p=>p.own&&p.ch===c.id&&!!p.sub===!!i&&r.arts.includes(p.art)))g.pd.push([s,c.id,'']);else if(!last&&/^https:\/\/\S+$/.test(v)){const p=posts.find(p=>p.own&&p.ch===c.id&&!!p.sub===!!i&&r.arts.includes(p.art)&&p.status!=='posted'&&!fr(p));if(p)(g.up??=[]).push([p,v])}});
-   s.nn=`${r.dn}/${r.n}`});
-  L.filter(r=>!used.has(r)).forEach(r=>{if(!last&&b0.has(r.id)){const m=posts.filter(p=>p.own&&!!p.sub===!!i&&r.arts.includes(p.art)&&p.status!=='posted'),w=m.filter(p=>p.content).length;o.ask.push({g,r,t:`${nmL(r.l)}: dòng này không còn trên tab ${nT}`,y:`Xóa trong app${m.length?`, mất ${m.length} bài chưa đăng${w?` (${w} bài đã viết)`:''}`:''}`,n:'Giữ lại, ghi lại lên sheet'})}else g.nw.push(r)});
-  const hn=C.filter(c=>t.hd[t.ch[c.id]]!==wN(c)).length,u=(n,m)=>{if(n)o.P.push(`Tab ${nT}: ${m}`)},v=(n,m)=>{if(n)o.A.push(`Tab ${nT}: ${m}`)};g.hn=hn;
-  u(g.nw.length,`thêm ${g.nw.length} bài viết`);u(g.row.filter(x=>!x[2]).length,`cập nhật ${g.row.filter(x=>!x[2]).length} bài viết`);u(g.row.filter(x=>x[2]).length,`điền mã cho ${g.row.filter(x=>x[2]).length} dòng`);u(g.clr.length,`xóa ${g.clr.length} dòng đã bỏ trong app`);const pu=g.pd.filter(x=>x[2]).length,px=g.pd.length-pu;u(pu,`ghi ${pu} link đã đăng`);u(px,`bỏ ${px} link bài đã xóa`);u(hn&&!t.none,`cập nhật tên ${hn} cột kênh`);
-  v(g.add.length,`${g.add.length} bài viết mới`);v(g.pull.length,`${g.pull.length} bài viết vừa sửa key, link hoặc ngày`);v(g.up?.length,`${g.up?.length} bài có link đã đăng, chuyển sang đã đăng`)});
+function wDiff0(W,last){const LL=wLL(),o={W,G:[],er:[],ask:[],rev:0,push:0,A:[],P:[],no:[]},nmL=l=>{const x=unU(l).split('/').pop()||l;try{return decodeURI(x)}catch(e){return x}};
+ [0,1].forEach(i=>{const t=W[i],L=LL[i],nT='Bảng '+WT[i];if(!t){if(L.length)o.no.push(WT[i]);return}const B=wB(i),C=wC(i).filter(c=>t.rs.some(x=>x[1]===c.id)),g={i,t,C,L,row:[],nw:[],pull:[],add:[],clr:[],pd:[]},used=wMatch(t,i,L,B);o.G.push(g);
+  const say1=k=>`${k.length} key`;
+  t.rows.forEach(s=>{s.at=`${nT}, cột ${col(s.r)}`;const r=s.a,hs=wH(fixU(s.l)||s.l,s.k);
+   if(!r){if(s.dead)g.clr.push(s);else if(s.nw&&!last)g.add.push(s);return}
+   const ha=wA(r),b=B.get(r.id)?.h;if(ha!==hs){if(last||b===hs)g.row.push([s,r]);else if(b===ha)g.pull.push([s,r]);else o.ask.push({g,s,r,t:`${nmL(r.l)}: app và sheet khác nhau. App có ${say1(keysOf(r.k))}. Sheet có ${say1(s.k)}`,y:'Lấy theo sheet',n:'Lấy theo app'})}
+   C.forEach(c=>{const v=s.u[c.id]||'',w=wU(r,c.id);if(w){if(v!==w)g.pd.push([s,c.id,w])}else if(v&&r.arts.some(a=>wbH(a+'|'+c.id))&&!posts.some(p=>p.own&&p.ch===c.id&&!!p.sub===!!i&&r.arts.includes(p.art)))g.pd.push([s,c.id,'']);else if(!last&&/^https:\/\/\S+$/.test(v)){const p=posts.find(p=>p.own&&p.ch===c.id&&!!p.sub===!!i&&r.arts.includes(p.art)&&p.status!=='posted'&&!fr(p));if(p&&!posts.some(q=>q.url===v))(g.up??=[]).push([p,v])}})});
+  L.filter(r=>!used.has(r)).forEach(r=>{if(!last&&B.has(r.id)){const m=posts.filter(p=>p.own&&!!p.sub===!!i&&r.arts.includes(p.art)&&p.status!=='posted'),w=m.filter(p=>p.content).length;o.ask.push({g,r,t:`${nmL(r.l)}: bài này không còn trong bảng ${WT[i]}`,y:`Xóa trong app${m.length?`, mất ${m.length} bài chưa đăng${w?` (${w} bài đã viết)`:''}`:''}`,n:'Giữ lại, ghi lại lên sheet'})}else g.nw.push(r)});
+  const u=(n,m)=>{if(n)o.P.push(`${nT}: ${m}`)},v=(n,m)=>{if(n)o.A.push(`${nT}: ${m}`)};
+  u(g.nw.length,`thêm ${g.nw.length} bài viết`);u(g.row.length,`cập nhật key và link của ${g.row.length} bài viết`);u(g.clr.length,`xóa ${g.clr.length} cột đã bỏ trong app`);const pu=g.pd.filter(x=>x[2]).length,px=g.pd.length-pu;u(pu,`ghi ${pu} link đã đăng`);u(px,`bỏ ${px} link bài đã xóa`);
+  v(g.add.length,`${g.add.length} bài viết mới`);v(g.pull.length,`${g.pull.length} bài viết vừa sửa key hoặc link`);v(g.up?.length,`${g.up?.length} bài có link đã đăng, chuyển sang đã đăng`)});
  if(!last){/* tính thử để báo lỗi và số bài trước khi bấm */const k=wPlans(o,()=>'');o.er.push(...k.er);o.A.push(...k.ms)}
  o.rev=o.A.length+o.ask.length+o.er.length;o.push=o.P.length;return o}
 const wN=c=>`${c.name} (${c.id})`,wU=(r,c)=>posts.filter(p=>p.own&&p.ch===c&&r.arts.includes(p.art)&&p.status==='posted'&&p.url).map(p=>p.url).join('\n');
 /* Dựng danh sách như khi sửa tay trong hộp nhập bài, rồi để swPlan tính: thêm, sửa, xóa bài đúng cùng một quy tắc */
-function wList(o,g,pickA){wlF(!!g.i);const put1=(r,s)=>{const w=WL.find(x=>x.id===r.id);if(w)Object.assign(w,{l:s.l,k:s.k.join('\n'),d:s.d||'',at:s.at})};let ch1=g.pull.length+g.add.length;g.pull.forEach(([s,r])=>put1(r,s));
- o.ask.filter(a=>a.g===g&&pickA(a)==='s').forEach(a=>{ch1++;if(a.s)put1(a.r,a.s);else{const w=WL.find(x=>x.id===a.r.id);if(w)w.del=true}});g.add.forEach(s=>WL.push({l:s.l,k:s.k.join('\n'),d:s.d||wd(add(today(),1)),at:s.at}));return ch1}
+function wList(o,g,pickA){wlF(!!g.i);const put1=(r,s)=>{const w=WL.find(x=>x.id===r.id);if(w)Object.assign(w,{l:s.l,k:s.k.join('\n'),at:s.at})};let ch1=g.pull.length+g.add.length;g.pull.forEach(([s,r])=>put1(r,s));
+ o.ask.filter(a=>a.g===g&&pickA(a)==='s').forEach(a=>{ch1++;if(a.s)put1(a.r,a.s);else{const w=WL.find(x=>x.id===a.r.id);if(w)w.del=true}});g.add.forEach(s=>WL.push({l:s.l,k:s.k.join('\n'),d:wd(add(today(),1)),at:s.at}));return ch1}
 function wPlans(o,pickA){const er=[],ms=[];o.G.forEach(g=>{if(!wList(o,g,pickA))return;const y=swPlan();er.push(...y.er);if(!y.er.length)ms.push(...[...y.hol,swSum(y).replace(/^Đã thêm/,'Sẽ thêm').replace(/^(Sửa|Xóa)/,x=>'Sẽ '+x.toLowerCase())].filter(Boolean).map(m=>m+(g.i?' ở social phụ':'')))});return{er,ms}}
-function showW(e){const o=Yw;const sh1=!!Y?.nw.some(p=>p.kind);$('yC').hidden=!pj()?.sheetId||(!e&&!o?.G.length)||(!!o&&!o.rev&&!o.push&&sh1);if($('yC').hidden){if(shown==='website')$('yA').scrollIntoView({block:'nearest'});return}const li=(a,h)=>a.map(x=>`<li><b>${h}</b> ${esc(x)}</li>`).join('');
+function showW(e){const o=Yw;const sh1=!!Y?.nw.some(p=>p.kind);$('yC').hidden=!pj()?.sheetId||(!e&&!o?.G.length&&!o?.no.length)||(!!o&&!o.rev&&!o.push&&sh1);if($('yC').hidden){if(shown==='website')$('yA').scrollIntoView({block:'nearest'});return}const li=(a,h)=>a.map(x=>`<li><b>${h}</b> ${esc(x)}</li>`).join('');
  $('yCl').innerHTML=o?li(o.A,'Sheet về app')+li(o.P,'App lên sheet')+li(o.er,'Cần sửa'):'';$('yCl').hidden=!$('yCl').innerHTML;
  $('yCa').innerHTML=o?o.ask.map((a,i)=>`<label for="yq${i}">${esc(a.t)}<select id="yq${i}" data-q="${i}"><option value="">Chọn bên giữ lại</option><option value="s">${esc(a.y)}</option><option value="a">${esc(a.n)}</option></select></label>`).join(''):'';
- const nt=o&&!o.W.some(Boolean),no=o&&!o.rev&&!o.push;$('yCm').textContent=e?say(e):o.er.length?'Sửa các chỗ dưới đây trên sheet rồi bấm Kiểm tra lại.':nt?`Chưa có tab riêng cho bài website. App sẽ tạo tab ${o.G.map(g=>WT[g.i]).join(' và ')} trên sheet này, các tab đang có giữ nguyên.`:no?'Bài website trong app và trên sheet đang khớp nhau.':'Bên nào vừa sửa thì lấy theo bên đó. Hai bên cùng sửa thì bạn chọn.';
- $('yCg').hidden=!!e||!!o.er.length||(no&&!nt);wOk();if(shown==='website')$(sh1?'yA':'yC').scrollIntoView({block:'nearest'})}
+ const no=o&&!o.rev&&!o.push;$('yCm').textContent=e?say(e):o.er.length?'Sửa các chỗ dưới đây trên sheet rồi bấm Kiểm tra lại.':o.no.length?`Không thấy bảng ${o.no.join(' và ')} trên sheet nên chưa ghi được bài của nhóm đó.`:no?'Bài website trong app và trên sheet đang khớp nhau.':'Bên nào vừa sửa thì lấy theo bên đó. Hai bên cùng sửa thì bạn chọn.';
+ $('yCg').hidden=!!e||!!o.er.length||no;wOk();if(shown==='website')$(sh1?'yA':'yC').scrollIntoView({block:'nearest'})}
 const wP=a=>$('yq'+Yw.ask.indexOf(a))?.value||'',wOk=()=>{$('yCg').disabled=busy||!Yw||Yw.ask.some(a=>!wP(a))};$('yCa').addEventListener('change',wOk);
 const wKey=o=>JSON.stringify([o.A,o.P,o.er,o.ask.map(a=>a.t),o.G.map(g=>[g.add,g.pull.map(x=>x[0]),g.up?.map(([p,u])=>[p.id,u])].map(x=>JSON.stringify(x,(k,v)=>k==='a'?undefined:v)))]);
 /* các lệnh ghi, gửi một lần: Google nhận hết hoặc không nhận gì */
-function wReq(o){const R=[],T=[],cell=v=>v===''?{}:{userEnteredValue:{stringValue:String(v)}};
- o.G.forEach(g=>{const{t,C,i}=g,fresh=!t||t.none;let id=t?.id,c=t?.c||[0,1,2,3,4],end=t?.end||1,nC=t?.nC||0,nR=t?.nR||0;const cc={...t?.ch},h=t?.h||0,at=(r,k,v)=>{const z=R[R.length-1]?.updateCells,q=z?.start;if(q?.sheetId===id&&q.rowIndex===r&&q.columnIndex+z.rows[0].values.length===k)z.rows[0].values.push(...v.map(cell));else R.push({updateCells:{start:{sheetId:id,rowIndex:r,columnIndex:k},rows:[{values:v.map(cell)}],fields:'userEnteredValue'}})};if(t?.bad)return;
-  let nx=fresh?5:Math.max(...t.c,...t.hd.map((v,j)=>v?j:0))+1;const hs=C.filter(x=>!(x.id in cc));hs.forEach(x=>cc[x.id]=nx++);
-  if(!t){do id=1e8+Math.floor(Math.random()*9e8);while(T.includes(id));nC=Math.max(nx+3,10);nR=Math.max(300,g.nw.length+50);R.push({addSheet:{properties:{sheetId:id,title:WT[i],gridProperties:{rowCount:nR,columnCount:nC}}}})}
-  T[i]=id;if(nx>nC)R.push({appendDimension:{sheetId:id,dimension:'COLUMNS',length:nx-nC}});if(end+g.nw.length>nR)R.push({appendDimension:{sheetId:id,dimension:'ROWS',length:end+g.nw.length-nR+50}});
-  if(fresh){const w=(a,b,n)=>R.push({updateDimensionProperties:{range:{sheetId:id,dimension:'COLUMNS',startIndex:a,endIndex:b},properties:{pixelSize:n},fields:'pixelSize'}}),al=(r,x,f)=>R.push({repeatCell:{range:{sheetId:id,...r},cell:{userEnteredFormat:x},fields:f}});
-   al({},{numberFormat:{type:'TEXT'},verticalAlignment:'TOP',wrapStrategy:'WRAP'},'userEnteredFormat.numberFormat,userEnteredFormat.verticalAlignment,userEnteredFormat.wrapStrategy');al({startRowIndex:0,endRowIndex:1},{textFormat:{bold:true},backgroundColorStyle:{rgbColor:{red:1,green:.88,blue:.24}}},'userEnteredFormat.textFormat,userEnteredFormat.backgroundColorStyle');
-   R.push({updateSheetProperties:{properties:{sheetId:id,gridProperties:{frozenRowCount:1,frozenColumnCount:2}},fields:'gridProperties.frozenRowCount,gridProperties.frozenColumnCount'}});w(0,1,90);w(1,2,280);w(2,3,260);w(3,4,110);w(4,5,80);if(nx>5)w(5,nx,190);at(0,0,WHd)}
-  C.forEach(x=>{if(!t||t.hd[cc[x.id]]!==wN(x))at(h,cc[x.id],[wN(x)])});
-  const row=(r,a)=>{[a.id,a.l,keysOf(a.k).join('\n'),wD(a.d)].forEach((v,j)=>at(r,c[j],[v]))},cnt=(r,a)=>{if(c[4]>=0)at(r,c[4],[`${a.dn}/${a.n}`])};
-  g.row.forEach(([s,a])=>row(s.r,a));t?.rows.forEach(s=>{if(s.a&&s.nn!==s.n)cnt(s.r,s.a)});g.pd.forEach(([s,k,v])=>at(s.r,cc[k],[v]));
-  g.clr.forEach(s=>[...c.filter(k=>k>=0),...Object.values(cc)].forEach(k=>at(s.r,k,[''])));
-  g.nw.forEach(a=>{const r=end++;row(r,a);cnt(r,a);C.forEach(x=>{const v=wU(a,x.id);if(v)at(r,cc[x.id],[v])})})});
- return{R,T:[T[0]||0,T[1]||0]}}
+function wReq(o){const R=[],pos=[new Map,new Map];
+ o.G.forEach(g=>{const{t,C,i}=g,P=pos[i],rw=new Map(t.rs.map(([r,c])=>[c,r])),put1=(r,c,v)=>R.push({updateCells:{start:{sheetId:t.id,rowIndex:r,columnIndex:c},rows:[{values:[v===''?{}:{userEnteredValue:{stringValue:String(v)}}]}],fields:'userEnteredValue'}}),hd=(c,a)=>{put1(t.ar,c,keysOf(a.k).join(', '));put1(t.ar+1,c,a.l)};
+  t.rows.forEach(s=>{if(s.a)P.set(s.a.id,s.r)});g.row.forEach(([s,a])=>hd(s.r,a));g.pd.forEach(([s,k,v])=>put1(rw.get(k),s.r,v));
+  g.clr.forEach(s=>{(t.ph||['','']).forEach((v,j)=>put1(t.ar+j,s.r,v));t.rs.forEach(([r])=>put1(r,s.r,''))});
+  const F1=t.free.slice(),need=g.nw.length-F1.length;if(need>0){const n0=t.nC;R.push({appendDimension:{sheetId:t.id,dimension:'COLUMNS',length:need}});o.G.forEach(x=>{x.t.nC+=need});for(let k=0;k<need;k++)F1.push(n0+k)}
+  g.nw.forEach(a=>{const c=F1.shift();P.set(a.id,c);hd(c,a);C.forEach(x=>{const v=wU(a,x.id);if(v)put1(rw.get(x.id),c,v)})})});
+ return{R,pos}}
 /* o: kết quả wDiff(W,true). Ghi xong mới nhớ dấu */
-async function wPush(o){const J=pj(),{R,T}=wReq(o);if(R.length)await gs({spreadsheetId:J.sheetId,requests:R},'update_spreadsheet');
- const ws={sid:J.sheetId,t:T,b:o.G.filter(g=>!g.t?.bad&&T[g.i]).flatMap(g=>g.L.map(r=>r.id+':'+wA(r)))};if(JSON.stringify(ws)!==JSON.stringify(J.ws)){await put(()=>db.doc('projects/'+J.id).update({ws}));Object.assign(prj.find(x=>x.id===J.id)||{},{ws})}return R.length}
+async function wPush(o){const J=pj(),{R,pos}=wReq(o);if(R.length)await gs({spreadsheetId:J.sheetId,requests:R},'update_spreadsheet');
+ const w0=wS(),ws={sid:J.sheetId,v:2,m:w0?.m||[],s:w0?.s||[]};o.G.forEach(g=>{const k=g.i?'s':'m',kp=new Set(g.t.rows.map(s=>s.keep).filter(Boolean));ws[k]=[...g.L.filter(r=>pos[g.i].has(r.id)).map(r=>r.id+':'+wA(r)+':'+pos[g.i].get(r.id)),...ws[k].filter(x=>{const id=x.split(':')[0];return kp.has(id)&&!g.L.some(r=>r.id===id)})]});if(JSON.stringify([ws.m,ws.s])!==JSON.stringify([w0?.m,w0?.s])){await put(()=>db.doc('projects/'+J.id).update({ws}));Object.assign(prj.find(x=>x.id===J.id)||{},{ws})}return R.length}
 $('yCg').onclick=async()=>{if(busy||!Yw||Yw.ask.some(a=>!wP(a)))return;const k0=++yN,id0=pid,y0=Yw,pk=new Map(y0.ask.map(a=>[a.t,wP(a)])),M=m=>$('yCm').textContent=m,off=()=>{yl(false);wOk()};yl(true);M('Đang kiểm tra lại lần cuối');let o,st='';
  try{const W=await readW();if(k0!==yN||pid!==id0)return;[posts,chs]=await pull();if(k0!==yN||pid!==id0)return;o=wDiff(W);if(wKey(o)!==wKey(y0)){Yw=o;showW();M('Sheet hoặc bài trong app vừa thay đổi. Xem lại rồi bấm lần nữa.');return off()}
   const pick=a=>pk.get(a.t),e=wPlans(o,pick).er;if(e.length){M(e.slice(0,5).join('. ')+'.');return off()}if(busy){M(BZ+'.');return off()}
@@ -1699,8 +1685,8 @@ $('yCg').onclick=async()=>{if(busy||!Yw||Yw.ask.some(a=>!wP(a)))return;const k0=
    if(wList(o,g,pick)){const y=swPlan();if(y.er.length)throw{say:y.er.join('. ')};await swSave(y,(n,t)=>M(`Đang cập nhật app ${n}/${t}`));rd.push(...y.kw)}}
   [posts,chs]=await pull();st='s';M('Đang ghi lên sheet');await wPush(wDiff(W,true));if(rd.length)swRead(rd,J);lock(false);demo=false;draw();$('sy').close();toast('Đã đồng bộ bài website hai chiều')}
  catch(e){M((st==='s'?'App đã lấy xong từ sheet nhưng chưa ghi được lên sheet. ':st?'Chưa cập nhật xong app, sheet chưa bị thay đổi. ':'')+(st==='s'&&e?.code==='tool_error'?'Google không cho ghi, kiểm tra quyền chỉnh sửa sheet.':say(e))+(st?' Bấm Kiểm tra lại để làm tiếp.':''));if(busy)lock(false);else yl(false);draw()}};
-/* Vừa lưu bài trong app: tab đã có và sheet không có gì mới thì ghi lên luôn, có gì cần chọn thì để thanh quét báo */
-async function wAuto(J){if(!wS()?.t?.some(Boolean)||busy)return;try{const W=await readW();if(pid!==J.id||busy||wS().t.some((x,i)=>x&&!W[i]))return;const[a,b]=await pull();if(pid!==J.id||busy)return;posts=a;chs=b;const o=wDiff(W);
+/* Vừa lưu bài trong app: sheet không có gì mới thì ghi lên luôn, có gì cần chọn thì để thanh quét báo */
+async function wAuto(J){if(!J.sheetId||busy)return;try{const W=await readW();if(pid!==J.id||busy)return;const[a,b]=await pull();if(pid!==J.id||busy)return;posts=a;chs=b;const o=wDiff(W);
   if(o.rev){seenS[pid]={...seenS[pid],at:new Date(),did:'',rev:o.rev,push:o.push};return scanUI()}if(!o.push)return;busy=true;try{await wPush(wDiff(W,true))}finally{busy=false}toast('Đã ghi bài website lên sheet')}catch(e){if(pid===J.id)toast('Đã lưu trong app, chưa ghi được lên sheet. Bấm Đồng bộ sheet để ghi lại')}}
 /* Tự quét: khi mở app và khi sang ngày mới. Chỉ áp dụng thay đổi an toàn, còn lại chờ người dùng xem */
 let scanning=false;const seenS={};
@@ -1723,7 +1709,7 @@ async function auto(force){const J=pj(),id=pid;if(!J||!gotP||!gotC||scanning||(!
   if(cn.length){const L={};cn.forEach(c=>{L[c.id]=s.links[c.id]});await put(()=>db.doc('projects/'+id).update({links:L}));J.links={...J.links,...L}}
   const dn=ed.filter(([,u])=>u.url).length+nw.filter(p=>p.url).length,ne=nw.filter(p=>!p.url).length,ch2=ed.filter(([,u])=>u.link).length,cc=cn.length+cu.length;
   r.did=[ne&&`Thêm ${ne} bài share`,dn&&`${dn} bài chuyển sang đã đăng`,ch2&&`${ch2} bài đổi link hoặc anchor`,cc&&`cập nhật ${cc} kênh phụ`].filter(Boolean).join(', ');if(r.did)r.did=r.did[0].toUpperCase()+r.did.slice(1)+'. ';
-  await load();const z=diff(s);r.rev=z.A.length;r.push=z.W.length;const w=await readW(s.tabs).catch(()=>null);if(w&&same()&&w.some(Boolean)){const x=wDiff(w);r.rev+=x.rev;/* chỉ app có cái mới, sheet không đổi: ghi lên luôn, không ghi được thì báo số ô còn thiếu */let done=false;if(x.push&&!x.rev)try{await wPush(wDiff(w,true));done=true;r.did+='Đã ghi bài website lên sheet. '}catch(e){}if(!done)r.push+=x.push}}
+  await load();const z=diff(s);r.rev=z.A.length;r.push=z.W.length;const w=s.tb;if(w&&same()&&w.some(Boolean)){const x=wDiff(w);r.rev+=x.rev;/* chỉ app có cái mới, sheet không đổi: ghi lên luôn, không ghi được thì báo số ô còn thiếu */let done=false;if(x.push&&!x.rev)try{await wPush(wDiff(w,true));done=true;r.did+='Đã ghi bài website lên sheet. '}catch(e){}if(!done)r.push+=x.push}}
  catch(e){r.err=say(e)}
  finally{if(lockd){busy=false;$('pj').disabled=false}scanning=false;if(same()){seenS[id]=r;draw();setTimeout(check0,500)}scanUI();if(!same())setTimeout(check0,500)}}
 /* quét một lần cho mỗi dự án khi mở, rồi quét lại khi sang ngày mới */

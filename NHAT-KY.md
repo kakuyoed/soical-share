@@ -1,6 +1,15 @@
-Bản mới nhất: 2026.12.28-5
+Bản mới nhất: 2026.12.28-6
 
 # Nhật ký thay đổi
+
+## 2026.12.28-6
+
+- Bài website ghi thẳng vào hai bảng có sẵn trên sheet: Share social cho kênh chính, Social phụ cho kênh phụ. Mỗi bài một cột: hàng Anchortext ghi các key cách nhau dấu phẩy, hàng Link share ghi link bài viết, dưới nữa là link đã đăng của từng kênh. Bài mới vào cột trống kế tiếp, hết cột thì app thêm cột ở cuối.
+- App không tạo và không đọc hai tab riêng Bài website, Bài website phụ nữa. Không thấy bảng nào thì app báo tên bảng còn thiếu.
+- Vẫn đồng bộ hai chiều: bên nào vừa sửa thì theo bên đó, hai bên cùng sửa thì hỏi. Xóa bài trong app thì cột đó trở về khung trống, còn bài đã đăng thì giữ nguyên cột tới khi gỡ hết.
+- Icon mở link ở bảng Bài website nằm góc trên, thùng rác ở góc dưới.
+
+Cần làm khi cập nhật: trước khi cập nhật, bấm Đồng bộ sheet một lần để lấy hết thay đổi từ hai tab cũ về app. Cập nhật xong thì mở app, kiểm tra bài đã vào đúng bảng. Hai tab cũ không còn dùng, app không tự xóa. Claude chỉ xóa hai tab này khi chủ app đồng ý.
 
 ## 2026.12.28-5
 
