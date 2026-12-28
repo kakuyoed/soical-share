@@ -1,6 +1,16 @@
-Bản mới nhất: 2026.12.28-6
+Bản mới nhất: 2026.12.28-7
 
 # Nhật ký thay đổi
+
+## 2026.12.28-7
+
+- Xóa được bài trong hai bảng ở tab Ma trận link, cả kênh chính và kênh phụ. Mỗi ô có icon thùng rác để xóa một bài.
+- Bấm vào logo đầu cột để chọn hết bài social chéo của kênh đó, logo nứt ra là đã chọn, bấm lần nữa để bỏ chọn. Chọn xong bấm nút Xóa ở góc phải. Không chọn kênh nào thì nút là Xóa tất cả.
+- Bài chưa đăng thì xóa luôn sau khi xác nhận. Bài đã đăng thì nhờ Claude gỡ, Claude đưa link và hỏi lại trong chat trước khi gỡ.
+- Sheet giữ nguyên, bài đã xóa không tự thêm lại. Muốn lấy lại thì vào Đồng bộ sheet, bấm Lấy lại các bài này. Bài Claude đã gỡ thì bấm ghi trong Đồng bộ sheet để bỏ link cũ trên sheet.
+- Icon mở link trong ma trận nằm góc trên, không đè lên chữ.
+
+Cần làm khi cập nhật: dán lại câu trực vào phiên trực của từng dự án, để Claude biết cách gỡ bài social chéo.
 
 ## 2026.12.28-6
 
