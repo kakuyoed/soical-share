@@ -136,9 +136,9 @@ Chủ app bấm Check Google trong tab Gửi index, tự chọn link rồi check
 1. db_get `projects/<id>` với as_file true: `name` phải khớp tên, `gq.id` khớp mã lượt, số link trong `gq.us` khớp lệnh. `gq.us` trống là chủ app đã hủy hoặc đã check xong: không làm. `gq.dang` mới hơn 45 phút là đang có phiên khác check: bỏ qua, trả lời một câu.
 2. Ghi `gq.dang` = giờ ISO hiện tại (update, kèm ifVersion), để lịch tra index không check trùng.
 3. db_list với as_file true, limit 1000: `projects`, và `posts`, `channels`, `idx` của dự án đó. Chạy `node cong-cu/kiem-index.mjs <id> <projects> <posts> <channels> <idx> 100 chi-bam`. Chỉ check các link lệnh in ra, theo đúng thứ tự.
-4. Check từng link theo BƯỚC 7 mục c, chờ 5 đến 8 giây giữa hai link. Cứ 20 link thì nghỉ khoảng 1 phút và ghi kết quả của 20 link đó vào `idx` theo BƯỚC 7 mục e, đồng thời bỏ các link đã check khỏi `gq.us` và làm mới `gq.dang`. Trước khi ghi đọc lại dự án: `gq.id` đã đổi hoặc `gq.us` trống là chủ app đã hủy, thì ghi kết quả đã có rồi dừng.
+4. Check từng link theo BƯỚC 7 mục c và KIỂM CHUẨN KHI TRA, chờ 7 đến 9 giây giữa hai link. Cứ 20 link thì nghỉ khoảng 1 phút và ghi kết quả của 20 link đó vào `idx` theo BƯỚC 7 mục e, đồng thời bỏ các link đã check khỏi `gq.us` và làm mới `gq.dang`. Trước khi ghi đọc lại dự án: `gq.id` đã đổi hoặc `gq.us` trống là chủ app đã hủy, thì ghi kết quả đã có rồi dừng.
 5. Google hiện CAPTCHA, trang /sorry/ hoặc báo lưu lượng bất thường: dừng ngay, không giải, không thử lại trong ngày. Ghi kết quả đã có, giữ các link chưa check trong `gq.us`, `gq.dang` = "", để lịch tra index của dự án làm tiếp ngày sau. Dự án chưa có `gil` thì đặt us = [] và báo chủ app bấm lại sau.
-6. Check hết thì ghi `gq` = {"id": "", "at": "", "dang": "", "us": []}. Không ghi `idxNext`, `idx` của posts, channels. Đóng tab đã mở. Trả lời lệnh một câu: check bao nhiêu link, bao nhiêu đã index, bao nhiêu chưa thấy, link nào không tải được.
+6. Check hết thì ghi `gq` = {"id": "", "at": "", "dang": "", "us": []}. Không ghi `idxNext`, `idx` của posts, channels. Đóng tab đã mở. Trả lời lệnh một câu: check bao nhiêu link, bao nhiêu đã index, bao nhiêu chưa thấy, link nào chưa kết luận được hoặc không tải được.
 
 ### GỠ BÀI ĐÃ ĐĂNG
 
@@ -355,7 +355,18 @@ a. Ghi `idxNext` = ngày mai trước khi tra. Dự án chỉ có `bam` (`tuan` 
 
 b. db_list với as_file true, limit 1000: `projects`, `projects/<id>/posts`, `projects/<id>/channels`, `projects/<id>/idx`. Chạy `node cong-cu/kiem-index.mjs <id> <projects> <posts> <channels> <idx>`. Lệnh in tối đa 20 link, đã lọc theo `gtr`; `con_lai` là số link còn phải tra. Chưa có bộ idx thì ghi "-" thay file đó. Không tra thêm link nào ngoài link lệnh in ra. Lượt chỉ do `gq` gọi thì chỉ tra các link trong `gq.us`.
 
-c. Mở MỘT tab mới trong trình duyệt tích hợp. Lần lượt mở `tim` của từng link, chờ 5 đến 8 giây giữa hai link, đọc các đường dẫn kết quả: document.querySelectorAll('#search a[href^=http] h3') rồi lấy closest('a').href. Có đường dẫn trùng `khop` (bỏ https, www, m, dấu / cuối, phần sau ? hoặc #) thì s = "yes"; với YouTube thì đường dẫn chứa mã `khop`. Không có thì s = "no". Trang không tải được thì bỏ qua link đó, không ghi.
+c. Mở MỘT tab mới trong trình duyệt tích hợp, không dùng tab chủ app đang thao tác hay tab của lịch tra khác. Mở google.com, rồi lần lượt gõ `site:<khop>` của từng link vào ô tìm kiếm (link video YouTube thì gõ phần q của `tim`), theo KIỂM CHUẨN KHI TRA bên dưới. Đọc kết quả: document.querySelectorAll('#rso h3') rồi lấy chữ của thẻ cite đi kèm (h.closest('a').querySelector('cite')), đổi " › " thành "/". Google giấu link thật sau /goto nên không đọc href được; đường dẫn hiện chữ bị rút gọn bằng "..." thì so phần còn lại. Trùng `khop` (bỏ https, www, m, dấu / cuối, phần sau ? hoặc #) thì s = "yes"; với YouTube thì đường dẫn chứa mã `khop`. Không có thì s = "no", nhưng chỉ ghi khi link mẫu trước và sau nhóm đều ra đúng; không thì không ghi gì. Trang không tải được thì bỏ qua link đó, không ghi.
+
+KIỂM CHUẨN KHI TRA (kiểm chứng 2026-12-28, áp dụng cả CHECK GOOGLE THEO LỆNH). Google hay âm thầm trả kết quả thiếu khi tìm tự động: báo "không tìm thấy" cả với trang đã index mà không hiện CAPTCHA. Vì vậy:
+
+- Gõ vào ô tìm kiếm rồi Enter (chọn hết chữ trong ô, gõ, chờ 7 đến 9 giây), không mở thẳng địa chỉ `tim`. Gõ vào ô vẫn có thể bị trả thiếu sau khoảng 15 đến 20 lần tìm.
+- Hiện ra là "yes", lúc nào cũng tin được.
+- "no" chỉ ghi khi link mẫu ra đúng cả ngay trước và ngay sau nhóm link đó, mỗi nhóm tối đa 5 link. Link mẫu là một link của chính dự án vừa thấy "yes" hôm nay. Chưa có thì thử vài link từng "yes" để tìm; không link nào ra thì cả lượt không ghi "no". Không dùng site:youtube.com/@YouTube làm mẫu, lệnh này không ra kết quả dù gõ tay.
+- Link mẫu không ra: dừng tra site:, không ghi "no" cho nhóm đó. Lượt theo lệnh, chủ app đang ngồi máy, thì thử DÁN THẲNG LINK cho các link còn lại. Lượt theo lịch thì dừng luôn, giữ link trong `gq.us` (nếu có), `gq.dang` = "", `idxNext` = ngày làm việc kế tiếp, nêu trong báo cáo.
+- Trước khi gõ tiếp, kiểm tra location.pathname có bắt đầu bằng /sorry không, để không gõ đè lên CAPTCHA chủ app đang giải.
+- Nhận kết quả site:: đường dẫn Google hiện có thể khác link gốc, ví dụ Postype ra "postype.com › activity". Lệnh có đủ đường dẫn của trang mà ra kết quả cùng tên miền, title hoặc mô tả đúng tên dự án thì tính "yes", không đòi trùng khít `khop`.
+- HoYoLAB: site: bỏ mất ?id nên ra trang người khác. Thêm tên tài khoản sau lệnh và chỉ nhận kết quả có tên dự án.
+- DÁN THẲNG LINK: mở https://www.google.com/search?hl=vi&q=<encodeURIComponent của link đầy đủ>, chờ rồi đọc kết quả như trên. Trùng đúng `khop` thì "yes"; link khác trong lượt tình cờ hiện ra ở trang này cũng tính "yes". Kết quả YouTube không hiện mã kênh thì không tính. Không hiện thì KHÔNG ghi "no", chỉ kể tên trong báo cáo. Tra hết bằng cách này thì coi như xong lượt: bỏ các link khỏi `gq.us`; lượt theo lịch ghi `idxNext` = hôm nay cộng `chu_ky` ngày.
 
 d. Google hiện CAPTCHA, trang /sorry/ hoặc báo lưu lượng bất thường: dừng tra ngay, không giải, không thử lại trong ngày.
 

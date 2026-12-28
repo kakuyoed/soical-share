@@ -1,6 +1,15 @@
-Bản mới nhất: 2026.12.28
+Bản mới nhất: 2026.12.28-2
 
 # Nhật ký thay đổi
+
+## 2026.12.28-2
+
+- Check Google đúng hơn. Google hay báo "không tìm thấy" cả với trang đã index khi tìm tự động, nên bản cũ có thể ghi nhầm là chưa index. Giờ Claude gõ vào ô tìm kiếm, tra kèm link mẫu trước và sau mỗi nhóm, không chắc thì không ghi "chưa có".
+- Đọc được kết quả sau khi Google đổi cách hiện link.
+
+Cần làm khi cập nhật:
+- Link từng bị ghi "chưa index" có thể là nhầm. Vào tab Gửi index bấm Check Google lại trước khi gửi Sinbyte, để khỏi tốn credit cho link đã có.
+- Dán lại câu trực vào phiên trực của từng dự án.
 
 ## 2026.12.28
 
