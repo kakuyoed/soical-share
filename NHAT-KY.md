@@ -1,6 +1,13 @@
-Bản mới nhất: 2026.12.28-4
+Bản mới nhất: 2026.12.28-5
 
 # Nhật ký thay đổi
+
+## 2026.12.28-5
+
+- Xóa được từng bài trong bảng Bài website: mỗi ô có icon thùng rác nhỏ, chỉ xóa bài trên đúng kênh đó. Bài chưa đăng thì xóa luôn sau khi xác nhận. Bài đã đăng thì nhờ Claude gỡ, Claude đưa link và hỏi lại trong chat trước khi gỡ.
+- Bài đã xóa riêng không tự thêm lại khi lưu hoặc đồng bộ. Link của bài đã gỡ tự bỏ khỏi tab Bài website trên sheet.
+
+Cần làm khi cập nhật: dán lại câu trực vào phiên trực của từng dự án, để Claude biết cách gỡ riêng một bài.
 
 ## 2026.12.28-4
 

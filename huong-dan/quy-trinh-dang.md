@@ -144,7 +144,7 @@ Chủ app bấm Check Google trong tab Gửi index, tự chọn link rồi check
 
 Chỉ phiên trực làm, khi có lệnh từ app hoặc chủ app nhắn trong chat. Lượt chạy theo lịch KHÔNG gỡ bài.
 
-1. Đọc lại db: `name` khớp tên, chỉ lấy bài "posted" có `url` thuộc đúng các bài viết (`art`), đúng nhóm kênh chính hoặc phụ trong lệnh.
+1. Đọc lại db: `name` khớp tên, chỉ lấy bài "posted" có `url` thuộc đúng các bài viết (`art`), đúng nhóm kênh chính hoặc phụ trong lệnh. Lệnh ghi "Chỉ bài <mã>" thì chỉ gỡ đúng bài có mã đó, đúng kênh trong lệnh, không đụng các kênh khác. App đã tự ghi dấu vào `wb` của dự án để không thêm lại bài này, không sửa `wb`. Đó là bài cuối cùng của bài viết thì bỏ luôn mục có `id` = `art` trong `kw` (kênh phụ là `kwS`). Link trên sheet do app tự bỏ ở lần quét sau.
 2. LUÔN liệt kê từng bài (kênh, title, link) trong chat, nói rõ kênh nào không lấy lại được, hỏi một câu và chờ chủ app đồng ý trong chat. Bấm nút trong app chưa phải là đồng ý xóa.
 3. Lấy KHÓA XẾP HÀNG, dùng đúng `chrome` và đúng tài khoản. Trước khi bấm xóa phải thấy đúng title hoặc đúng mã bài. Kênh có thùng rác, lưu trữ hoặc trả về nháp thì dùng cách đó thay vì xóa hẳn.
 4. Đã kiểm chứng 2026-12-28. Lấy lại được: Threads có Lưu trữ; Ofuse mở /my/posts/<mã> bấm 下書きに戻す (về nháp); Blogger có thùng rác trong danh sách bài. Xóa hẳn: Pinterest vào Chỉnh sửa Ghim rồi Xóa; Tooter xóa từ trang hồ sơ (menu bật lên trên, dễ bị che); Firstory ở Episodes, menu ba chấm; Ameba ở srventrylist.do, đối chiếu data-entry-id; YouTube ở trang Chi tiết video.
