@@ -1,6 +1,12 @@
-Bản mới nhất: 2026.12.29-2
+Bản mới nhất: 2026.12.29-3
 
 # Nhật ký thay đổi
+
+## 2026.12.29-3
+
+- Tra index Google bằng Chrome của dự án thay cho trình duyệt tích hợp, vì trình duyệt tích hợp hay báo thiếu link đã index. Tới giờ tra thì Chrome đó phải đang mở, không thì Claude giữ link lại và báo.
+
+Cần làm khi cập nhật: Claude sửa bước 4 trong từng lịch "Tra index Google" đang có theo mẫu lịch mới ở mục GIỜ TRA INDEX, rồi dán lại câu trực vào phiên trực của từng dự án.
 
 ## 2026.12.29-2
 
