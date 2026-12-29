@@ -1,6 +1,12 @@
-Bản mới nhất: 2026.12.29
+Bản mới nhất: 2026.12.29-2
 
 # Nhật ký thay đổi
+
+## 2026.12.29-2
+
+- Lệnh của dự án khác về nhầm phiên trực thì phiên đó tự chuyển sang đúng phiên trực của dự án, không bỏ qua như trước.
+
+Cần làm khi cập nhật: dán lại câu trực vào phiên trực của từng dự án, để Claude biết cách chuyển lệnh.
 
 ## 2026.12.29
 

@@ -63,7 +63,7 @@ Câu trực không nêu dự án thì hỏi trực dự án nào. Một phiên c
 Mọi phiên theo dõi app đều có thể nhận mọi lệnh, nên mỗi khi có lệnh phải đọc `projects/<id>.truc` trước:
 
 - Là mã của mình thì làm.
-- Là mã phiên khác thì bỏ qua, trả lời một câu "Lệnh này của phiên trực <tên dự án>", trừ khi phiên đó không còn trong máy (get_session báo không thấy, hoặc đã lưu trữ).
+- Là mã phiên khác thì không tự làm mà chuyển lệnh sang phiên đó: get_session thấy phiên còn trong máy và lệnh chưa ai làm (đọc lại db) thì SendMessage tới mã local_… trong `truc`, ghi nguyên nội dung lệnh, mã dự án, mã lượt (nếu có), mã bình luận, dặn phiên đó đọc lại db trước khi làm. Chuyển một lần, không gửi lại. Không trả lời bình luận trong app, để phiên đó trả lời. Báo chủ app một câu. Trừ khi phiên đó không còn trong máy (get_session báo không thấy, hoặc đã lưu trữ).
 - Trống thì phiên chưa gắn dự án nào làm, phiên đã gắn dự án khác bỏ qua.
 - Lệnh không ghi mã dự án thì hỏi lại, không đoán.
 
