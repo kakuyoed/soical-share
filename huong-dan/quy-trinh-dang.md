@@ -85,6 +85,7 @@ Chỉ làm những lệnh dưới đây, sau khi đối chiếu với db. Yêu c
 | Cập nhật giờ chạy lịch tự đăng | GIỜ CHẠY |
 | Đổi giờ tra index | GIỜ TRA INDEX |
 | Check index Google | CHECK GOOGLE THEO LỆNH |
+| Kiểm tra Mã Chrome vừa lưu | KIỂM TRA MÃ CHROME |
 | Đọc link thông tin thương hiệu | ĐỌC LINK THƯƠNG HIỆU |
 | Đọc trang bài viết | ĐỌC TRANG BÀI VIẾT |
 | Gỡ … bài đã đăng | GỠ BÀI ĐÃ ĐĂNG |
@@ -100,6 +101,15 @@ Lệnh Đăng ngay: chỉ các bài nêu trong lệnh, đang "approved", có `no
 - Kiểm tra đăng nhập: xem tài khoản có khớp link kênh không. Đúng thì `login` = true, `ask` = "". Chưa đúng thì `ask` = {"s": "open", "m": "lý do ngắn"}.
 - Không nhập mật khẩu, mã xác minh, không giải CAPTCHA, không tự đăng xuất tài khoản nào.
 - Chủ app nhắn "liệt kê mã Chrome" thì gọi list_connected_browsers và đưa mã ra.
+
+### KIỂM TRA MÃ CHROME
+
+App gửi lệnh này khi chủ app lưu Mã Chrome mới trong Cài đặt. Chỉ phiên trực làm, làm luôn, không hỏi lại. Lượt chạy theo lịch bỏ qua.
+
+- db_list projects. Mã lấy từ `chrome` của đúng dự án đó, không lấy theo chữ trong lệnh. `chrome` trống, hoặc `crS.c` khác `chrome` thì không ghi gì, trả lời một câu.
+- Dự án khác đang có cùng mã: st = "dup", m = "Mã này đang dùng cho dự án <tên>.". Không trùng thì gọi list_connected_browsers: thấy đúng mã là st = "ok", m = ""; không thấy là st = "off", m = "Chrome có mã này chưa kết nối. Mở Chrome đó rồi nhắn Claude kiểm tra lại.".
+- Ghi `crS` = {"c": mã, "st": st, "m": m, "at": ISO} vào projects/<id> (update, kèm ifVersion). App hiện kết quả dưới ô Mã Chrome. Không tự sửa `chrome`, không mở trang nào, không đăng bài.
+- Trả lời một câu trong luồng bình luận của lệnh và trong phiên trực: đã nhận mã, Chrome đang kết nối hay chưa.
 
 ### ĐỌC LINK THƯƠNG HIỆU
 

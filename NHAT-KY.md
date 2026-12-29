@@ -1,6 +1,12 @@
-Bản mới nhất: 2026.12.28-7
+Bản mới nhất: 2026.12.29
 
 # Nhật ký thay đổi
+
+## 2026.12.29
+
+- Lưu Mã Chrome mới trong Cài đặt thì app gửi lệnh cho phiên trực kiểm tra. Kết quả hiện ngay dưới ô mã: Chrome đang kết nối, chưa kết nối, hoặc mã đang dùng cho dự án khác.
+
+Cần làm khi cập nhật: dán lại câu trực vào phiên trực của từng dự án, để Claude biết cách kiểm tra mã.
 
 ## 2026.12.28-7
 
