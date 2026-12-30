@@ -1,6 +1,15 @@
-Bản mới nhất: 2026.12.29-3
+Bản mới nhất: 2026.12.30
 
 # Nhật ký thay đổi
+
+## 2026.12.30
+
+- Gettr: luôn dùng link trần, gõ xong link thì bấm một dấu cách để Gettr nhận thành link, thấy link đổi màu mới đăng. Trước đây link lên bài có khi chỉ là chữ thường, không bấm được.
+- Thêm cách đăng Discord qua trang server trên discord.me: title tối đa 48 ký tự, nội dung tối đa 5000 ký tự.
+- SafeChat: gỡ thẻ xem trước link rồi mới gắn ảnh, để bài lên đúng ảnh đã chọn.
+- Mọi việc mở trang web đều làm trên Chrome của dự án, không dùng trình duyệt trong app Claude. Chrome bị đổi giữa chừng thì Claude chọn lại đúng Chrome rồi mới làm tiếp.
+
+Cần làm khi cập nhật: kênh Gettr đang để gắn link vào chữ thì đổi sang link trần trong Cài đặt kênh rồi duyệt lại bài. Dán lại câu trực vào phiên trực của từng dự án, để Claude đọc quy trình mới.
 
 ## 2026.12.29-3
 
